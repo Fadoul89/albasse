@@ -18,7 +18,8 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../navigation/types';
 import { colors, fonts, radius, spacing } from '../theme';
 import { useProductBySlug, useProducts } from '../hooks/useProducts';
-import { shownOldPrice } from '../lib/promotions';
+import { shownOldPrice, realDiscountPct, flashActive } from '../lib/promotions';
+import { colorSwatchHex } from '../lib/colorSwatch';
 import { offerTexts, studentDeal } from '../lib/studentOffer';
 import { useReviews } from '../hooks/useReviews';
 import { useCategories } from '../hooks/useCategories';
@@ -286,6 +287,8 @@ export function ProductScreen({ route }: Props) {
               {/* offre élèves/étudiants (lib/studentOffer) : le prix de l'offre seulement pour un client qui a écrit « élève » ou « étudiant » dans son compte */}
               {(() => {
                 const deal = studentDeal(product, profile);
+                const oldPrice = !deal ? shownOldPrice(product) : null;
+                const discountPct = oldPrice ? realDiscountPct(product.price, oldPrice) : null;
                 return (
                   <>
                     <View style={styles.priceRow}>
@@ -293,7 +296,15 @@ export function ProductScreen({ route }: Props) {
                       {deal ? (
                         <Text style={styles.comparePrice} testID="product-student-list-price">{formatXAF(deal.listPrice)}</Text>
                       ) : (
-                        shownOldPrice(product) && <Text style={styles.comparePrice} testID="product-old-price">{formatXAF(shownOldPrice(product) as number)}</Text>
+                        oldPrice && <Text style={styles.comparePrice} testID="product-old-price">{formatXAF(oldPrice)}</Text>
+                      )}
+                      {discountPct !== null && (
+                        <View style={styles.discountBadge} testID="product-discount-badge">
+                          <Text style={styles.discountBadgeText}>
+                            {flashActive(product) ? '⚡ ' : '🔥 '}
+                            -{discountPct}%
+                          </Text>
+                        </View>
                       )}
                     </View>
                     {deal ? (
@@ -316,19 +327,23 @@ export function ProductScreen({ route }: Props) {
             <View style={styles.selectorSection}>
               <Text style={styles.selectorLabel}>Couleur</Text>
               <View style={styles.optionsRow}>
-                {product.colors.map((c) => (
-                  <Pressable
-                    key={c}
-                    style={[styles.optionChip, color === c && styles.optionChipActive]}
-                    onPress={() => {
-                      setColor(c);
-                      setColorChosen(true);
-                      if (meta) trackVariant(meta, 'color', c);
-                    }}
-                  >
-                    <Text style={[styles.optionText, color === c && styles.optionTextActive]}>{c}</Text>
-                  </Pressable>
-                ))}
+                {product.colors.map((c) => {
+                  const swatch = colorSwatchHex(c);
+                  return (
+                    <Pressable
+                      key={c}
+                      style={[styles.optionChip, styles.colorChip, color === c && styles.optionChipActive]}
+                      onPress={() => {
+                        setColor(c);
+                        setColorChosen(true);
+                        if (meta) trackVariant(meta, 'color', c);
+                      }}
+                    >
+                      {swatch && <View style={[styles.colorDot, { backgroundColor: swatch }]} />}
+                      <Text style={[styles.optionText, color === c && styles.optionTextActive]}>{c}</Text>
+                    </Pressable>
+                  );
+                })}
               </View>
             </View>
           )}
@@ -470,6 +485,10 @@ const styles = StyleSheet.create({
     textDecorationLine: 'line-through',
   },
   studentOffer: { fontFamily: fonts.bodySemiBold, fontSize: 13, lineHeight: 19, color: colors.goldLight, marginTop: 6 },
+  discountBadge: { backgroundColor: colors.red, borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 4 },
+  discountBadgeText: { color: colors.cream, fontFamily: fonts.bodyBold, fontSize: 12 },
+  colorChip: { flexDirection: 'row', alignItems: 'center', gap: 7 },
+  colorDot: { width: 14, height: 14, borderRadius: 7, borderWidth: 1, borderColor: 'rgba(244, 239, 228, 0.4)' },
   waOrderBtn: {
     backgroundColor: '#25D366',
     borderRadius: radius.md,
