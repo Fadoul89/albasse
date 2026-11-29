@@ -15,7 +15,8 @@ import { supabase, isSupabaseConfigured } from '../../lib/supabase';
 import { uploadProductImage } from '../../lib/imageUpload';
 import { addFictionalReview, deleteReview } from '../../lib/reviews';
 import { slugify } from '../../lib/slugify';
-import { mainCategories } from '../../lib/subCategories';
+import { mainCategories, rootOf } from '../../lib/subCategories';
+import { sizeGroupsFor } from '../../lib/sizeCatalog';
 import { fetchPartnerData, setProductPartner, type PartnerData } from '../../lib/partnersData';
 import { CategoryPicker } from '../../components/CategoryPicker';
 import { PartnerPicker } from '../../components/PartnerPicker';
@@ -45,6 +46,18 @@ export function AdminProductFormScreen({ route }: Props) {
   const [colors_, setColors] = useState(existing?.colors.join(', ') ?? '');
   const [sizes, setSizes] = useState(existing?.sizes.join(', ') ?? '');
   const [categoryId, setCategoryId] = useState(existing?.category_id ?? '');
+
+  // Listes de tailles standards (chaussures, vêtements, robe/ebaya) selon la catégorie choisie : évite de taper
+  // librement et les erreurs qu'on a vues dans les couleurs ("01", "02"...). « Texte libre » reste possible.
+  const selectedCategory = categories.find((c) => c.id === categoryId) ?? null;
+  const rootCategory = rootOf(categories, categoryId);
+  const sizeGroups = sizeGroupsFor(rootCategory?.name ?? null, selectedCategory?.name ?? null);
+  const catalogSizeValues = sizeGroups ? sizeGroups.flatMap((g) => g.values) : [];
+  const [manualSizes, setManualSizes] = useState(() => {
+    const current = (existing?.sizes ?? []).filter(Boolean);
+    if (!sizeGroups) return true;
+    return current.length > 0 && !current.every((s) => catalogSizeValues.includes(s));
+  });
   const [isFlashSale, setIsFlashSale] = useState(existing?.is_flash_sale ?? false);
   const [notifyOnPublish, setNotifyOnPublish] = useState(existing?.notify_on_publish ?? !productId);
   const [commissionRate, setCommissionRate] = useState(
@@ -276,7 +289,51 @@ export function AdminProductFormScreen({ route }: Props) {
           </Pressable>
         </View>
         <Field label="Couleurs (séparées par une virgule)" value={colors_} onChangeText={setColors} />
-        <Field label="Tailles (séparées par une virgule)" value={sizes} onChangeText={setSizes} />
+        {sizeGroups && !manualSizes ? (
+          <View style={{ marginBottom: spacing.sm }}>
+            <View style={styles.sizeHeaderRow}>
+              <Text style={styles.label}>Tailles</Text>
+              <Pressable onPress={() => setManualSizes(true)} testID="sizes-switch-manual">
+                <Text style={styles.sizeSwitchLink}>Texte libre</Text>
+              </Pressable>
+            </View>
+            {sizeGroups.map((group) => {
+              const current = sizes.split(',').map((s) => s.trim()).filter(Boolean);
+              return (
+                <View key={group.label} style={{ marginBottom: spacing.xs }}>
+                  {sizeGroups.length > 1 && <Text style={styles.sizeGroupLabel}>{group.label}</Text>}
+                  <View style={styles.sizeChipsRow}>
+                    {group.values.map((v) => {
+                      const active = current.includes(v);
+                      return (
+                        <Pressable
+                          key={v}
+                          style={[styles.sizeChip, active && styles.sizeChipActive]}
+                          onPress={() => {
+                            const next = active ? current.filter((s) => s !== v) : [...current, v];
+                            setSizes(next.join(', '));
+                          }}
+                          testID={`size-chip-${v}`}
+                        >
+                          <Text style={[styles.sizeChipText, active && styles.sizeChipTextActive]}>{v}</Text>
+                        </Pressable>
+                      );
+                    })}
+                  </View>
+                </View>
+              );
+            })}
+          </View>
+        ) : (
+          <View style={{ marginBottom: spacing.sm }}>
+            <Field label="Tailles (séparées par une virgule)" value={sizes} onChangeText={setSizes} />
+            {sizeGroups && (
+              <Pressable onPress={() => setManualSizes(false)} testID="sizes-switch-standard">
+                <Text style={styles.sizeSwitchLink}>Revenir à la liste standard</Text>
+              </Pressable>
+            )}
+          </View>
+        )}
 
         <Text style={styles.label}>Catégorie</Text>
         {/* sous-catégories : on touche d'abord la catégorie principale, puis ses sous-catégories s'affichent en dessous */}
@@ -398,6 +455,21 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   content: { padding: spacing.md, paddingBottom: 60 },
   label: { color: colors.creamMuted, fontFamily: fonts.bodyMedium, fontSize: 12, marginBottom: 6 },
+  sizeHeaderRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  sizeSwitchLink: { color: colors.gold, fontFamily: fonts.bodySemiBold, fontSize: 12, marginBottom: 6 },
+  sizeGroupLabel: { color: colors.creamFaint, fontFamily: fonts.body, fontSize: 11, marginBottom: 4 },
+  sizeChipsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: spacing.xs },
+  sizeChip: {
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: radius.pill,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    backgroundColor: colors.panel,
+  },
+  sizeChipActive: { borderColor: colors.gold, backgroundColor: colors.gold },
+  sizeChipText: { color: colors.cream, fontFamily: fonts.bodySemiBold, fontSize: 13 },
+  sizeChipTextActive: { color: colors.background, fontFamily: fonts.bodyBold },
   priceHint: { color: colors.creamFaint, fontFamily: fonts.body, fontSize: 11.5, lineHeight: 16, marginTop: -6, marginBottom: spacing.md },
   input: {
     backgroundColor: colors.panel,
