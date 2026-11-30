@@ -447,7 +447,7 @@ export function ProductScreen({ route }: Props) {
 
       <View style={styles.footer}>
         <VibrateView style={{ flex: 1 }} delayMs={300} testID="product-order-vibrate">
-          <GoldButton label="Commander" variant="gold" onPress={handleOrder} />
+          <GoldButton label="Commander" variant="gold" onPress={handleOrder} magnetic />
         </VibrateView>
       </View>
     </View>
