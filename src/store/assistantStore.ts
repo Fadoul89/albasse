@@ -98,6 +98,7 @@ import { forgetZaraMemory, loadZaraMemory } from '../lib/zaraMemory';
 import { fetchLoyaltyStatus, loyaltyDiscount, type LoyaltyStatus } from '../lib/loyaltyDiscount';
 import { asksStudentOffer, dealFromPrice, isStudentCustomer, offerTexts, settleStudentPrice, STUDENT_OFFER, studentDeal } from '../lib/studentOffer';
 import { trackTikTokEvent } from '../lib/tiktokPixel';
+import { trackMetaEvent } from '../lib/metaPixel';
 import { initiatePayment } from '../lib/payments';
 import { getLoyaltyStatus, LOYALTY_FCFA_PER_POINT } from '../lib/loyalty';
 import {
@@ -1694,6 +1695,7 @@ export const useAssistantStore = create<AssistantState>((set, get) => {
     // comme à l'ouverture de la page de commande : le début de la commande est signalé à TikTok (publicités)
     const cartItems = useCartStore.getState().items;
     trackTikTokEvent('InitiateCheckout', { value: cartTotals().total, currency: 'XAF', content_id: cartItems.map((i) => i.product.id), contents: cartItems.map((i) => ({ content_id: i.product.id, quantity: i.quantity })) });
+    trackMetaEvent('InitiateCheckout', { value: cartTotals().total, currency: 'XAF', content_ids: cartItems.map((i) => i.product.id), contents: cartItems.map((i) => ({ content_id: i.product.id, quantity: i.quantity })) });
     // mots qui vendent : le cadeau surprise du chat (GRATUIT, EXCLUSIF) et, si c'est VRAI, « X % des clients ont aussi acheté ceci »
     const intro = [T().checkout.intro, giftOfferLine(get().lang)];
     const also = await alsoBoughtLine();

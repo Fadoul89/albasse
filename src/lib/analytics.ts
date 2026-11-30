@@ -2,6 +2,7 @@ import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase, isSupabaseConfigured } from './supabase';
 import { trackTikTokEvent } from './tiktokPixel';
+import { trackMetaEvent } from './metaPixel';
 import { referrerHostOf, shortText } from './referrerHost';
 import { normalizeReferralCode } from './affiliateStats';
 
@@ -213,6 +214,7 @@ export async function trackPageView() {
 
 export async function trackProductView(productId: string) {
   trackTikTokEvent('ViewContent', { content_id: productId, content_type: 'product' });
+  trackMetaEvent('ViewContent', { content_ids: [productId], content_type: 'product' });
   if (!isSupabaseConfigured) return;
   await supabase.from('product_views').insert({
     session_id: sessionId,
@@ -224,6 +226,7 @@ export async function trackProductView(productId: string) {
 // Le panier n'existe plus : un clic « Commander », sur le site (vers la page de commande) ou sur WhatsApp.
 export async function trackAddToCart(productId: string, channel: 'site' | 'whatsapp' = 'site') {
   trackTikTokEvent('AddToCart', { content_id: productId, content_type: 'product' });
+  trackMetaEvent('AddToCart', { content_ids: [productId], content_type: 'product' });
   if (!isSupabaseConfigured) return;
   const base = { session_id: sessionId, user_id: currentUserId, product_id: productId };
   const { error } = await supabase.from('cart_events').insert({ ...base, channel });
