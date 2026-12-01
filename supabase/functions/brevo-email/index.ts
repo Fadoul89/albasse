@@ -3,10 +3,13 @@
 //  2. Envoi automatique des e-mails de commande (« commande reçue », « commande livrée ») : appelé chaque minute par la base (pg_cron) avec un
 //     secret partagé (en-tête x-cron-secret, gardé dans le coffre-fort Supabase). Seulement si l'interrupteur de l'admin est allumé
 //     (store_settings.order_emails_enabled), jamais plus de EMAIL_DAILY_CAP e-mails par jour (150 par défaut), jamais à une fausse adresse.
+//  3. Ventes en gros (ONG / B2B, action "b2b_send", add-b2b-prospects.sql) : administrateur connecté seulement, un e-mail manuel
+//     par prospect de b2b_prospects, avec les vrais prix/stocks du site (b2bEmail.ts). Bouton "Envoyer l'offre" dans Zara Marketing.
 // Secrets (Supabase › Edge Functions › Secrets) : BREVO_API_KEY (obligatoire), EMAIL_SENDER (adresse du domaine acceptée par Brevo, par défaut
 // contact@albasseshopping.com), EMAIL_SENDER_NAME (« Albasse Shopping ») et EMAIL_DAILY_CAP. La clé n'est jamais renvoyée à l'application.
 // La fonction se contrôle elle-même (jeton d'administrateur ou secret partagé) : le contrôle de la passerelle est donc coupé.
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { sendB2bOffer } from "./b2bEmail.ts";
 import { drain, loadPromoProducts, sendBrevo, unsubscribeLinks } from "./drain.ts";
 import { loadReport } from "./marketingReport.ts";
 import { approveRun, runCheck, sendTestEmail, setMode, simulate, syncEvents, tick } from "./marketingRun.ts";
@@ -90,9 +93,21 @@ Deno.serve(async (req) => {
   } catch {
     return json({ ok: false, reason: "bad_request" }, 400);
   }
-  const ADMIN_ACTIONS = ["test", "test_promo", "check", "marketing_simulate", "marketing_approve", "marketing_set_mode", "marketing_test_email", "marketing_sync", "marketing_report"];
+  const ADMIN_ACTIONS = ["test", "test_promo", "check", "marketing_simulate", "marketing_approve", "marketing_set_mode", "marketing_test_email", "marketing_sync", "marketing_report", "b2b_send"];
   if (typeof body.action !== "string" || !ADMIN_ACTIONS.includes(body.action)) return json({ ok: false, reason: "bad_request" }, 400);
   if (body.action === "check") return json(await runCheck(deps(service)));
+
+  // Ventes en gros (ONG / B2B, Zara Marketing) : envoi manuel d'une offre à un prospect précis de b2b_prospects
+  if (body.action === "b2b_send") {
+    const prospectId = (body as { prospect_id?: unknown }).prospect_id;
+    if (typeof prospectId !== "string") return json({ ok: false, reason: "bad_request" }, 400);
+    try {
+      return json(await sendB2bOffer(deps(service), prospectId));
+    } catch (e) {
+      console.error("brevo-email: erreur envoi B2B", e instanceof Error ? e.message : e);
+      return json({ ok: false, reason: "error" });
+    }
+  }
 
   // Zara Marketing Intelligence (administrateur seulement). Rien ici n'envoie à un client : la simulation n'écrit rien dans la file,
   // l'approbation et le mode « live » passent par le verrou de marketingRun.ts, et l'e-mail de test part vers l'administrateur lui-même.
