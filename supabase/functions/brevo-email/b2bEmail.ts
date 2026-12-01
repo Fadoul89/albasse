@@ -4,7 +4,7 @@
 import { button, escapeHtml, fmt, layout, para, SITE } from "./orderEmails.ts";
 import { sendBrevo, type Deps } from "./drain.ts";
 
-const B2B_PRODUCT_SLUGS = ["gilet-multi-poches", "generic-gilet-de-securite", "soulier-john-foster", "costume"];
+const B2B_PRODUCT_SLUGS = ["gilet-multi-poches", "generic-gilet-de-securite", "soulier-john-foster", "costume", "manteau-homme-original"];
 
 // prix des 3 paliers (10-29 / 30-99 / 100+) imposés par le patron pour un article donné,
 // au lieu de la remise par défaut (-10 % / -15 % / -20 % du prix unitaire)
@@ -35,7 +35,7 @@ function offerEmailHtml(rows: ProductRow[]): string {
   return layout(
     "Offre tarifs préférentiels — Albasse Shopping",
     `${para(
-      "Madame, Monsieur,<br><br>Albasse Shopping est une boutique basée à N'Djamena (Marché Central), spécialisée dans l'équipement et l'habillement. Nous proposons des tarifs préférentiels à partir de 10 pièces sur les articles suivants, disponibles immédiatement en stock :"
+      "Madame, Monsieur,<br><br>Albasse Shopping est une boutique basée à N'Djamena (Marché Central), spécialisée dans l'équipement et l'habillement. Nous proposons des tarifs préférentiels à partir de 10 pièces sur les articles suivants — gilets, chaussures, costumes et manteaux — disponibles immédiatement en stock :"
     )}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 14px">
 <tr><td style="font-size:12px;font-weight:bold;padding-bottom:6px">Article</td><td style="font-size:12px;font-weight:bold;text-align:right;padding-bottom:6px">10-29</td><td style="font-size:12px;font-weight:bold;text-align:right;padding-bottom:6px">30-99</td><td style="font-size:12px;font-weight:bold;text-align:right;padding-bottom:6px">100+</td></tr>
@@ -46,7 +46,7 @@ ${button(SITE, "Voir la boutique")}`,
     "Offre commerciale Albasse Shopping.",
     "",
     "fr",
-    "Tarifs dégressifs sur gilets, chaussures et costumes, à partir de 10 pièces."
+    "Tarifs dégressifs sur gilets, chaussures, costumes et manteaux, à partir de 10 pièces."
   );
 }
 
