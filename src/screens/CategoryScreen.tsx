@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { View, Text, TextInput, StyleSheet, FlatList, Platform, Pressable, ScrollView } from 'react-native';
+import { View, Text, TextInput, StyleSheet, FlatList, Pressable, ScrollView } from 'react-native';
 import type { RouteProp } from '@react-navigation/native';
 import { useNavigation } from '@react-navigation/native';
 import type { RootStackParamList } from '../navigation/types';
@@ -15,6 +15,7 @@ import { trackCategoryView, trackSearchQuery } from '../lib/browsingTracker';
 import { inFamily, parentOf, subCategoriesOf } from '../lib/subCategories';
 import { clampPage, pageCount, pageSlice } from '../lib/pagination';
 import { ShopPageBar } from '../components/ShopPageBar';
+import { useWebPageMeta } from '../lib/webPageMeta';
 
 // Pages de la liste (demande du patron, 16 novembre 2026) : 20 articles par page sur téléphone (10 lignes de 2), 24 sur grand écran (6 lignes de 4).
 // Toute la page est affichée d'un coup : plus de zone vide en bas pendant que la liste charge en défilant.
@@ -44,11 +45,10 @@ export function CategoryScreen({ route }: Props) {
   // une autre sous-catégorie : on repart de la page 1
   const openCategory = (target: string) => setParams({ slug: target, page: undefined });
 
-  useEffect(() => {
-    if (Platform.OS === 'web') {
-      document.title = `${name} — Albasse Shopping`;
-    }
-  }, [name]);
+  useWebPageMeta(
+    `${name} — Albasse Shopping`,
+    `Découvrez ${name} sur Albasse Shopping : prix en FCFA, livraison dans tout le Tchad, paiement à la livraison à N'Djamena.`
+  );
 
   // Suivi pour Zara : la catégorie ouverte, et ce que le visiteur y cherche
   // (une sous-catégorie compte pour sa catégorie principale)

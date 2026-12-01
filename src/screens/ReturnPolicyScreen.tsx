@@ -3,9 +3,14 @@ import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { useStoreSettings } from '../hooks/useStoreSettings';
 import { colors, fonts, radius, spacing } from '../theme';
 import { ScreenHeader } from '../components/ScreenHeader';
+import { useWebPageMeta } from '../lib/webPageMeta';
 
 export function ReturnPolicyScreen() {
   const { settings } = useStoreSettings();
+  useWebPageMeta(
+    'Conditions de retour — Albasse Shopping',
+    "Notre politique de retour : délais, articles incorrects ou défectueux, procédure et frais à notre charge."
+  );
 
   return (
     <View style={styles.screen}>

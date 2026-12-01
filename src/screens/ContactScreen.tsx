@@ -4,9 +4,14 @@ import { useStoreSettings } from '../hooks/useStoreSettings';
 import { colors, fonts, radius, spacing } from '../theme';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { GoldButton } from '../components/GoldButton';
+import { useWebPageMeta } from '../lib/webPageMeta';
 
 export function ContactScreen() {
   const { settings } = useStoreSettings();
+  useWebPageMeta(
+    'Contact — Albasse Shopping',
+    "Contactez Albasse Shopping : adresse, téléphone, WhatsApp et e-mail de notre boutique en ligne au Tchad."
+  );
 
   const addressLine = [settings.address, settings.postal_code, settings.city, settings.country]
     .filter(Boolean)

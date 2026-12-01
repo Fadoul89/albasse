@@ -28,6 +28,7 @@ import { fetchOnlineCount, onlineLabel } from '../lib/onlineCount';
 import { coldSeasonActive, coldSeasonPicks } from '../lib/coldSeason';
 import { activeFlash, activePromotions, nextPromoChange } from '../lib/promotions';
 import { articleCount, buildHomeSections, moreLabel } from '../lib/homeSections';
+import { useWebPageMeta } from '../lib/webPageMeta';
 
 const ONLINE_REFRESH_MS = 30000;
 
@@ -39,6 +40,10 @@ const TAGLINE_BLUE = '#6EA4FF';
 const TAGLINE_RED = '#FF7A8C';
 
 export function HomeScreen() {
+  useWebPageMeta(
+    'Albasse Shopping – Boutique en ligne au Tchad',
+    "Boutique en ligne au Tchad : mode, chaussures, montres, parfums et plus. Prix en FCFA, livraison dans tout le Tchad, paiement à la livraison à N'Djamena."
+  );
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { products: allProducts, isLoading } = useProducts();
   const products = allProducts.filter((p) => p.is_active);
@@ -151,8 +156,11 @@ export function HomeScreen() {
         colors={[colors.panelAlt, colors.background]}
         style={styles.banner}
       >
-        <Text style={styles.brand}>ALBASSE</Text>
-        <Text style={styles.brandSub}>SHOPPING</Text>
+        {/* seul <h1> de la page (web) : accessibilityRole="header" sans niveau devient un vrai <h1> (react-native-web) */}
+        <View accessibilityRole="header">
+          <Text style={styles.brand}>ALBASSE</Text>
+          <Text style={styles.brandSub}>SHOPPING</Text>
+        </View>
         <BlackFridayBadge style={styles.homeBlackFridayBadge} />
         <View style={styles.taglineFrame} testID="home-tagline" onLayout={(e) => setTagWidth(e.nativeEvent.layout.width)}>
           <View style={styles.taglineRow}>

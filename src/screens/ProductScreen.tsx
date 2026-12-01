@@ -41,6 +41,7 @@ import { useStoreSettings } from '../hooks/useStoreSettings';
 import { guestOrderAllowed } from '../lib/accountWall';
 import { WebPushBanner } from '../components/WebPushBanner';
 import { ORDER_WHATSAPP } from '../constants/shopRules'; // numéro WhatsApp qui reçoit les commandes (chiffres uniquement)
+import { useWebPageMeta } from '../lib/webPageMeta';
 
 // badges de confiance (fond transparent, réduits pour le téléphone)
 const BADGE_VERIFIED = require('../../assets/badge-vendeur-verifie.png');
@@ -102,11 +103,12 @@ export function ProductScreen({ route }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [meta?.categorySlug]);
 
-  useEffect(() => {
-    if (Platform.OS === 'web' && product) {
-      document.title = `${product.name} — Albasse Shopping`;
-    }
-  }, [product?.name]);
+  useWebPageMeta(
+    product ? `${product.name} — Albasse Shopping` : 'Albasse Shopping',
+    product
+      ? `${product.name}${category?.name ? ` (${category.name})` : ''} à ${formatXAF(product.price)} sur Albasse Shopping. Livraison dans tout le Tchad, paiement à la livraison à N'Djamena.`
+      : "Boutique en ligne au Tchad : mode, chaussures, montres, parfums et plus. Prix en FCFA, livraison dans tout le Tchad."
+  );
 
   useEffect(() => {
     if (redirectSlug) {

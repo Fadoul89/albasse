@@ -5,9 +5,14 @@ import { COOKIE_TEXT, onChoiceChange, readChoice, type CookieChoice } from '../l
 import { applyChoice } from '../components/CookieBanner';
 import { colors, fonts, radius, spacing } from '../theme';
 import { ScreenHeader } from '../components/ScreenHeader';
+import { useWebPageMeta } from '../lib/webPageMeta';
 
 export function PrivacyPolicyScreen() {
   const { settings } = useStoreSettings();
+  useWebPageMeta(
+    'Politique de confidentialité — Albasse Shopping',
+    "Comment Albasse Shopping collecte, utilise et protège vos données personnelles sur notre boutique en ligne au Tchad."
+  );
 
   return (
     <View style={styles.screen}>

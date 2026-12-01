@@ -40,7 +40,8 @@ export function ScreenHeader({ title, showBack, right }: Props) {
           </>
         )}
       </View>
-      <Text style={styles.title} numberOfLines={1}>
+      {/* seul titre <h1> de la page (web) : accessibilityRole="header" sans niveau devient un vrai <h1> (react-native-web) */}
+      <Text style={styles.title} numberOfLines={1} accessibilityRole="header">
         {title}
       </Text>
       <View style={[styles.side, { alignItems: 'flex-end' }]}>{right}</View>

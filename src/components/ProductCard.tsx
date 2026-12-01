@@ -2,8 +2,7 @@ import React from 'react';
 import { Pressable, View, Text, StyleSheet, Platform, useWindowDimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Image } from 'expo-image';
-import { useNavigation } from '@react-navigation/native';
-import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useLinkProps } from '@react-navigation/native';
 import type { RootStackParamList } from '../navigation/types';
 import type { Product } from '../types';
 import { realDiscountPct, shownOldPrice } from '../lib/promotions';
@@ -31,7 +30,8 @@ function shineDelay(seed: string): object {
 
 // width : la largeur exacte donnée par une grille (useProductGrid) ; sinon, la largeur par défaut selon columns
 export function ProductCard({ product, columns = 2, width }: { product: Product; columns?: number; width?: number }) {
-  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  // lien réel <a href> sur le web (crawlable par Google) ; sur mobile, c'est juste onPress (pas d'URL native)
+  const linkProps = useLinkProps<RootStackParamList>({ screen: 'Product', params: { slug: product.slug } });
   const { width: windowWidth } = useWindowDimensions();
   const CARD_WIDTH = width ?? cardWidth(windowWidth, columns);
   // l'ancien prix et le « -X % » seulement pendant une vraie promotion (vente flash ou promotion de Zara en cours)
@@ -42,7 +42,7 @@ export function ProductCard({ product, columns = 2, width }: { product: Product;
     <Pressable
       testID={`product-card-${product.slug}`}
       style={[styles.card, { width: CARD_WIDTH }]}
-      onPress={() => navigation.navigate('Product', { slug: product.slug })}
+      {...linkProps}
     >
       <View style={styles.imageWrap}>
         <Image accessibilityLabel={product.name} source={{ uri: product.images[0] }} style={styles.image} contentFit="cover" transition={150} />
