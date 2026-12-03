@@ -1,0 +1,21 @@
+{
+  "as_of": "2026-12-03T09:29:50Z",
+  "source": "yahoo",
+  "note": "Delayed quotes for alerts and sizing checks. Your broker's price is the one that fills.",
+  "prices": {
+    "GLD": 335.41,
+    "GC=F": 3681.4
+  },
+  "detail": {
+    "GLD": {
+      "prev_close": 330.62,
+      "time": "2026-12-02T21:00:00Z",
+      "source": "yahoo"
+    },
+    "GC=F": {
+      "prev_close": 3679.5,
+      "time": "2026-12-03T09:19:47Z",
+      "source": "yahoo"
+    }
+  }
+}
