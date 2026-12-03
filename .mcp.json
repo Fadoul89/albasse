@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "etoro": {
+      "type": "http",
+      "url": "https://agent.public-api.etoro.com"
+    }
+  }
+}
