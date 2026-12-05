@@ -5,6 +5,7 @@ import { useLinkProps } from '@react-navigation/native';
 import type { RootStackParamList } from '../navigation/types';
 import type { Category } from '../types';
 import { colors, fonts, radius } from '../theme';
+import { useThumb } from '../lib/imageVariants';
 
 const ICONS: Record<string, string> = {
   costumes: '🕴️',
@@ -18,13 +19,14 @@ const ICONS: Record<string, string> = {
 export function CategoryTile({ category }: { category: Category }) {
   // lien réel <a href> sur le web (crawlable par Google) ; sur mobile, c'est juste onPress (pas d'URL native)
   const linkProps = useLinkProps<RootStackParamList>({ screen: 'Category', params: { slug: category.slug } });
+  const thumb = useThumb(category.image_url ?? '');
   return (
     <Pressable
       style={styles.tile}
       {...linkProps}
     >
       {category.image_url ? (
-        <Image accessibilityLabel={category.name} source={{ uri: category.image_url }} style={styles.image} contentFit="cover" />
+        <Image accessibilityLabel={category.name} source={{ uri: thumb.uri }} onError={thumb.onError} style={styles.image} contentFit="cover" />
       ) : (
         <Text style={styles.icon}>{ICONS[category.slug] ?? '✨'}</Text>
       )}
