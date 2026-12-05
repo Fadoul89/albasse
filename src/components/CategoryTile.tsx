@@ -6,6 +6,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../navigation/types';
 import type { Category } from '../types';
 import { colors, fonts, radius } from '../theme';
+import { useThumb } from '../lib/imageVariants';
 
 const ICONS: Record<string, string> = {
   costumes: '🕴️',
@@ -18,13 +19,14 @@ const ICONS: Record<string, string> = {
 
 export function CategoryTile({ category }: { category: Category }) {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const thumb = useThumb(category.image_url ?? '');
   return (
     <Pressable
       style={styles.tile}
       onPress={() => navigation.navigate('Category', { slug: category.slug })}
     >
       {category.image_url ? (
-        <Image accessibilityLabel={category.name} source={{ uri: category.image_url }} style={styles.image} contentFit="cover" />
+        <Image accessibilityLabel={category.name} source={{ uri: thumb.uri }} onError={thumb.onError} style={styles.image} contentFit="cover" />
       ) : (
         <Text style={styles.icon}>{ICONS[category.slug] ?? '✨'}</Text>
       )}

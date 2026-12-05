@@ -7,6 +7,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../navigation/types';
 import type { Product } from '../types';
 import { realDiscountPct, shownOldPrice } from '../lib/promotions';
+import { useThumb } from '../lib/imageVariants';
 import { colors, fonts, radius, spacing } from '../theme';
 import { StarRating } from './StarRating';
 import { FavoriteButton } from './FavoriteButton';
@@ -36,6 +37,7 @@ export function ProductCard({ product, columns = 2, width }: { product: Product;
   // l'ancien prix et le « -X % » seulement pendant une vraie promotion (vente flash ou promotion de Zara en cours)
   const oldPrice = shownOldPrice(product);
   const discount = oldPrice ? realDiscountPct(product.price, oldPrice) : null;
+  const thumb = useThumb(product.images[0] ?? '');
 
   return (
     <Pressable
@@ -44,7 +46,7 @@ export function ProductCard({ product, columns = 2, width }: { product: Product;
       onPress={() => navigation.navigate('Product', { slug: product.slug })}
     >
       <View style={styles.imageWrap}>
-        <Image accessibilityLabel={product.name} source={{ uri: product.images[0] }} style={styles.image} contentFit="cover" transition={150} />
+        <Image accessibilityLabel={product.name} source={{ uri: thumb.uri }} onError={thumb.onError} style={styles.image} contentFit="cover" transition={150} />
         {discount && (
           <View style={styles.badge} testID="product-discount-badge">
             <Text style={styles.badgeText}>-{discount}%</Text>
