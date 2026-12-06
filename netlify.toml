@@ -42,6 +42,12 @@
   path = "/confidentialite"
   function = "og-preview"
 
+# Catalogue Facebook / Instagram : la liste des articles au format de Meta, relue chaque jour par Meta (netlify/edge-functions/catalogue-facebook.ts).
+# Déclaré avant la page 404 ci-dessous, qui ne le laisserait pas passer.
+[[edge_functions]]
+  path = "/catalogue-facebook.csv"
+  function = "catalogue-facebook"
+
 # Vraie page 404 : une adresse qui n'existe pas reçoit le code 404 au lieu de la page d'accueil avec le code 200 (netlify/edge-functions/not-found.ts).
 # Les fichiers (scripts, images, polices…) ne passent pas par cette fonction.
 [[edge_functions]]
