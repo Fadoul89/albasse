@@ -16,8 +16,10 @@ export interface CatalogProduct {
 }
 
 // Noms de grandes marques : Meta refuse les copies de marques (règle « contrefaçon ») et peut restreindre le compte publicitaire
-// si le catalogue en contient trop. Ces articles restent sur le site, mais ne vont pas dans le catalogue Facebook.
+// si le catalogue en contient trop. Le patron a choisi de TOUT mettre (6 décembre 2026, 52 articles concernés) : EXCLUDE_BRAND_NAMES = false.
+// Pour écarter ces articles du catalogue (ils restent en vente sur le site) : passer EXCLUDE_BRAND_NAMES à true.
 // Le nom doit être un mot entier : « Thermos Isothermes » ou « AZARA MAN » ne sont pas visés.
+export const EXCLUDE_BRAND_NAMES = false;
 export const BRAND_WORDS = [
   'gucci', 'rolex', 'fendi', 'louis vuitton', 'vuitton', 'lv', 'chanel', 'dior', 'hermes', 'hermès', 'prada', 'versace', 'balenciaga', 'cartier',
   'patek', 'audemars', 'omega', 'nike', 'adidas', 'jordan', 'lacoste', 'hugo boss', 'armani', 'zara', 'burberry', 'givenchy', 'yves saint laurent',
@@ -28,9 +30,6 @@ const BRAND_REGEX = new RegExp(`(?<![\\p{L}\\p{N}])(?:${BRAND_WORDS.map((w) => w
 export function hasBrandName(name: string): boolean {
   return BRAND_REGEX.test(cleanText(name));
 }
-
-// Articles écartés à la main (adresse de la fiche) : la photo montre un logo de grande marque alors que le nom n'en parle pas.
-export const EXCLUDED_SLUGS = ['montre-femme-elegance-doree'];
 
 export const CATALOG_COLUMNS = [
   'id', 'title', 'description', 'availability', 'condition', 'price', 'sale_price', 'link', 'image_link', 'additional_image_link', 'brand', 'product_type',
@@ -73,13 +72,13 @@ export interface CatalogRow {
   product_type: string;
 }
 
-// Un article du site → une ligne du catalogue, ou null s'il ne peut pas y aller (sans photo, sans prix, nom de grande marque).
-export function toCatalogRow(p: CatalogProduct): CatalogRow | null {
+// Un article du site → une ligne du catalogue, ou null s'il ne peut pas y aller (sans photo, sans prix ; nom de grande marque si excludeBrands).
+export function toCatalogRow(p: CatalogProduct, excludeBrands = EXCLUDE_BRAND_NAMES): CatalogRow | null {
   const imgs = photos(p.images);
   const price = amount(p.price);
   const title = cut(cleanText(p.name), 150);
   if (!p.id || !p.slug || !title || imgs.length === 0 || price <= 0) return null;
-  if (hasBrandName(p.name) || EXCLUDED_SLUGS.includes(p.slug)) return null;
+  if (excludeBrands && hasBrandName(p.name)) return null;
   const before = amount(p.compare_at_price);
   const onSale = before > price;
   const description = cut(cleanText(p.description) || title, 5000);
@@ -100,12 +99,12 @@ export function toCatalogRow(p: CatalogProduct): CatalogRow | null {
   };
 }
 
-export function buildCatalogCsv(products: CatalogProduct[]): { csv: string; kept: number; skipped: number } {
+export function buildCatalogCsv(products: CatalogProduct[], excludeBrands = EXCLUDE_BRAND_NAMES): { csv: string; kept: number; skipped: number } {
   const lines = [CATALOG_COLUMNS.join(',')];
   const seen = new Set<string>();
   let skipped = 0;
   for (const p of products) {
-    const row = toCatalogRow(p);
+    const row = toCatalogRow(p, excludeBrands);
     if (!row || seen.has(row.id)) {
       skipped++;
       continue;

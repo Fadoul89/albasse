@@ -72,7 +72,6 @@ const base = {
   const r3 = mc.toCatalogRow({ ...base, description: '   ' })!;
   check('sans description : le nom sert de description', r3.description === 'Montre KEEP MOVING');
 }
-check('article écarté à la main (logo de marque sur la photo)', mc.toCatalogRow({ ...base, slug: 'montre-femme-elegance-doree' }) === null);
 check('sans photo : écarté', mc.toCatalogRow({ ...base, images: [] }) === null);
 check('photo non https seulement : écarté', mc.toCatalogRow({ ...base, images: ['http://x/a.jpg'] }) === null);
 check('prix 0 : écarté', mc.toCatalogRow({ ...base, price: 0 }) === null);
@@ -80,7 +79,9 @@ check('sans adresse (slug) : écarté', mc.toCatalogRow({ ...base, slug: '' }) =
 
 // --- grandes marques ---
 for (const name of ['Rolex ', 'Montre Femme Gucci ', 'Lunettes Cartier ', 'baskets Nike Air Max', "Terre d'Hermès", 'Imagination Louis Vuitton', 'Hugo Boss Bottled Unlimited', 'Sac à main ZARA', 'Sac LV', 'Patek Philippe', '❤️ Sì Passione – Giorgio Armani']) {
-  check(`marque écartée : ${name.trim()}`, mc.hasBrandName(name) && mc.toCatalogRow({ ...base, name }) === null);
+  check(`marque reconnue : ${name.trim()}`, mc.hasBrandName(name));
+  check(`marque gardée par défaut (choix du patron) : ${name.trim()}`, mc.toCatalogRow({ ...base, name }) !== null);
+  check(`marque écartée si on le demande : ${name.trim()}`, mc.toCatalogRow({ ...base, name }, true) === null);
 }
 for (const name of ['2 Thermos Isothermes ', 'AZARA MAN', 'Montre KEEP MOVING', 'Hersh 55', 'Ensemble Diorama', 'Pumpkin parfum', 'Djellaba homme à capuche']) {
   check(`pas une marque : ${name.trim()}`, !mc.hasBrandName(name));
@@ -94,10 +95,13 @@ for (const name of ['2 Thermos Isothermes ', 'AZARA MAN', 'Montre KEEP MOVING', 
     { ...base, id: 'p3', name: 'Rolex', slug: 'rolex' },
     { ...base, id: 'p1', slug: 'doublon' },
   ];
-  const { csv, kept, skipped } = mc.buildCatalogCsv(products);
+  check('CSV : réglage du patron = tout mettre', mc.EXCLUDE_BRAND_NAMES === false);
+  const all = mc.buildCatalogCsv(products);
+  check('CSV : marque gardée, doublon écarté', all.kept === 3 && all.skipped === 1, all);
+  const { csv, kept, skipped } = mc.buildCatalogCsv(products, true);
   const rows = parseCsv(csv);
   check('CSV : en-tête de Meta', rows[0].join(',') === mc.CATALOG_COLUMNS.join(','), rows[0]);
-  check('CSV : 2 articles gardés, 2 écartés (marque + doublon)', kept === 2 && skipped === 2 && rows.length === 3, { kept, skipped, n: rows.length });
+  check('CSV (marques écartées) : 2 articles gardés, 2 écartés (marque + doublon)', kept === 2 && skipped === 2 && rows.length === 3, { kept, skipped, n: rows.length });
   check('CSV : chaque ligne a toutes les colonnes', rows.every((r) => r.length === mc.CATALOG_COLUMNS.length), rows.map((r) => r.length));
   check('CSV : guillemets et virgules relus correctement', rows[2][1] === 'Parfum "Nuit, d\'or"', rows[2][1]);
   check('CSV : description sur une seule cellule', rows[1][2].includes('Étanche'), rows[1][2]);
@@ -134,7 +138,7 @@ const req = new Request('https://www.albasseshopping.com/catalogue-facebook.csv'
   const text = await res.text();
   check('fonction : 200 + type CSV', res.status === 200 && (res.headers.get('content-type') || '').startsWith('text/csv'), res.status);
   check('fonction : articles actifs seulement, avec la catégorie', calls[0].url.includes('is_active=eq.true') && calls[0].url.includes('categories(name)'), calls[0].url);
-  check('fonction : la marque est écartée', text.includes('montre-keep-moving') && !text.includes('gucci-g'));
+  check('fonction : tous les articles, marques comprises (choix du patron)', text.includes('montre-keep-moving') && text.includes('gucci-g'));
   check('fonction : pas indexée par Google', res.headers.get('x-robots-tag') === 'noindex');
 }
 {
