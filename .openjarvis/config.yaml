@@ -1,0 +1,54 @@
+# OpenJarvis Configuration for Albasse
+version: 1
+
+agent:
+  name: "Albasse Assistant"
+  model: "openai/gpt-4o-mini"  # Change to local model if needed
+  
+  # Tools available to the agent
+  tools:
+    - name: supabase
+      type: database
+      description: "Connect to Albasse Supabase database"
+      config:
+        url: "${SUPABASE_URL}"
+        key: "${SUPABASE_ANON_KEY}"
+    
+    - name: web_search
+      type: web
+      description: "Search the web"
+    
+    - name: code_execution
+      type: execution
+      description: "Execute code safely"
+
+# LLM Configuration
+llm:
+  provider: "openai"
+  model: "gpt-4o-mini"
+  temperature: 0.7
+  max_tokens: 2048
+
+# Skills (tools the agent can use)
+skills:
+  - category: research
+  - category: code
+  - category: data_analysis
+
+# Local execution settings
+execution:
+  mode: "local"  # Run models locally when possible
+  ollama_endpoint: "http://localhost:11434"
+  default_local_model: "mistral"
+
+# Logging
+logging:
+  level: "info"
+  format: "json"
+
+# API Server (for integration with your app)
+server:
+  host: "0.0.0.0"
+  port: 8000
+  enable_cors: true
+  cors_origins: ["*"]

@@ -39,7 +39,10 @@
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "openjarvis:start": "bash scripts/start-openjarvis.sh",
+    "openjarvis:dev": "concurrently \"npm run openjarvis:start\" \"npm run start\"",
+    "setup:openjarvis": "bash scripts/setup-openjarvis.sh"
   },
   "private": true
 }
