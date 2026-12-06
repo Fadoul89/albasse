@@ -148,6 +148,21 @@ const req = new Request('https://www.albasseshopping.com/catalogue-facebook.csv'
   const rows = parseCsv(await res.text());
   check('fonction : plus de 1000 articles lus page par page', calls.length === 2 && calls[0].range === '0-999' && calls[1].range === '1000-1999' && rows.length === 1501, { n: calls.length, rows: rows.length });
 }
+{
+  // exactement 1000 articles : la base répond 416 (« rien après ») pour la 2e page
+  mode = 'big';
+  many.length = 1000;
+  const saved = globalThis.fetch;
+  globalThis.fetch = (async (input: any, init?: RequestInit) => {
+    const range = new Headers(init?.headers).get('range');
+    if (range === '1000-1999') return new Response('{"message":"Requested range not satisfiable"}', { status: 416 });
+    return saved(input, init);
+  }) as typeof fetch;
+  const res = await catalogue(req, ctx);
+  const rows = parseCsv(await res.text());
+  check('fonction : exactement 1000 articles (416 à la 2e page) → catalogue complet', res.status === 200 && rows.length === 1001, { status: res.status, rows: rows.length });
+  globalThis.fetch = saved;
+}
 for (const m of ['down', 'error', 'empty'] as const) {
   mode = m;
   const res = await catalogue(req, ctx);
