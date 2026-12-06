@@ -87,6 +87,31 @@ for (const name of ['2 Thermos Isothermes ', 'AZARA MAN', 'Montre KEEP MOVING', 
   check(`pas une marque : ${name.trim()}`, !mc.hasBrandName(name));
 }
 
+// --- noms tout en majuscules (catalogue seulement) ---
+for (const [avant, apres] of [
+  ['PUR ÉLÉGANCE', 'Pur Élégance'],
+  ['FIORE D’ULIVO FLORENZA', 'Fiore d’Ulivo Florenza'],
+  ["LUNE D'ÉTÉ PARIS", "Lune d'Été Paris"],
+  ['CHAMBRE À COUCHER COMPLÈTE', 'Chambre à Coucher Complète'],
+  ['MONTRE AL-HARAMAIN', 'Montre Al-Haramain'],
+  ['LG 4K UHD. 55', 'LG 4K UHD. 55'],
+  ['212 MEN NYC', '212 Men NYC'],
+  ['NOVA M 11', 'Nova M 11'],
+  ['VASELINE MEN – EXTRA HYDRATION 400 ML', 'Vaseline Men – Extra Hydration 400 ml'],
+  ['💎 IMPRESSIO – LA PARFUM GALLERIA', '💎 Impressio – La Parfum Galleria'],
+  ['✨ ABAYA PRESTIGE 🇷🇴', '✨ Abaya Prestige 🇷🇴'],
+  ['ALFAJR الفجر', 'Alfajr الفجر'],
+  ['HP SPROUT ALL-IN ONE', 'HP Sprout All-In One'],
+  ['BIG XXL', 'Big XXL'],
+  ['RADO', 'Rado'],
+  ['Montre KEEP MOVING', 'Montre KEEP MOVING'],
+  ['Mocassins Clarks', 'Mocassins Clarks'],
+  ['4K', '4K'],
+]) {
+  check(`majuscules : « ${avant} » → « ${apres} »`, mc.fixAllCaps(avant) === apres, mc.fixAllCaps(avant));
+}
+check('ligne : nom en majuscules corrigé dans le catalogue', mc.toCatalogRow({ ...base, name: 'PUR ÉLÉGANCE' })!.title === 'Pur Élégance');
+
 // --- fichier CSV complet ---
 {
   const products = [
