@@ -26,6 +26,8 @@ async function serve(_request: Request, _context: Context): Promise<Response> {
     const res = await fetch(`${supabaseUrl}/rest/v1/${query}`, {
       headers: { apikey: supabaseKey, range: `${from}-${from + PAGE - 1}`, 'range-unit': 'items' },
     });
+    // 416 : plus rien après la page précédente (le nombre d'articles tombait pile sur un multiple de 1000)
+    if (res.status === 416 && from > 0) break;
     if (!res.ok) return unavailable();
     const page = await res.json().catch(() => null);
     if (!Array.isArray(page)) return unavailable();
