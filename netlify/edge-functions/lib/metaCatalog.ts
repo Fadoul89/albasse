@@ -31,6 +31,50 @@ export function hasBrandName(name: string): boolean {
   return BRAND_REGEX.test(cleanText(name));
 }
 
+// Noms écrits tout en MAJUSCULES : Meta les met moins en avant (« Content is in uppercase »). Pour le catalogue seulement
+// (le nom sur le site ne change pas), « PUR ÉLÉGANCE » devient « Pur Élégance », « FIORE D’ULIVO » devient « Fiore d’Ulivo ».
+// Les noms qui ont déjà des minuscules ne sont jamais touchés.
+const SMALL_WORDS = new Set(['de', 'du', 'des', 'la', 'le', 'les', 'et', 'à', 'au', 'aux', 'pour', 'en', 'sur', 'avec', 'of', 'the', 'and']);
+const KEEP_UPPER = new Set(['LG', 'HP', 'TV', 'UHD', 'HD', 'XL', 'XXL', 'XXXL', 'NYC', 'USB', 'LED', 'EDP', 'EDT', 'IX', 'GPS', 'SMS']);
+const UNITS: Record<string, string> = { ML: 'ml', CL: 'cl', KG: 'kg', G: 'g', MM: 'mm', CM: 'cm' };
+
+function capitalizeWord(word: string): string {
+  return word.replace(/\p{L}+/gu, (part) => part.charAt(0).toLocaleUpperCase('fr') + part.slice(1).toLocaleLowerCase('fr'));
+}
+
+function caseToken(token: string, first: boolean, previous: string): string {
+  if (!/\p{Lu}/u.test(token)) return token; // chiffres, signes, emoji, arabe
+  if (/\d/.test(token)) return token; // 4K, F1, 2ON2, 50000 : gardé tel quel
+  if (KEEP_UPPER.has(token.replace(/[^\p{L}\p{N}]/gu, ''))) return token; // « UHD. » aussi
+  if (UNITS[token] && /\d$/.test(previous)) return UNITS[token];
+  const lower = token.toLocaleLowerCase('fr');
+  if (!first && SMALL_WORDS.has(lower)) return lower;
+  // d’Ulivo, l’Eau : la petite élision reste en minuscule
+  const elision = lower.match(/^([dl])(['’])(.+)$/u);
+  if (elision) return `${first ? elision[1].toUpperCase() : elision[1]}${elision[2]}${capitalizeWord(elision[3])}`;
+  if (token.length === 1 && !first) return token; // « NOVA M 11 » : la lettre seule reste
+  return capitalizeWord(token);
+}
+
+export function fixAllCaps(title: string): string {
+  const letters = title.match(/[\p{Lu}\p{Ll}]/gu) || [];
+  if (letters.length < 2 || letters.some((c) => c !== c.toLocaleUpperCase('fr'))) return title;
+  const parts = title.split(/(\s+)/);
+  let first = true;
+  let previous = '';
+  return parts
+    .map((part) => {
+      if (/^\s+$/.test(part) || part === '') return part;
+      const out = caseToken(part, first, previous);
+      // après un tiret seul (« IMPRESSIO – LA PARFUM »), le mot suivant commence comme un nouveau nom
+      if (/^[–—-]$/.test(part)) first = true;
+      else if (/\p{L}|\d/u.test(part)) first = false;
+      previous = part;
+      return out;
+    })
+    .join('');
+}
+
 export const CATALOG_COLUMNS = [
   'id', 'title', 'description', 'availability', 'condition', 'price', 'sale_price', 'link', 'image_link', 'additional_image_link', 'brand', 'product_type',
 ] as const;
@@ -76,7 +120,7 @@ export interface CatalogRow {
 export function toCatalogRow(p: CatalogProduct, excludeBrands = EXCLUDE_BRAND_NAMES): CatalogRow | null {
   const imgs = photos(p.images);
   const price = amount(p.price);
-  const title = cut(cleanText(p.name), 150);
+  const title = fixAllCaps(cut(cleanText(p.name), 150));
   if (!p.id || !p.slug || !title || imgs.length === 0 || price <= 0) return null;
   if (excludeBrands && hasBrandName(p.name)) return null;
   const before = amount(p.compare_at_price);
