@@ -16,15 +16,23 @@ export interface CatalogProduct {
 }
 
 // Noms de grandes marques : Meta refuse les copies de marques (règle « contrefaçon ») et peut restreindre le compte publicitaire
-// si le catalogue en contient trop. Le patron a choisi de TOUT mettre (6 décembre 2026, 52 articles concernés) : EXCLUDE_BRAND_NAMES = false.
-// Pour écarter ces articles du catalogue (ils restent en vente sur le site) : passer EXCLUDE_BRAND_NAMES à true.
+// si le catalogue en contient trop. 6 décembre 2026 : le patron avait d'abord choisi de tout mettre ; 7 décembre 2026 : « retire la montre
+// Élégance Dorée du catalogue et les autres grandes marques » → EXCLUDE_BRAND_NAMES = true. Ces articles restent en vente sur le site.
+// Mode, montres, lunettes et parfums seulement : l'électronique (Apple, Samsung, LG, HP…) reste dans le catalogue.
 // Le nom doit être un mot entier : « Thermos Isothermes » ou « AZARA MAN » ne sont pas visés.
-export const EXCLUDE_BRAND_NAMES = false;
+export const EXCLUDE_BRAND_NAMES = true;
 export const BRAND_WORDS = [
   'gucci', 'rolex', 'fendi', 'louis vuitton', 'vuitton', 'lv', 'chanel', 'dior', 'hermes', 'hermès', 'prada', 'versace', 'balenciaga', 'cartier',
-  'patek', 'audemars', 'omega', 'nike', 'adidas', 'jordan', 'lacoste', 'hugo boss', 'armani', 'zara', 'burberry', 'givenchy', 'yves saint laurent',
+  'patek', 'audemars', 'omega', 'nike', 'adidas', 'jordan', 'lacoste', 'hugo boss', 'boss', 'armani', 'zara', 'burberry', 'givenchy', 'yves saint laurent',
   'ysl', 'tom ford', 'bulgari', 'bvlgari', 'tiffany', 'hublot', 'tag heuer', 'puma', 'new balance', 'supreme', 'off-white', 'moncler', 'valentino',
+  'jean paul gaultier', 'gaultier', 'ck one', 'calvin klein', 'kouros', 'lalique', 'paco rabanne', 'invictus', 'sauvage', 'creed', 'montblanc',
+  'mont blanc', 'guess', 'michael kors', 'louboutin', 'rado', 'tissot', 'fossil', 'casio', 'seiko', 'longines', 'chopard', 'breitling', 'swatch',
+  'ray-ban', 'rayban', 'oakley', 'timberland', 'clarks',
 ];
+
+// Articles écartés à la main (adresse de la fiche) : la photo montre un logo de grande marque alors que le nom n'en parle pas.
+// « Montre Femme Élégance Dorée » : logo Louis Vuitton sur le cadran (retirée à la demande du patron, 7 décembre 2026).
+export const EXCLUDED_SLUGS = ['montre-femme-elegance-doree'];
 const BRAND_REGEX = new RegExp(`(?<![\\p{L}\\p{N}])(?:${BRAND_WORDS.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+')).join('|')})(?![\\p{L}\\p{N}])`, 'iu');
 
 export function hasBrandName(name: string): boolean {
@@ -122,7 +130,7 @@ export function toCatalogRow(p: CatalogProduct, excludeBrands = EXCLUDE_BRAND_NA
   const price = amount(p.price);
   const title = fixAllCaps(cut(cleanText(p.name), 150));
   if (!p.id || !p.slug || !title || imgs.length === 0 || price <= 0) return null;
-  if (excludeBrands && hasBrandName(p.name)) return null;
+  if (excludeBrands && (hasBrandName(p.name) || EXCLUDED_SLUGS.includes(p.slug))) return null;
   const before = amount(p.compare_at_price);
   const onSale = before > price;
   const description = cut(cleanText(p.description) || title, 5000);
