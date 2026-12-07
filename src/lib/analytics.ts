@@ -103,11 +103,43 @@ function matchPlatform(text: string): TrafficSource | null {
   return null;
 }
 
+// Le nom court que Meta met dans le lien de la publicité (utm_source) : fb = Facebook, an = Audience Network, msg = Messenger, ig = Instagram.
+// Cherché sur le mot entier : « fb » seul ne doit pas reconnaître n'importe quel texte.
+function matchUtmSource(utmSource: string): TrafficSource | null {
+  const value = utmSource.trim();
+  if (/^(fb|facebook|an|msg|meta)$/i.test(value)) return 'Facebook';
+  if (/^(ig|instagram)$/i.test(value)) return 'Instagram';
+  return matchPlatform(value);
+}
+
 interface DetectedAttribution {
   source: TrafficSource;
   utmSource: string | null;
   utmMedium: string | null;
   utmCampaign: string | null;
+}
+
+// Durée, pages vues et compte de la visite : via la fonction track_session_heartbeat (add-session-heartbeat.sql). Un visiteur anonyme ne peut
+// pas modifier directement sa ligne (la lecture est réservée aux admins) : l'ancienne mise à jour ne changeait rien, sans erreur.
+// Une base où le script n'est pas lancé (fonction absente) garde l'ancienne méthode.
+async function sendSessionBeat(fields: { duration?: number; pageViews?: number; userId?: string }): Promise<void> {
+  if (!sessionId) return;
+  const { error } = await supabase.rpc('track_session_heartbeat', {
+    p_session_id: sessionId,
+    p_duration: fields.duration ?? null,
+    p_page_views: fields.pageViews ?? null,
+    p_user_id: fields.userId ?? null,
+  });
+  if (!error) return;
+  if ((error as { code?: string }).code !== 'PGRST202') return;
+  const legacy: Record<string, unknown> = {};
+  if (fields.duration !== undefined) {
+    legacy.duration_seconds = fields.duration;
+    legacy.last_seen_at = new Date().toISOString();
+  }
+  if (fields.pageViews !== undefined) legacy.page_views = fields.pageViews;
+  if (fields.userId !== undefined) legacy.user_id = fields.userId;
+  if (Object.keys(legacy).length > 0) await supabase.from('visitor_sessions').update(legacy).eq('id', sessionId);
 }
 
 // une base où add-source-report.sql n'est pas encore lancé ne connaît pas les nouvelles colonnes : on réessaie alors sans elles
@@ -125,13 +157,16 @@ function detectAttribution(): DetectedAttribution {
     const utmMedium = params.get('utm_medium');
     const utmCampaign = params.get('utm_campaign');
 
-    // Trafic explicitement identifie comme publicite/campagne payante
+    // Trafic explicitement identifie comme publicite/campagne payante.
+    // Une publicité Facebook ou Instagram compte dans « Facebook » / « Instagram » (le détail par campagne garde utm_medium = paid) ;
+    // les autres publicités restent dans « Publicité / campagne ».
     if (utmMedium && /paid|cpc|ads?|sponsor/i.test(utmMedium)) {
-      return { source: 'Publicité / campagne', utmSource, utmMedium, utmCampaign };
+      const platform = utmSource ? matchUtmSource(utmSource) : null;
+      return { source: platform === 'Facebook' || platform === 'Instagram' ? platform : 'Publicité / campagne', utmSource, utmMedium, utmCampaign };
     }
 
     if (utmSource) {
-      const platform = matchPlatform(utmSource);
+      const platform = matchUtmSource(utmSource);
       return { source: platform ?? 'Autre', utmSource, utmMedium, utmCampaign };
     }
 
@@ -190,10 +225,7 @@ export function initAnalyticsSession(userId: string | null): Promise<void> {
     heartbeatTimer = setInterval(async () => {
       if (!sessionId) return;
       elapsedSeconds += HEARTBEAT_SECONDS;
-      await supabase
-        .from('visitor_sessions')
-        .update({ duration_seconds: elapsedSeconds, last_seen_at: new Date().toISOString() })
-        .eq('id', sessionId);
+      await sendSessionBeat({ duration: elapsedSeconds });
     }, HEARTBEAT_SECONDS * 1000);
   })();
 
@@ -203,13 +235,13 @@ export function initAnalyticsSession(userId: string | null): Promise<void> {
 export async function attachUserToSession(userId: string) {
   currentUserId = userId;
   if (!isSupabaseConfigured || !sessionId) return;
-  await supabase.from('visitor_sessions').update({ user_id: userId }).eq('id', sessionId);
+  await sendSessionBeat({ userId });
 }
 
 export async function trackPageView() {
   if (!isSupabaseConfigured || !sessionId) return;
   pageViews += 1;
-  await supabase.from('visitor_sessions').update({ page_views: pageViews }).eq('id', sessionId);
+  await sendSessionBeat({ pageViews });
 }
 
 export async function trackProductView(productId: string) {
