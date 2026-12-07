@@ -22,7 +22,7 @@ async function serve(_request: Request, _context: Context): Promise<Response> {
   // la base rend au plus 1000 lignes par demande : on lit page par page
   const all: CatalogProduct[] = [];
   for (let from = 0; from < MAX; from += PAGE) {
-    const query = 'products?is_active=eq.true&select=id,name,slug,description,price,compare_at_price,images,stock,categories(name)&order=created_at.desc,id.asc';
+    const query = 'products?is_active=eq.true&select=id,name,slug,description,price,compare_at_price,is_flash_sale,flash_sale_ends_at,promo_ends_at,images,stock,categories(name)&order=created_at.desc,id.asc';
     const res = await fetch(`${supabaseUrl}/rest/v1/${query}`, {
       headers: { apikey: supabaseKey, range: `${from}-${from + PAGE - 1}`, 'range-unit': 'items' },
     });
