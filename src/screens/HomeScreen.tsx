@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, FlatList, Pressable, Animated, Easing, useWindowDimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { Image } from 'expo-image';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../navigation/types';
@@ -31,6 +32,12 @@ import { articleCount, buildHomeSections, moreLabel } from '../lib/homeSections'
 import { useWebPageMeta } from '../lib/webPageMeta';
 
 const ONLINE_REFRESH_MS = 30000;
+
+// Fond du titre ALBASSE SHOPPING (7 décembre 2026, demande du patron) : le désert de l'Ennedi, un chameau et le drapeau du Tchad.
+// Version allégée (WebP 1200 px, ~140 Ko au lieu de 2,5 Mo). Cadrée en haut (8 %) : le chameau, l'homme et le drapeau restent visibles
+// sur téléphone ET sur ordinateur (bandeau large et bas). Un voile bleu du site garde le titre lisible et se fond dans la suite de la page.
+const BANNER_IMAGE = require('../../assets/accueil-desert.webp');
+const BANNER_VEIL = ['rgba(7, 36, 105, 0.42)', 'rgba(7, 36, 105, 0.82)'] as const;
 
 const CHAD_YELLOW = '#FECB00';
 const CHAD_RED = '#D21034';
@@ -156,6 +163,17 @@ export function HomeScreen() {
         colors={[colors.panelAlt, colors.background]}
         style={styles.banner}
       >
+        {/* l'image de fond et son voile, derrière le titre (décor : rien à lire pour un lecteur d'écran) */}
+        <Image
+          source={BANNER_IMAGE}
+          style={StyleSheet.absoluteFill}
+          contentFit="cover"
+          contentPosition={{ left: '50%', top: '8%' }}
+          accessible={false}
+          alt=""
+          testID="home-banner-image"
+        />
+        <LinearGradient colors={BANNER_VEIL} style={StyleSheet.absoluteFill} pointerEvents="none" />
         {/* seul <h1> de la page (web) : accessibilityRole="header" sans niveau devient un vrai <h1> (react-native-web) */}
         <View accessibilityRole="header">
           <Text style={styles.brand}>ALBASSE</Text>
@@ -430,6 +448,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
+    overflow: 'hidden',
   },
   homeBlackFridayBadge: { marginTop: 10 },
   brand: {
