@@ -13,6 +13,10 @@ export interface CatalogProduct {
   images?: string[] | null;
   stock?: number | null;
   categories?: { name?: string | null } | null;
+  // promotion en cours (ancien prix barré) : voir saleEndsAt
+  is_flash_sale?: boolean | null;
+  flash_sale_ends_at?: string | null;
+  promo_ends_at?: string | null;
 }
 
 // Noms de grandes marques : Meta refuse les copies de marques (règle « contrefaçon ») et peut restreindre le compte publicitaire
@@ -85,6 +89,7 @@ export function fixAllCaps(title: string): string {
 
 export const CATALOG_COLUMNS = [
   'id', 'title', 'description', 'availability', 'condition', 'price', 'sale_price', 'link', 'image_link', 'additional_image_link', 'brand', 'product_type',
+  'sale_price_effective_date',
 ] as const;
 
 // une cellule CSV : entre guillemets si elle contient une virgule, un guillemet ou un retour à la ligne
@@ -96,6 +101,34 @@ export function csvCell(value: unknown): string {
 function amount(value: unknown): number {
   const n = Number(value);
   return Number.isFinite(n) ? Math.round(n) : 0;
+}
+
+// Ancien prix barré : la MÊME règle que le site (src/lib/promotions.ts, shownOldPrice ; les deux sont comparées par
+// tests/seo/meta-catalog.test.ts). Seulement pendant une vente flash ou une promotion en cours, et seulement pour une vraie remise
+// (5 % à 60 %). 7 décembre 2026 : avant, le catalogue montrait la promo dès qu'un ancien prix était enregistré, même après la fin de la
+// promotion (le site, lui, ne l'affichait plus). Renvoie l'heure de fin de la promotion, ou null s'il n'y a pas de promotion à montrer.
+const MIN_DISCOUNT_PCT = 5;
+const MAX_DISCOUNT_PCT = 60;
+const endTime = (iso: string | null | undefined): number => {
+  const t = iso ? Date.parse(iso) : NaN;
+  return Number.isFinite(t) ? t : 0;
+};
+
+export function saleEndsAt(p: CatalogProduct, now: number = Date.now()): number | null {
+  const price = Number(p.price);
+  const before = Number(p.compare_at_price);
+  if (!Number.isFinite(price) || !Number.isFinite(before) || price <= 0 || before <= price) return null;
+  const pct = (1 - price / before) * 100;
+  if (pct < MIN_DISCOUNT_PCT || pct > MAX_DISCOUNT_PCT) return null;
+  const ends: number[] = [];
+  if (p.is_flash_sale && endTime(p.flash_sale_ends_at) > now) ends.push(endTime(p.flash_sale_ends_at));
+  if (endTime(p.promo_ends_at) > now) ends.push(endTime(p.promo_ends_at));
+  return ends.length ? Math.max(...ends) : null;
+}
+
+// une heure au format que Meta lit, à l'heure de N'Djamena (UTC+1, pas d'heure d'été) : « 2026-12-14T23:59+01:00 »
+export function ndjamenaTime(ms: number): string {
+  return `${new Date(ms + 3_600_000).toISOString().slice(0, 16)}+01:00`;
 }
 
 // seulement les vraies adresses de photo (https), sans doublon
@@ -117,6 +150,8 @@ export interface CatalogRow {
   condition: string;
   price: string;
   sale_price: string;
+  // « début/fin » de la promotion : Meta arrête d'afficher la promo à la fin, même avant de relire le catalogue
+  sale_price_effective_date: string;
   link: string;
   image_link: string;
   additional_image_link: string;
@@ -125,14 +160,15 @@ export interface CatalogRow {
 }
 
 // Un article du site → une ligne du catalogue, ou null s'il ne peut pas y aller (sans photo, sans prix ; nom de grande marque si excludeBrands).
-export function toCatalogRow(p: CatalogProduct, excludeBrands = EXCLUDE_BRAND_NAMES): CatalogRow | null {
+export function toCatalogRow(p: CatalogProduct, excludeBrands = EXCLUDE_BRAND_NAMES, now: number = Date.now()): CatalogRow | null {
   const imgs = photos(p.images);
   const price = amount(p.price);
   const title = fixAllCaps(cut(cleanText(p.name), 150));
   if (!p.id || !p.slug || !title || imgs.length === 0 || price <= 0) return null;
   if (excludeBrands && (hasBrandName(p.name) || EXCLUDED_SLUGS.includes(p.slug))) return null;
   const before = amount(p.compare_at_price);
-  const onSale = before > price;
+  const saleEnd = saleEndsAt(p, now);
+  const onSale = saleEnd !== null;
   const description = cut(cleanText(p.description) || title, 5000);
   return {
     id: String(p.id),
@@ -143,6 +179,7 @@ export function toCatalogRow(p: CatalogProduct, excludeBrands = EXCLUDE_BRAND_NA
     // prix barré (ancien prix) → price ; prix payé → sale_price, comme sur le site
     price: `${onSale ? before : price} XAF`,
     sale_price: onSale ? `${price} XAF` : '',
+    sale_price_effective_date: saleEnd !== null ? `${ndjamenaTime(now)}/${ndjamenaTime(saleEnd)}` : '',
     link: `${SITE_URL}/produit/${encodeURIComponent(p.slug)}`,
     image_link: imgs[0],
     additional_image_link: imgs.slice(1, 4).join(','),
@@ -151,12 +188,12 @@ export function toCatalogRow(p: CatalogProduct, excludeBrands = EXCLUDE_BRAND_NA
   };
 }
 
-export function buildCatalogCsv(products: CatalogProduct[], excludeBrands = EXCLUDE_BRAND_NAMES): { csv: string; kept: number; skipped: number } {
+export function buildCatalogCsv(products: CatalogProduct[], excludeBrands = EXCLUDE_BRAND_NAMES, now: number = Date.now()): { csv: string; kept: number; skipped: number } {
   const lines = [CATALOG_COLUMNS.join(',')];
   const seen = new Set<string>();
   let skipped = 0;
   for (const p of products) {
-    const row = toCatalogRow(p, excludeBrands);
+    const row = toCatalogRow(p, excludeBrands, now);
     if (!row || seen.has(row.id)) {
       skipped++;
       continue;
