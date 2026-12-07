@@ -25,6 +25,8 @@ import { CURVE_INSET, CurvedGlass } from './CurvedGlass';
 import { MenuAdCard } from './MenuAdCard';
 import { useStoreSettings } from '../hooks/useStoreSettings';
 import { menuAdItems, menuAdTarget } from '../lib/menuAd';
+import { isWhatsAppUrl } from '../lib/whatsappClicks';
+import { trackWhatsAppClick } from '../lib/analytics';
 import type { AdItem } from '../types';
 import { YoutubeIcon } from './YoutubeIcon';
 import { YOUTUBE_CHANNEL_URL, YOUTUBE_SUBSCRIBE_URL } from '../lib/youtube';
@@ -147,6 +149,7 @@ export function SideMenu({ visible, onClose, categories }: { visible: boolean; o
   const openAd = (item: AdItem) => {
     const target = menuAdTarget(item.link);
     if (!target) return;
+    if (target.kind === 'external' && isWhatsAppUrl(target.url)) void trackWhatsAppClick('menu');
     go(() => {
       if (target.kind === 'product') navigation.navigate('Product', { slug: target.slug });
       else if (target.kind === 'category') navigation.navigate('Category', { slug: target.slug });

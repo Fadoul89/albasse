@@ -12,7 +12,7 @@ import { useProducts } from '../hooks/useProducts';
 import { useStoreSettings } from '../hooks/useStoreSettings';
 import { useToastStore } from '../store/toastStore';
 import { supabase } from '../lib/supabase';
-import { getCurrentSessionId } from '../lib/analytics';
+import { getCurrentSessionId, trackWhatsAppClick } from '../lib/analytics';
 import { getProductSales } from '../lib/assistantData';
 import type { SalesMap } from '../lib/assistantSales';
 import { isSeniorProfession, productAdLine, zaraAdsDelaySeconds } from '../lib/zaraAds';
@@ -100,6 +100,7 @@ export function SmartPromotionPopup() {
       const row = data as { slug: string; is_active: boolean } | null;
       if (row && row.is_active !== false) return navigation.navigate('Product', { slug: row.slug });
     }
+    void trackWhatsAppClick('offre', promotion.product_id);
     await Linking.openURL(action.url);
   };
 
@@ -107,7 +108,10 @@ export function SmartPromotionPopup() {
   // avec l'offre déjà écrite. Une promotion sans article ni catégorie ciblés n'a que WhatsApp.
   const hasTarget = !!promotion.product_id || !!promotion.category_id;
   const whatsappUrl = promoWhatsappUrl(promotion, isAuthenticated ? firstName : null);
-  const openWhatsapp = () => Linking.openURL(whatsappUrl);
+  const openWhatsapp = () => {
+    void trackWhatsAppClick('offre', promotion.product_id);
+    return Linking.openURL(whatsappUrl);
+  };
 
   // client connecté : le choix compte comme « bénéficiaire » (compteur de l'offre, vérifié par la base)
   const choose = async (to: 'offer' | 'whatsapp') => {

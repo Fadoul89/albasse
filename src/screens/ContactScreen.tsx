@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, Linking } from 'react-native';
 import { useStoreSettings } from '../hooks/useStoreSettings';
+import { trackWhatsAppClick } from '../lib/analytics';
 import { colors, fonts, radius, spacing } from '../theme';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { GoldButton } from '../components/GoldButton';
@@ -34,7 +35,10 @@ export function ContactScreen() {
         {settings.whatsapp && (
           <GoldButton
             label="Discuter sur WhatsApp"
-            onPress={() => Linking.openURL(`https://wa.me/${settings.whatsapp!.replace(/[^0-9]/g, '')}`)}
+            onPress={() => {
+              void trackWhatsAppClick('contact');
+              Linking.openURL(`https://wa.me/${settings.whatsapp!.replace(/[^0-9]/g, '')}`);
+            }}
             style={{ marginTop: spacing.lg }}
           />
         )}
