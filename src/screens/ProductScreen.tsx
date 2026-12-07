@@ -26,7 +26,7 @@ import { rootOf } from '../lib/subCategories';
 import { useCartStore } from '../store/cartStore';
 import { useToastStore } from '../store/toastStore';
 import { useAuthStore } from '../store/authStore';
-import { trackProductView, trackAddToCart } from '../lib/analytics';
+import { trackProductView, trackAddToCart, trackWhatsAppClick } from '../lib/analytics';
 import { endProductView, enrichProductMeta, startProductView, trackVariant } from '../lib/browsingTracker';
 import { facebookSharerUrl, shareOnFacebook } from '../lib/facebookShare';
 import { linkedinShareUrl, shareOnLinkedIn } from '../lib/linkedinShare';
@@ -197,6 +197,7 @@ export function ProductScreen({ route }: Props) {
 
   const orderOnWhatsApp = () => {
     trackAddToCart(product.id, 'whatsapp');
+    void trackWhatsAppClick('produit', product.id);
     const lines = [
       'Bonjour Albasse Shopping, je veux commander :',
       `🛍️ ${product.name.trim()}`,

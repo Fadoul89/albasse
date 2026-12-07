@@ -5,6 +5,7 @@ import { useSourcePerformance, PERIOD_LABELS, SOURCE_STYLE, type Period } from '
 import { formatDuration } from '../../lib/formatDuration';
 import { sharePercent } from '../../lib/visitStats';
 import { hostHint } from '../../lib/sourceReport';
+import { clicksLabel } from '../../lib/whatsappClicks';
 import { colors, fonts, radius, spacing } from '../../theme';
 import { ScreenHeader } from '../../components/ScreenHeader';
 import { DateField } from '../../components/DateField';
@@ -31,6 +32,7 @@ export function AdminSourcePerformanceScreen() {
     hasFirstVisit,
     unattributed,
     otherHosts,
+    whatsapp,
     isLoading,
     refresh,
   } = useSourcePerformance();
@@ -179,6 +181,51 @@ export function AdminSourcePerformanceScreen() {
                 </Text>
               ) : null}
             </Section>
+
+            {whatsapp ? (
+              <Section title="💬 Clics WhatsApp">
+                <Text style={styles.note} testID="whatsapp-clicks-total">
+                  {whatsapp.clicks > 0
+                    ? `${clicksLabel(whatsapp.clicks)} sur un bouton WhatsApp du site, par ${whatsapp.visitors} personne${whatsapp.visitors > 1 ? 's' : ''}.`
+                    : 'Aucun clic sur un bouton WhatsApp du site sur cette période.'}
+                </Text>
+                {whatsapp.placements.length > 0 ? <Text style={styles.waSubtitle}>Quel bouton</Text> : null}
+                {whatsapp.placements.map((p) => (
+                  <View key={p.key} style={styles.hostRow} testID={`whatsapp-clicks-placement-${p.key}`}>
+                    <Text style={[styles.hostName, { flex: 1 }]}>{p.label}</Text>
+                    <Text style={styles.hostCount}>{p.clicks}</Text>
+                  </View>
+                ))}
+                {whatsapp.sources.length > 0 ? <Text style={styles.waSubtitle}>D'où viennent ces clients</Text> : null}
+                {whatsapp.sources.map((s) => {
+                  const style = SOURCE_STYLE[s.key as keyof typeof SOURCE_STYLE];
+                  return (
+                    <View key={s.key} style={styles.hostRow} testID={`whatsapp-clicks-source-${s.key}`}>
+                      <Text style={[styles.hostName, { flex: 1 }, style && { color: style.color }]}>
+                        {style ? `${style.emoji} ` : ''}
+                        {s.key}
+                      </Text>
+                      <Text style={styles.hostCount}>{s.clicks}</Text>
+                    </View>
+                  );
+                })}
+                {whatsapp.products.length > 0 ? <Text style={styles.waSubtitle}>Articles les plus demandés</Text> : null}
+                {whatsapp.products.slice(0, 5).map((p) => (
+                  <View key={p.productId} style={styles.hostRow} testID={`whatsapp-clicks-product-${p.productId}`}>
+                    <Text style={[styles.hostName, { flex: 1 }]} numberOfLines={1}>
+                      {p.name}
+                    </Text>
+                    <Text style={styles.hostCount}>{p.clicks}</Text>
+                  </View>
+                ))}
+                <Text style={styles.hostFoot}>
+                  Tous les boutons WhatsApp du site sont comptés depuis le 7 décembre 2026 : fiche article, bas de page, page Contact, fenêtre de
+                  l'offre, Zara, commande hors de N'Djamena, publicités du menu et de la bannière. Un clic n'est pas encore une commande : le
+                  client peut ne pas envoyer le message. Facebook et TikTok reçoivent aussi ces clics (événement « Contact ») pour mieux viser
+                  vos publicités.
+                </Text>
+              </Section>
+            ) : null}
 
             {otherHosts ? (
               <Section title="🔎 D'où viennent les visiteurs « Autre » ?">
@@ -389,4 +436,5 @@ const styles = StyleSheet.create({
   hostHint: { color: colors.creamFaint, fontFamily: fonts.body, fontSize: 11, marginTop: 2 },
   hostCount: { color: colors.goldLight, fontFamily: fonts.bodyBold, fontSize: 14 },
   hostFoot: { color: colors.creamFaint, fontFamily: fonts.body, fontSize: 11, lineHeight: 16 },
+  waSubtitle: { color: colors.creamMuted, fontFamily: fonts.bodySemiBold, fontSize: 12, marginTop: 4 },
 });

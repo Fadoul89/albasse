@@ -3,6 +3,8 @@ import { View, Pressable, StyleSheet, Linking, Animated, Easing, type LayoutChan
 import { Image } from 'expo-image';
 import { colors, radius } from '../theme';
 import type { AdItem } from '../types';
+import { isWhatsAppUrl } from '../lib/whatsappClicks';
+import { trackWhatsAppClick } from '../lib/analytics';
 
 const ROTATE_MS = 4500;
 const CUBE_MS = 900; // durée de la rotation du cube
@@ -75,7 +77,13 @@ export function SideAdBanner({ items, height = 120 }: { items: AdItem[]; height?
   const renderSlot = (item: AdItem, active: boolean) => {
     const image = <Image accessibilityLabel="Publicité Albasse Shopping" source={{ uri: item.image_url }} style={styles.image} contentFit="cover" />;
     return item.link && active ? (
-      <Pressable style={styles.slot} onPress={() => Linking.openURL(item.link!)}>
+      <Pressable
+        style={styles.slot}
+        onPress={() => {
+          if (isWhatsAppUrl(item.link)) void trackWhatsAppClick('banniere');
+          Linking.openURL(item.link!);
+        }}
+      >
         {image}
       </Pressable>
     ) : (

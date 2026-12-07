@@ -16,8 +16,9 @@ import {
   type SourceReport,
   type SourceRow,
 } from '../lib/sourceReport';
+import { parseWhatsAppReport, type WhatsAppReport } from '../lib/whatsappClicks';
 
-export type { Attribution, CampaignRow, Leaderboard, OtherHost, ReportTotals, SourceRow };
+export type { Attribution, CampaignRow, Leaderboard, OtherHost, ReportTotals, SourceRow, WhatsAppReport };
 
 export type Period = 'today' | 'yesterday' | '7d' | '30d' | 'month' | 'lastMonth' | 'custom';
 
@@ -117,6 +118,8 @@ export function useSourcePerformance() {
   const [report, setReport] = useState<SourceReport | null>(null);
   // comment ranger les ventes : la première visite du client (par défaut) ou la visite où il a commandé
   const [attribution, setAttribution] = useState<Attribution>('first');
+  // les clics sur les boutons WhatsApp (add-whatsapp-clicks.sql) ; null tant que ce script n'est pas lancé : la page n'en parle pas
+  const [whatsapp, setWhatsapp] = useState<WhatsAppReport | null>(null);
   const [isLoading, setIsLoading] = useState(isSupabaseConfigured);
 
   const refresh = async () => {
@@ -131,7 +134,11 @@ export function useSourcePerformance() {
 
     // La base compte elle-même (exact, sans la limite de 1 000 lignes par demande) : visiteurs, nouveaux, temps moyen, pages, articles vus, paniers,
     // commandes, ventes, vraies visites, campagnes. En cas d'erreur (script pas lancé) : null, et l'ancienne lecture ligne par ligne prend le relais.
-    const reportRes = await supabase.rpc('admin_source_report', { p_since: startIso, p_until: endIso });
+    const [reportRes, whatsappRes] = await Promise.all([
+      supabase.rpc('admin_source_report', { p_since: startIso, p_until: endIso }),
+      supabase.rpc('admin_whatsapp_clicks', { p_since: startIso, p_until: endIso }),
+    ]);
+    setWhatsapp(whatsappRes.error ? null : parseWhatsAppReport(whatsappRes.data));
     const exact = reportRes.error ? null : parseSourceReport(reportRes.data, TRAFFIC_SOURCES);
     if (exact) {
       setReport(exact);
@@ -289,6 +296,7 @@ export function useSourcePerformance() {
     hasFirstVisit,
     unattributed,
     otherHosts,
+    whatsapp,
     isLoading,
     refresh,
   };

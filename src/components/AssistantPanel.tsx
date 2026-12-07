@@ -27,6 +27,7 @@ import { texts } from '../lib/assistantText';
 import { openInChrome } from '../lib/pwaInstallPrompt';
 import { downloadOrOpenInvoice } from '../lib/invoiceDownload';
 import { ASSISTANT_NAME, WHATSAPP_URL } from '../constants/assistant';
+import { trackWhatsAppClick } from '../lib/analytics';
 import { photoAllowed } from '../lib/zaraPhotoCore';
 
 const AVATAR = require('../../assets/assistante-avatar.jpg');
@@ -351,6 +352,7 @@ export function AssistantPanel() {
     switch (action.kind) {
       case 'whatsapp':
         // avec un message déjà écrit pour l'équipe (prix de gros...) si le bouton en porte un
+        void trackWhatsAppClick('zara');
         Linking.openURL(action.payload ? `${WHATSAPP_URL}?text=${encodeURIComponent(action.payload)}` : WHATSAPP_URL);
         return;
       case 'register':
@@ -477,7 +479,10 @@ export function AssistantPanel() {
           </Pressable>
         ) : null}
         <Pressable
-          onPress={() => Linking.openURL(WHATSAPP_URL)}
+          onPress={() => {
+            void trackWhatsAppClick('zara');
+            Linking.openURL(WHATSAPP_URL);
+          }}
           hitSlop={8}
           style={compact ? [styles.headerWhatsappRound, styles.roundCompact] : styles.headerWhatsapp}
           accessibilityRole="link"

@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, Pressable, Linking } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useStoreSettings } from '../hooks/useStoreSettings';
+import { trackWhatsAppClick } from '../lib/analytics';
 import { colors, fonts, radius, spacing } from '../theme';
 import { YoutubeIcon } from './YoutubeIcon';
 import { YOUTUBE_CHANNEL_URL } from '../lib/youtube';
@@ -37,7 +38,10 @@ export function StoreFooter() {
 
       {settings.whatsapp && (
         <Pressable
-          onPress={() => Linking.openURL(`https://wa.me/${settings.whatsapp!.replace(/[^0-9]/g, '')}`)}
+          onPress={() => {
+            void trackWhatsAppClick('bas_de_page');
+            Linking.openURL(`https://wa.me/${settings.whatsapp!.replace(/[^0-9]/g, '')}`);
+          }}
         >
           <Text style={styles.line}>💬 WhatsApp : {settings.whatsapp}</Text>
         </Pressable>

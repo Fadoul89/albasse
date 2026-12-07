@@ -19,6 +19,7 @@ import { GiftWrapOption } from '../components/GiftWrapOption';
 import { ScheduledDeliveryPicker } from '../components/ScheduledDeliveryPicker';
 import { formatSlot, slotProblem, slotToIso } from '../lib/scheduledDelivery';
 import { trackTikTokEvent } from '../lib/tiktokPixel';
+import { trackWhatsAppClick } from '../lib/analytics';
 import type { PaymentMethod, City } from '../types';
 import { isHomeCity } from '../lib/deliveryRules';
 import { useStoreSettings } from '../hooks/useStoreSettings';
@@ -453,7 +454,8 @@ export function CheckoutScreen() {
               style={styles.whatsappBtn}
               testID="checkout-wa-outside-btn"
               accessibilityRole="button"
-              onPress={() =>
+              onPress={() => {
+                void trackWhatsAppClick('hors_ville', item.product.id);
                 Linking.openURL(
                   outsideOrderUrl({
                     productName: item.product.name,
@@ -463,8 +465,8 @@ export function CheckoutScreen() {
                     city: city.trim(),
                     siteUrl: `https://www.albasseshopping.com/produit/${item.product.slug}`,
                   })
-                )
-              }
+                );
+              }}
             >
               <Text style={styles.whatsappBtnText}>{OUTSIDE_TEXT.fr.button}</Text>
             </Pressable>

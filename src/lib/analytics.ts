@@ -2,8 +2,10 @@ import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase, isSupabaseConfigured } from './supabase';
 import { trackTikTokEvent } from './tiktokPixel';
+import { trackMetaEvent } from './metaPixel';
 import { referrerHostOf, shortText } from './referrerHost';
 import { normalizeReferralCode } from './affiliateStats';
+import type { WhatsAppPlacement } from './whatsappClicks';
 
 const HEARTBEAT_SECONDS = 20;
 const VISITOR_ID_KEY = 'albasse_visitor_id';
@@ -228,6 +230,23 @@ export async function trackAddToCart(productId: string, channel: 'site' | 'whats
   const base = { session_id: sessionId, user_id: currentUserId, product_id: productId };
   const { error } = await supabase.from('cart_events').insert({ ...base, channel });
   if (missingColumn(error, ['channel'])) await supabase.from('cart_events').insert(base);
+}
+
+// Un clic sur un bouton WhatsApp du site (lib/whatsappClicks.ts, table whatsapp_clicks). À appeler SANS attendre (void …) juste avant
+// d'ouvrir WhatsApp : le lien doit s'ouvrir tout de suite, sinon le navigateur du téléphone peut le bloquer. Facebook et TikTok reçoivent
+// l'événement « Contact » (seulement avec l'accord cookies, comme les autres événements) : ils apprennent qui écrit à la boutique.
+// Le client n'est pas noté ici : la visite (session_id) suffit pour savoir d'où il vient. Table absente (script pas lancé) : rien n'est compté.
+export async function trackWhatsAppClick(placement: WhatsAppPlacement, productId?: string | null) {
+  const product = productId || null;
+  trackTikTokEvent('Contact', product ? { content_id: product, content_type: 'product', description: placement } : { description: placement });
+  trackMetaEvent('Contact', product ? { content_name: placement, content_ids: [product], content_type: 'product' } : { content_name: placement });
+  if (!isSupabaseConfigured) return;
+  try {
+    const sid = sessionId ?? (await getCurrentSessionId(currentUserId));
+    await supabase.from('whatsapp_clicks').insert({ session_id: sid, placement, product_id: product });
+  } catch {
+    // le clic n'est pas compté, WhatsApp s'est ouvert quand même
+  }
 }
 
 export function stopAnalyticsSession() {
