@@ -78,12 +78,15 @@ check('prix 0 : écarté', mc.toCatalogRow({ ...base, price: 0 }) === null);
 check('sans adresse (slug) : écarté', mc.toCatalogRow({ ...base, slug: '' }) === null);
 
 // --- grandes marques ---
-for (const name of ['Rolex ', 'Montre Femme Gucci ', 'Lunettes Cartier ', 'baskets Nike Air Max', "Terre d'Hermès", 'Imagination Louis Vuitton', 'Hugo Boss Bottled Unlimited', 'Sac à main ZARA', 'Sac LV', 'Patek Philippe', '❤️ Sì Passione – Giorgio Armani']) {
+for (const name of ['Rolex ', 'Montre Femme Gucci ', 'Lunettes Cartier ', 'baskets Nike Air Max', "Terre d'Hermès", 'Imagination Louis Vuitton', 'Hugo Boss Bottled Unlimited', 'Sac à main ZARA', 'Sac LV', 'Patek Philippe', '❤️ Sì Passione – Giorgio Armani',
+  'Boss Bottled Elixir', 'cK one', 'Jean Paul Gaultier noir', 'Kouros', 'Lalique White', 'Paco Rabanne 1 Million', 'Rado', 'Ray-Ban Clubmaster', 'Parfum SAUVAGE', 'Timberland khaki', 'Tissot montre', 'Fossil', 'Casio Edifice', 'Mocassins Clarks']) {
   check(`marque reconnue : ${name.trim()}`, mc.hasBrandName(name));
-  check(`marque gardée par défaut (choix du patron) : ${name.trim()}`, mc.toCatalogRow({ ...base, name }) !== null);
-  check(`marque écartée si on le demande : ${name.trim()}`, mc.toCatalogRow({ ...base, name }, true) === null);
+  check(`marque écartée (choix du patron, 7 décembre) : ${name.trim()}`, mc.toCatalogRow({ ...base, name }) === null);
+  check(`marque gardée si on remet le réglage à « tout mettre » : ${name.trim()}`, mc.toCatalogRow({ ...base, name }, false) !== null);
 }
-for (const name of ['2 Thermos Isothermes ', 'AZARA MAN', 'Montre KEEP MOVING', 'Hersh 55', 'Ensemble Diorama', 'Pumpkin parfum', 'Djellaba homme à capuche']) {
+check('montre Élégance Dorée (logo Louis Vuitton sur la photo) écartée', mc.toCatalogRow({ ...base, name: 'Montre Femme Élégance Dorée', slug: 'montre-femme-elegance-doree' }) === null);
+for (const name of ['2 Thermos Isothermes ', 'AZARA MAN', 'Montre KEEP MOVING', 'Hersh 55', 'Ensemble Diorama', 'Pumpkin parfum', 'Djellaba homme à capuche',
+  'Apple iMac Retina 2019', 'Samsung Galaxy M17e 5G', 'LG Smart 4K 32', 'HP Sprout All-In One', 'Maca Boost Coffee', 'Abaya élégante iPhone 18']) {
   check(`pas une marque : ${name.trim()}`, !mc.hasBrandName(name));
 }
 
@@ -120,10 +123,10 @@ check('ligne : nom en majuscules corrigé dans le catalogue', mc.toCatalogRow({ 
     { ...base, id: 'p3', name: 'Rolex', slug: 'rolex' },
     { ...base, id: 'p1', slug: 'doublon' },
   ];
-  check('CSV : réglage du patron = tout mettre', mc.EXCLUDE_BRAND_NAMES === false);
-  const all = mc.buildCatalogCsv(products);
-  check('CSV : marque gardée, doublon écarté', all.kept === 3 && all.skipped === 1, all);
-  const { csv, kept, skipped } = mc.buildCatalogCsv(products, true);
+  check('CSV : réglage du patron = grandes marques écartées', mc.EXCLUDE_BRAND_NAMES === true);
+  const all = mc.buildCatalogCsv(products, false);
+  check('CSV (tout mettre) : marque gardée, doublon écarté', all.kept === 3 && all.skipped === 1, all);
+  const { csv, kept, skipped } = mc.buildCatalogCsv(products);
   const rows = parseCsv(csv);
   check('CSV : en-tête de Meta', rows[0].join(',') === mc.CATALOG_COLUMNS.join(','), rows[0]);
   check('CSV (marques écartées) : 2 articles gardés, 2 écartés (marque + doublon)', kept === 2 && skipped === 2 && rows.length === 3, { kept, skipped, n: rows.length });
@@ -163,7 +166,7 @@ const req = new Request('https://www.albasseshopping.com/catalogue-facebook.csv'
   const text = await res.text();
   check('fonction : 200 + type CSV', res.status === 200 && (res.headers.get('content-type') || '').startsWith('text/csv'), res.status);
   check('fonction : articles actifs seulement, avec la catégorie', calls[0].url.includes('is_active=eq.true') && calls[0].url.includes('categories(name)'), calls[0].url);
-  check('fonction : tous les articles, marques comprises (choix du patron)', text.includes('montre-keep-moving') && text.includes('gucci-g'));
+  check('fonction : grandes marques écartées (choix du patron)', text.includes('montre-keep-moving') && !text.includes('gucci-g'));
   check('fonction : pas indexée par Google', res.headers.get('x-robots-tag') === 'noindex');
 }
 {
