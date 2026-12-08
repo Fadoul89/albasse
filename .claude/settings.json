@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "ask": [
+      "mcp__etoro",
+      "mcp__alpaca__place_stock_order"
+    ]
+  }
+}

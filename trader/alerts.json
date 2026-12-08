@@ -1,0 +1,18 @@
+{
+  "rules": [
+    {
+      "id": "gld-pct_move-2",
+      "symbol": "GLD",
+      "type": "pct_move",
+      "pct": 2.0,
+      "note": "or: mouvement de 2% sur l'ETF GLD"
+    },
+    {
+      "id": "gc=f-pct_move-2",
+      "symbol": "GC=F",
+      "type": "pct_move",
+      "pct": 2.0,
+      "note": "or: mouvement de 2% du future"
+    }
+  ]
+}
