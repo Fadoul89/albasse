@@ -168,7 +168,7 @@ export function HomeScreen() {
           source={BANNER_IMAGE}
           style={StyleSheet.absoluteFill}
           contentFit="cover"
-          contentPosition={{ left: '50%', top: '8%' }}
+          contentPosition={{ left: '70%', top: '8%' }}
           accessible={false}
           alt=""
           testID="home-banner-image"
