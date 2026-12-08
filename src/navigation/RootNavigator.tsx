@@ -91,6 +91,7 @@ import { AdminZaraSettingsScreen } from '../screens/admin/AdminZaraSettingsScree
 import { AdminAffiliatesScreen } from '../screens/admin/AdminAffiliatesScreen';
 import { AdminAffiliateSettingsScreen } from '../screens/admin/AdminAffiliateSettingsScreen';
 import { AdminAffiliateCommissionsScreen } from '../screens/admin/AdminAffiliateCommissionsScreen';
+import { PaymentRetourScreen } from '../screens/PaymentRetourScreen';
 import type { LinkingOptions } from '@react-navigation/native';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -160,6 +161,7 @@ const linking: LinkingOptions<RootStackParamList> = {
       AffiliateDashboard: 'espace-affilie',
       AffiliateProducts: 'espace-affilie/produits',
       OrderConfirmation: 'commande/confirmation',
+      PaymentRetour: 'paiement/retour',
       AdminBestLeads: 'admin/meilleurs-clients',
       Wheel: 'roue-de-la-chance',
       AdminWheel: 'admin/roue-de-la-chance',
@@ -345,6 +347,7 @@ export function RootNavigator() {
             <Stack.Screen name="AdminAffiliates" component={AdminAffiliatesScreen} />
             <Stack.Screen name="AdminAffiliateSettings" component={AdminAffiliateSettingsScreen} />
             <Stack.Screen name="AdminAffiliateCommissions" component={AdminAffiliateCommissionsScreen} />
+            <Stack.Screen name="PaymentRetour" component={PaymentRetourScreen} />
           </Stack.Navigator>
           {showWall && <AccountWall />}
         </View>
