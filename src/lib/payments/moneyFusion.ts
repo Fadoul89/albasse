@@ -1,23 +1,30 @@
-import { supabase } from '../supabase';
 import type { PaymentProvider, PaymentRequest, PaymentResult } from './types';
+
+const PAYMENT_SERVER_URL = process.env.EXPO_PUBLIC_PAYMENT_SERVER_URL ?? '';
 
 export const moneyFusionProvider: PaymentProvider = {
   async initiate(request: PaymentRequest): Promise<PaymentResult> {
+    if (!PAYMENT_SERVER_URL) {
+      return { success: false, reference: null, message: 'Serveur de paiement non configuré.' };
+    }
+
     try {
-      const { data, error } = await supabase.functions.invoke('initiate-moneyfusion-payment', {
-        body: {
+      const response = await fetch(`${PAYMENT_SERVER_URL}/pay`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
           orderId: request.orderId,
-          amount: request.amount,
-          phone: request.phone,
-        },
+          total: request.amount,
+          articles: request.articles ?? [{ Commande: request.amount }],
+          telephone: request.phone,
+          nom: request.name ?? 'Client',
+        }),
       });
 
-      if (error) {
-        return { success: false, reference: null, message: error.message ?? 'Erreur lors de l\'initialisation du paiement.' };
-      }
+      const data = await response.json();
 
-      if (!data?.paymentUrl) {
-        return { success: false, reference: null, message: data?.message ?? 'Réponse inattendue du serveur de paiement.' };
+      if (!data.success || !data.paymentUrl) {
+        return { success: false, reference: null, message: data.message ?? 'Réponse inattendue.' };
       }
 
       return { success: true, reference: data.paymentUrl, message: data.paymentUrl };

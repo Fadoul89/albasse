@@ -5,6 +5,8 @@ export interface PaymentRequest {
   amount: number;
   phone: string;
   orderId: string;
+  name?: string;
+  articles?: Array<Record<string, number>>;
 }
 
 export interface PaymentResult {

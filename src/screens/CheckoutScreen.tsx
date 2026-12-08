@@ -238,6 +238,8 @@ export function CheckoutScreen() {
         amount: grandTotal,
         phone,
         orderId: order.id,
+        name: shippingName,
+        articles: items.map((i) => ({ [i.product.name]: i.product.price })),
       });
 
       const methodLabel = PAYMENT_OPTIONS.find((o) => o.value === method)?.label ?? method;
@@ -548,7 +550,7 @@ export function CheckoutScreen() {
 
         {whatsappOnly ? null : (
           <GoldButton
-            label="Confirmer la commande"
+            label={method === 'moneyfusion' ? 'Payer par Mobile Money' : 'Confirmer la commande'}
             onPress={handleSubmit}
             loading={submitting}
             disabled={items.length === 0}

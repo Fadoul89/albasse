@@ -53,6 +53,7 @@ export type RootStackParamList = {
   AdminAffiliateCommissions: undefined;
   OrderConfirmation: { orderId: string; total: number; instructions: string | null; giftWrap?: boolean; scheduledFor?: string; newAccount?: { phone: string; password: string } };
   PaymentRetour: { token?: string; statut?: string; order_id?: string } | undefined;
+  Merci: { orderId?: string } | undefined;
   AdminBestLeads: undefined;
   Wheel: undefined;
   AdminWheel: undefined;
