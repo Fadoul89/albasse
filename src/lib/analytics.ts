@@ -110,6 +110,7 @@ function matchUtmSource(utmSource: string): TrafficSource | null {
   const value = utmSource.trim();
   if (/^(fb|facebook|an|msg|meta)$/i.test(value)) return 'Facebook';
   if (/^(ig|instagram)$/i.test(value)) return 'Instagram';
+  if (/^(wa|whatsapp)$/i.test(value)) return 'WhatsApp';
   return matchPlatform(value);
 }
 
@@ -159,11 +160,11 @@ function detectAttribution(): DetectedAttribution {
     const utmCampaign = params.get('utm_campaign');
 
     // Trafic explicitement identifie comme publicite/campagne payante.
-    // Une publicité Facebook ou Instagram compte dans « Facebook » / « Instagram » (le détail par campagne garde utm_medium = paid) ;
+    // Une publicité Facebook, Instagram ou WhatsApp compte dans « Facebook » / « Instagram » / « WhatsApp » (le détail par campagne garde utm_medium = paid) ;
     // les autres publicités restent dans « Publicité / campagne ».
     if (utmMedium && /paid|cpc|ads?|sponsor/i.test(utmMedium)) {
       const platform = utmSource ? matchUtmSource(utmSource) : null;
-      return { source: platform === 'Facebook' || platform === 'Instagram' ? platform : 'Publicité / campagne', utmSource, utmMedium, utmCampaign };
+      return { source: platform === 'Facebook' || platform === 'Instagram' || platform === 'WhatsApp' ? platform : 'Publicité / campagne', utmSource, utmMedium, utmCampaign };
     }
 
     if (utmSource) {
