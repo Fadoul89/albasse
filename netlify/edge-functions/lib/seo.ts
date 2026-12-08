@@ -101,15 +101,30 @@ export function homeDescription(categories: SeoCategory[]): string {
   );
 }
 
-// « Montre KEEP MOVING – 11 000 FCFA | Albasse Shopping » (60 caractères au plus quand c'est possible)
+// « Montre KEEP MOVING – 11 000 FCFA au Tchad | Albasse Shopping » (65 caractères au plus).
+// « au Tchad » : les clients tapent « honor x9d prix en fcfa au tchad » (Search Console, décembre 2026).
+// Nom long : on retire d'abord « | Albasse Shopping » (Google affiche déjà le nom du site au-dessus du titre), puis on coupe le nom.
+export const PRODUCT_TITLE_MAX = 65;
 export function productTitle(name: string, price: number | string): string {
-  const suffix = ` – ${fcfa(price)} | ${SITE_NAME}`;
-  const room = Math.max(20, 62 - suffix.length);
-  return `${cut(name, room)}${suffix}`;
+  const clean = cleanText(name);
+  const core = ` – ${fcfa(price)} au Tchad`;
+  const full = `${clean}${core} | ${SITE_NAME}`;
+  if (full.length <= PRODUCT_TITLE_MAX) return full;
+  if (clean.length + core.length <= PRODUCT_TITLE_MAX) return `${clean}${core}`;
+  return `${cut(clean, Math.max(20, PRODUCT_TITLE_MAX - core.length))}${core}`;
+}
+
+// Texte ajouté à TOUTES les fiches (livraison par agence de voyage, ligne de mots-dièse #Tchad…) : utile au client sur la fiche,
+// mais ce n'est pas la description de l'article. Retiré pour la description Google (même règle : productBodyText de src/lib/zaraSeoCore.ts, un test compare).
+export function productBodyText(description: unknown): string {
+  return String(description ?? '')
+    .replace(/🚚 Livraison partout au Tchad, paiement à la livraison[\s\S]*?(?=\n\s*#|$)/u, '')
+    .replace(/(^|\n)\s*(#[\p{L}\p{N}_]+[ \t]*)+\s*$/u, '')
+    .trim();
 }
 
 export function productDescription(p: SeoProduct, categoryName?: string | null): string {
-  const base = cleanText(p.description);
+  const base = cleanText(productBodyText(p.description));
   const price = fcfa(p.price);
   // une description courte mais utile (« 110 Degrees Emper pour homme ») est gardée ; la phrase de secours ne sert que sans description
   if (base.length >= 10) return cut(`${cut(base, 105).replace(/[.\s]+$/, '')}. Prix : ${price}. Livraison au Tchad.`, 160);

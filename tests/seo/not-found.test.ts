@@ -1,7 +1,7 @@
 // Vraie page 404 : une adresse inconnue reçoit le code 404, tout le reste reste intact (netlify/edge-functions/not-found.ts).
 import { readFileSync } from 'node:fs';
 import notFound from '../../netlify/edge-functions/not-found.ts';
-import { isKnownPath, KNOWN_PATHS, KNOWN_PREFIXES, looksLikeFile } from '../../netlify/edge-functions/lib/routes.ts';
+import { isGonePath, isKnownPath, KNOWN_PATHS, KNOWN_PREFIXES, looksLikeFile } from '../../netlify/edge-functions/lib/routes.ts';
 
 let ok = 0;
 let ko = 0;
@@ -64,6 +64,26 @@ async function ask(path: string, opts: { method?: string; status?: number; type?
     check(`${p} ${JSON.stringify(o)} : jamais modifié`, res === origin && res.status === (o.status ?? 200), res.status);
   }
 
+  // anciennes adresses (ancien site, encore dans Google) -> 410 « supprimée pour toujours »
+  for (const p of ['/p/cmo1m7xc6000107ld7tsc0wcd', '/ko/p/cmoecpdi4003604l46g1owcrl', '/id/p/cmoecpdi4003604l46g1owcrl', '/fr', '/fr/', '/follow', '/p']) {
+    const { res } = await ask(p);
+    check(`${p} : code 410`, res.status === 410, res.status);
+    check(`${p} : page de l'application servie, pas d'indexation`, (await res.text()) === SHELL && res.headers.get('x-robots-tag') === 'noindex');
+  }
+  {
+    // /_next/….js : Netlify renvoyait la page d'accueil (200) ; un vrai fichier JS (non HTML) reçoit la petite page « n'existe plus »
+    const shell = await ask('/_next/static/chunks/0bisq7qdf-27v.js');
+    check('/_next/….js servi comme la page d\'accueil : code 410', shell.res.status === 410, shell.res.status);
+    const js = await ask('/_next/static/chunks/0bisq7qdf-27v.js', { type: 'application/javascript', body: 'x()' });
+    const txt = await js.res.text();
+    check('/_next/….js non HTML : code 410 avec une petite page et un lien vers l\'accueil', js.res.status === 410 && txt.includes('href="https://www.albasseshopping.com/"') && /text\/html/.test(js.res.headers.get('content-type') ?? ''), txt.slice(0, 80));
+    const headGone = await ask('/p/abc', { method: 'HEAD' });
+    check('HEAD sur une ancienne adresse : 410 sans contenu', headGone.res.status === 410 && (await headGone.res.text()) === '');
+  }
+  for (const p of ['/', '/app', '/admin/produits', '/produit/ko', '/categorie/fr', '/a/b/c', '/wp-login']) {
+    check(`${p} : n'est PAS une ancienne adresse`, !isGonePath(p));
+  }
+
   // site « page unique » : rien ne change
   env.EXPO_PUBLIC_SINGLE_PAGE = 'cafe';
   const single = await ask('/nimporte-quoi');
@@ -102,6 +122,7 @@ async function ask(path: string, opts: { method?: string; status?: number; type?
     const toml = readFileSync(new URL('../../netlify.toml', import.meta.url), 'utf8');
     const block = toml.slice(toml.indexOf('function = "not-found"') - 40, toml.indexOf('function = "not-found"') + 700);
     check('netlify.toml : not-found sur /* avec les fichiers exclus', /path = "\/\*"\s+function = "not-found"\s+excludedPath = \[/.test(block) && ['/_expo/*', '/assets/*', '/*.js', '/*.css', '/*.png', '/*.jpg', '/*.html', '/*.xml'].every((x) => block.includes(`"${x}"`)), block.slice(0, 200));
+    check('netlify.toml : not-found aussi sur /_next/* (fichiers de l\'ancien site)', /path = "\/_next\/\*"\s+function = "not-found"/.test(toml));
     check('netlify.toml : cache d\'un an pour les fichiers au nom unique, et seulement pour eux', /for = "\/_expo\/static\/\*"\s+\[headers\.values\]\s+Cache-Control = "public, max-age=31536000, immutable"/.test(toml) && /for = "\/assets\/\*"\s+\[headers\.values\]\s+Cache-Control = "public, max-age=31536000, immutable"/.test(toml) && (toml.match(/immutable/g) ?? []).length === 2);
     check('netlify.toml : en-têtes de sécurité', /X-Content-Type-Options = "nosniff"/.test(toml) && /Referrer-Policy = "strict-origin-when-cross-origin"/.test(toml) && /X-Frame-Options = "SAMEORIGIN"/.test(toml));
     check('netlify.toml : pas de Content-Security-Policy ni de HSTS ajoutés à la main (risque de casser le site / déjà géré par Netlify)', !/Content-Security-Policy|Strict-Transport-Security/i.test(toml));

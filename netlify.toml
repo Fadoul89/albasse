@@ -55,6 +55,12 @@
   function = "not-found"
   excludedPath = ["/_expo/*", "/assets/*", "/*.js", "/*.css", "/*.png", "/*.jpg", "/*.jpeg", "/*.gif", "/*.svg", "/*.ico", "/*.webp", "/*.json", "/*.woff", "/*.woff2", "/*.ttf", "/*.mp3", "/*.mp4", "/*.txt", "/*.xml", "/*.html"]
 
+# Fichiers de l'ANCIEN site (/_next/….js, ….css) : la ligne au-dessus les exclut (« /*.js »), et Netlify servait la page d'accueil avec le code 200.
+# Ils passent donc aussi par not-found, qui répond 410 « supprimée pour toujours » (netlify/edge-functions/lib/routes.ts, isGonePath).
+[[edge_functions]]
+  path = "/_next/*"
+  function = "not-found"
+
 # Plan du site et robots.txt toujours à jour (netlify/edge-functions/sitemap.ts)
 [[edge_functions]]
   path = "/sitemap.xml"

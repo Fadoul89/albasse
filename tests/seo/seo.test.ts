@@ -26,9 +26,27 @@ check('fcfa : texte « 15000.00 » accepté', seo.fcfa('15000.00') === '15 000 F
 
 const longName = 'Ensemble survêtement homme coton premium avec capuche et poches zippées édition limitée';
 const title = seo.productTitle(longName, 25000);
-check('titre produit : 62 caractères au plus pour un nom long', title.length <= 62, { title, n: title.length });
-check('titre produit : contient le prix et le nom du site', /25 000 FCFA \| Albasse Shopping$/.test(title), title);
-check('titre produit : nom court gardé en entier', seo.productTitle('Montre KEEP MOVING', 11000) === 'Montre KEEP MOVING – 11 000 FCFA | Albasse Shopping');
+check('titre produit : 65 caractères au plus pour un nom long', title.length <= 65, { title, n: title.length });
+check('titre produit long : nom coupé, prix et « au Tchad » gardés', /^Ensemble survêtement .*… – 25 000 FCFA au Tchad$/.test(title), title);
+check('titre produit : nom court gardé en entier, avec « au Tchad » et le nom du site', seo.productTitle('Montre KEEP MOVING', 11000) === 'Montre KEEP MOVING – 11 000 FCFA au Tchad | Albasse Shopping');
+check('titre produit : 65 caractères pile, le nom du site reste', seo.productTitle('Bonbon VITAMAX KINGSMAN', 16000) === 'Bonbon VITAMAX KINGSMAN – 16 000 FCFA au Tchad | Albasse Shopping');
+check('titre produit : nom moyen, le nom du site est retiré avant de couper le nom', seo.productTitle('Parfum Khamrah Lattafa original', 15000) === 'Parfum Khamrah Lattafa original – 15 000 FCFA au Tchad');
+check('titre produit : espaces en trop retirés', seo.productTitle('  LG   TV 45 ', 130000) === 'LG TV 45 – 130 000 FCFA au Tchad | Albasse Shopping');
+for (const n of ['A', 'Télé LG 45 pouces Smart TV', longName, 'x'.repeat(120)]) {
+  for (const pr of [500, 22500, 130000, 1250000]) {
+    const t = seo.productTitle(n, pr);
+    check(`titre produit ≤ 65 et finit par « au Tchad » ou le nom du site (${n.slice(0, 12)}, ${pr})`, t.length <= 65 && / au Tchad( \| Albasse Shopping)?$/.test(t), { t, n: t.length });
+  }
+}
+
+{
+  // texte de livraison ajouté à toutes les fiches : pas dans la description Google
+  const block = "🚚 Livraison partout au Tchad, paiement à la livraison à N'Djamena.\n📍 Autres villes – envoi par agence de voyage :\n• Sud Voyage / STTL : toutes les villes (Moundou, Kélo, Koumra, Léré, Sarh, Abéché…)\n• Abéché : aussi Abou Aziza / Sonex";
+  const short = seo.productDescription({ name: 'Ibaya', slug: 'ibaya', price: 32500, description: `Ibaya longue et ample.\n\n${block}\n\n#Tchad #NDjamena #AlbasseShopping` });
+  check('description Google : le texte de l\'article, sans le bloc livraison ni les mots-dièse', short === 'Ibaya longue et ample. Prix : 32 500 FCFA. Livraison au Tchad.', short);
+  const only = seo.productDescription({ name: 'Ibaya', slug: 'ibaya', price: 32500, description: `${block}\n\n#Tchad #NDjamena #AlbasseShopping` }, 'Vêtements');
+  check('description Google : bloc livraison seul -> phrase de secours', only.startsWith('Achetez Ibaya (Vêtements) à 32 500 FCFA'), only);
+}
 
 const withDesc = seo.productDescription({ name: 'X', slug: 'x', price: 15000, description: '110 Degrees Emper pour homme\nParfum frais et boisé, tenue de longue durée, flacon de 100 ml.' }, 'Parfums');
 check('description produit : une seule ligne, 160 caractères au plus', !/\n/.test(withDesc) && withDesc.length <= 160, withDesc);
@@ -201,7 +219,7 @@ const ldBlocks = (html: string): any[] => [...html.matchAll(/<script type="appli
   {
     const { res } = await ask(ogPreview, '/produit/montre-keep-moving');
     const html = await res.text();
-    check('produit : titre avec prix', html.includes('<title>Montre KEEP MOVING – 11 000 FCFA | Albasse Shopping</title>'));
+    check('produit : titre avec prix', html.includes('<title>Montre KEEP MOVING – 11 000 FCFA au Tchad | Albasse Shopping</title>'));
     check('produit : canonical = adresse de la fiche', html.includes('<link rel="canonical" href="https://www.albasseshopping.com/produit/montre-keep-moving" />'));
     check('produit : photo principale pour les réseaux', html.includes('<meta property="og:image" content="https://img.example/a.jpg" />'));
     check('produit : prix et stock en méta', html.includes('product:price:amount" content="11000"') && html.includes('content="in stock"'));

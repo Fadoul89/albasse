@@ -1,7 +1,8 @@
 // Zara SEO : règles des descriptions (supabase/functions/zara-seo/rules.ts) et logique de l'écran (src/lib/zaraSeo.ts). Aucun réseau, aucune base.
 // Lancer : node --import ./tests/zara/register.mjs tests/seo/zara-seo.test.ts
 import * as rules from '../../supabase/functions/zara-seo/rules.ts';
-import { descriptionLevel, pickWeak, seoOverview, WEAK_MIN_LEN, BATCH_SIZE, type SeoRow } from '../../src/lib/zaraSeoCore.ts';
+import { descriptionLevel, pickWeak, seoOverview, WEAK_MIN_LEN, BATCH_SIZE, productBodyText, type SeoRow } from '../../src/lib/zaraSeoCore.ts';
+import { productBodyText as seoBodyText } from '../../netlify/edge-functions/lib/seo.ts';
 
 let ok = 0;
 const check = (label: string, cond: unknown, detail?: unknown) => {
@@ -15,6 +16,17 @@ const check = (label: string, cond: unknown, detail?: unknown) => {
 };
 
 const GOOD = 'Montre homme au cadran blanc texturé et bracelet noir souple. Un modèle sobre et élégant, facile à porter au quotidien.';
+
+// --- texte de livraison ajouté à toutes les fiches (8 décembre 2026) : ne compte pas comme description ---
+const BLOCK = "🚚 Livraison partout au Tchad, paiement à la livraison à N'Djamena.\n📍 Autres villes – envoi par agence de voyage :\n• Sud Voyage / STTL : toutes les villes (Moundou, Kélo, Koumra, Léré, Sarh, Abéché…)\n• Abéché : aussi Abou Aziza / Sonex";
+const TAGS = '#Tchad #NDjamena #AlbasseShopping';
+check('bloc livraison seul : fiche « sans description »', descriptionLevel(BLOCK) === 'none' && descriptionLevel(`${BLOCK}\n\n${TAGS}`) === 'none');
+check('description courte + bloc : toujours « trop courte »', descriptionLevel(`Une montre.\n\n${BLOCK}\n\n${TAGS}`) === 'short');
+check('bonne description + bloc : correcte, texte de l\'article gardé', descriptionLevel(`${GOOD}\n\n${BLOCK}`) === 'ok' && productBodyText(`${GOOD}\n\n${BLOCK}\n\n${TAGS}`) === GOOD, productBodyText(`${GOOD}\n\n${BLOCK}\n\n${TAGS}`));
+check('« #1 des ventes » dans une phrase n\'est pas retiré', productBodyText('#1 des ventes, montre solide et légère.') === '#1 des ventes, montre solide et légère.');
+for (const s of [BLOCK, `${GOOD}\n\n${BLOCK}\n\n${TAGS}`, `${GOOD}\n\n${TAGS}`, GOOD, '', `Une montre.\n\n${BLOCK}`, '#1 des ventes, montre solide.']) {
+  check(`même règle sur l'écran admin et pour Google (${JSON.stringify(s.slice(0, 15))})`, productBodyText(s) === seoBodyText(s));
+}
 
 // --- la même limite côté écran et côté serveur ---
 check('seuil « trop courte » identique (écran = fonction serveur)', WEAK_MIN_LEN === rules.MIN_LEN, { app: WEAK_MIN_LEN, serveur: rules.MIN_LEN });

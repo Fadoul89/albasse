@@ -20,8 +20,17 @@ export interface SeoRow {
 
 export type DescriptionLevel = 'none' | 'short' | 'ok';
 
+// Texte ajouté à TOUTES les fiches (livraison par agence de voyage, ligne de mots-dièse #Tchad…) : ce n'est pas la description de l'article,
+// il ne compte donc pas pour dire si une fiche est faible (même règle que productBodyText de netlify/edge-functions/lib/seo.ts, un test compare).
+export function productBodyText(description: unknown): string {
+  return String(description ?? '')
+    .replace(/🚚 Livraison partout au Tchad, paiement à la livraison[\s\S]*?(?=\n\s*#|$)/u, '')
+    .replace(/(^|\n)\s*(#[\p{L}\p{N}_]+[ \t]*)+\s*$/u, '')
+    .trim();
+}
+
 export function descriptionLevel(description: string | null | undefined): DescriptionLevel {
-  const len = String(description ?? '').replace(/\s+/g, ' ').trim().length;
+  const len = productBodyText(description).replace(/\s+/g, ' ').trim().length;
   if (len === 0) return 'none';
   return len < WEAK_MIN_LEN ? 'short' : 'ok';
 }
