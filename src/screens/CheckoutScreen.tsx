@@ -19,6 +19,7 @@ import { GiftWrapOption } from '../components/GiftWrapOption';
 import { ScheduledDeliveryPicker } from '../components/ScheduledDeliveryPicker';
 import { formatSlot, slotProblem, slotToIso } from '../lib/scheduledDelivery';
 import { trackTikTokEvent } from '../lib/tiktokPixel';
+import { trackMetaEvent } from '../lib/metaPixel';
 import { trackWhatsAppClick } from '../lib/analytics';
 import type { PaymentMethod, City } from '../types';
 import { isHomeCity } from '../lib/deliveryRules';
@@ -71,6 +72,12 @@ export function CheckoutScreen() {
       value: total,
       currency: 'XAF',
       content_id: items.map((i) => i.product.id),
+      contents: items.map((i) => ({ content_id: i.product.id, quantity: i.quantity })),
+    });
+    trackMetaEvent('InitiateCheckout', {
+      value: total,
+      currency: 'XAF',
+      content_ids: items.map((i) => i.product.id),
       contents: items.map((i) => ({ content_id: i.product.id, quantity: i.quantity })),
     });
   }, []);

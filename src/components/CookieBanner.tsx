@@ -3,18 +3,27 @@ import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { navigationRef } from '../navigation/navigationRef';
 import { COOKIE_TEXT, onChoiceChange, readChoice, saveChoice, shouldShowBanner, type CookieChoice } from '../lib/cookieConsent';
 import { initTikTokPixel, stopTikTokPixel } from '../lib/tiktokPixel';
+import { initMetaPixel, stopMetaPixel } from '../lib/metaPixel';
 import { colors, fonts, radius, spacing } from '../theme';
 
-/** Applique le choix : « Accepter » charge le pixel TikTok, « Refuser » n'envoie rien (et arrête le pixel si le visiteur change d'avis). */
+/** Applique le choix : « Accepter » charge les pixels TikTok et Meta, « Refuser » n'envoie rien (et les arrête si le visiteur change d'avis). */
 export function applyChoice(choice: CookieChoice) {
   saveChoice(choice);
-  if (choice === 'accepted') initTikTokPixel();
-  else stopTikTokPixel();
+  if (choice === 'accepted') {
+    initTikTokPixel();
+    initMetaPixel();
+  } else {
+    stopTikTokPixel();
+    stopMetaPixel();
+  }
 }
 
-/** Au démarrage : le pixel ne se charge que si le visiteur avait déjà accepté. */
+/** Au démarrage : les pixels ne se chargent que si le visiteur avait déjà accepté. */
 export function startPixelIfAccepted() {
-  if (readChoice() === 'accepted') initTikTokPixel();
+  if (readChoice() === 'accepted') {
+    initTikTokPixel();
+    initMetaPixel();
+  }
 }
 
 export function CookieBanner() {

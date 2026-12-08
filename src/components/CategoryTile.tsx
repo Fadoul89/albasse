@@ -1,8 +1,7 @@
 import React from 'react';
 import { Pressable, Text, StyleSheet } from 'react-native';
 import { Image } from 'expo-image';
-import { useNavigation } from '@react-navigation/native';
-import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useLinkProps } from '@react-navigation/native';
 import type { RootStackParamList } from '../navigation/types';
 import type { Category } from '../types';
 import { colors, fonts, radius } from '../theme';
@@ -18,12 +17,13 @@ const ICONS: Record<string, string> = {
 };
 
 export function CategoryTile({ category }: { category: Category }) {
-  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  // lien réel <a href> sur le web (crawlable par Google) ; sur mobile, c'est juste onPress (pas d'URL native)
+  const linkProps = useLinkProps<RootStackParamList>({ screen: 'Category', params: { slug: category.slug } });
   const thumb = useThumb(category.image_url ?? '');
   return (
     <Pressable
       style={styles.tile}
-      onPress={() => navigation.navigate('Category', { slug: category.slug })}
+      {...linkProps}
     >
       {category.image_url ? (
         <Image accessibilityLabel={category.name} source={{ uri: thumb.uri }} onError={thumb.onError} style={styles.image} contentFit="cover" />

@@ -19,6 +19,7 @@ import { SideAdBanner } from '../components/SideAdBanner';
 import { ChadFlag } from '../components/ChadFlag';
 import { CityClock } from '../components/CityClock';
 import { ZaraAdCard } from '../components/ZaraAdCard';
+import { BlackFridayBadge } from '../components/BlackFridayBadge';
 import { MenuButton, SideMenu } from '../components/SideMenu';
 import { TargetedAdCard } from '../components/TargetedAdCard';
 import { WebPushBanner } from '../components/WebPushBanner';
@@ -28,6 +29,7 @@ import { fetchOnlineCount, onlineLabel } from '../lib/onlineCount';
 import { coldSeasonActive, coldSeasonPicks } from '../lib/coldSeason';
 import { activeFlash, activePromotions, nextPromoChange } from '../lib/promotions';
 import { articleCount, buildHomeSections, moreLabel } from '../lib/homeSections';
+import { useWebPageMeta } from '../lib/webPageMeta';
 
 const ONLINE_REFRESH_MS = 30000;
 
@@ -45,6 +47,10 @@ const TAGLINE_BLUE = '#6EA4FF';
 const TAGLINE_RED = '#FF7A8C';
 
 export function HomeScreen() {
+  useWebPageMeta(
+    'Albasse Shopping – Boutique en ligne au Tchad',
+    "Boutique en ligne au Tchad : mode, chaussures, montres, parfums et plus. Prix en FCFA, livraison dans tout le Tchad, paiement à la livraison à N'Djamena."
+  );
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { products: allProducts, isLoading } = useProducts();
   const products = allProducts.filter((p) => p.is_active);
@@ -168,8 +174,12 @@ export function HomeScreen() {
           testID="home-banner-image"
         />
         <LinearGradient colors={BANNER_VEIL} style={StyleSheet.absoluteFill} pointerEvents="none" />
-        <Text style={styles.brand}>ALBASSE</Text>
-        <Text style={styles.brandSub}>SHOPPING</Text>
+        {/* seul <h1> de la page (web) : accessibilityRole="header" sans niveau devient un vrai <h1> (react-native-web) */}
+        <View accessibilityRole="header">
+          <Text style={styles.brand}>ALBASSE</Text>
+          <Text style={styles.brandSub}>SHOPPING</Text>
+        </View>
+        <BlackFridayBadge style={styles.homeBlackFridayBadge} />
         <View style={styles.taglineFrame} testID="home-tagline" onLayout={(e) => setTagWidth(e.nativeEvent.layout.width)}>
           <View style={styles.taglineRow}>
             <Animated.Text
@@ -440,6 +450,7 @@ const styles = StyleSheet.create({
     borderBottomColor: colors.border,
     overflow: 'hidden',
   },
+  homeBlackFridayBadge: { marginTop: 10 },
   brand: {
     fontFamily: fonts.displayBold,
     fontSize: 34,

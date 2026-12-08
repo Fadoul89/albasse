@@ -18,7 +18,8 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../navigation/types';
 import { colors, fonts, radius, spacing } from '../theme';
 import { useProductBySlug, useProducts } from '../hooks/useProducts';
-import { shownOldPrice } from '../lib/promotions';
+import { shownOldPrice, realDiscountPct, flashActive } from '../lib/promotions';
+import { colorSwatchHex } from '../lib/colorSwatch';
 import { offerTexts, studentDeal } from '../lib/studentOffer';
 import { useReviews } from '../hooks/useReviews';
 import { useCategories } from '../hooks/useCategories';
@@ -40,6 +41,7 @@ import { useStoreSettings } from '../hooks/useStoreSettings';
 import { guestOrderAllowed } from '../lib/accountWall';
 import { WebPushBanner } from '../components/WebPushBanner';
 import { ORDER_WHATSAPP } from '../constants/shopRules'; // numéro WhatsApp qui reçoit les commandes (chiffres uniquement)
+import { useWebPageMeta } from '../lib/webPageMeta';
 
 // badges de confiance (fond transparent, réduits pour le téléphone)
 const BADGE_VERIFIED = require('../../assets/badge-vendeur-verifie.png');
@@ -101,11 +103,12 @@ export function ProductScreen({ route }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [meta?.categorySlug]);
 
-  useEffect(() => {
-    if (Platform.OS === 'web' && product) {
-      document.title = `${product.name} — Albasse Shopping`;
-    }
-  }, [product?.name]);
+  useWebPageMeta(
+    product ? `${product.name} — Albasse Shopping` : 'Albasse Shopping',
+    product
+      ? `${product.name}${category?.name ? ` (${category.name})` : ''} à ${formatXAF(product.price)} sur Albasse Shopping. Livraison dans tout le Tchad, paiement à la livraison à N'Djamena.`
+      : "Boutique en ligne au Tchad : mode, chaussures, montres, parfums et plus. Prix en FCFA, livraison dans tout le Tchad."
+  );
 
   useEffect(() => {
     if (redirectSlug) {
@@ -113,35 +116,17 @@ export function ProductScreen({ route }: Props) {
     }
   }, [redirectSlug]);
 
-  if (!product || !product.is_active) {
-    if (isLoading) {
-      return (
-        <View style={styles.screen}>
-          <ScreenHeader title="Produit" showBack />
-        </View>
-      );
-    }
+  // article retiré ou jamais existé (lien périmé, partagé sur WhatsApp…) : on renvoie directement à l'accueil,
+  // sans page « produit indisponible » à afficher (demande du patron, 28 novembre 2026).
+  const notFound = !isLoading && (!product || !product.is_active);
+  useEffect(() => {
+    if (notFound) navigation.reset({ index: 0, routes: [{ name: 'Tabs', params: { screen: 'Home' } }] });
+  }, [notFound]);
 
-    const suggestions = allProducts.filter((p) => p.is_active).slice(0, 4);
+  if (!product || !product.is_active) {
     return (
       <View style={styles.screen}>
-        <ScreenHeader title="Produit indisponible" showBack />
-        <ScrollView contentContainerStyle={styles.body}>
-          <Text style={styles.notFoundTitle}>Produit indisponible</Text>
-          <Text style={styles.notFound}>
-            Ce produit n'existe plus ou a été retiré de la boutique.
-          </Text>
-          {suggestions.length > 0 && (
-            <>
-              <Text style={[styles.selectorLabel, { marginTop: spacing.xl }]}>Vous aimerez peut-être</Text>
-              <View style={styles.suggestionsGrid}>
-                {suggestions.map((p) => (
-                  <ProductCard key={p.id} product={p} />
-                ))}
-              </View>
-            </>
-          )}
-        </ScrollView>
+        <ScreenHeader title="Produit" showBack />
       </View>
     );
   }
@@ -305,6 +290,8 @@ export function ProductScreen({ route }: Props) {
               {/* offre élèves/étudiants (lib/studentOffer) : le prix de l'offre seulement pour un client qui a écrit « élève » ou « étudiant » dans son compte */}
               {(() => {
                 const deal = studentDeal(product, profile);
+                const oldPrice = !deal ? shownOldPrice(product) : null;
+                const discountPct = oldPrice ? realDiscountPct(product.price, oldPrice) : null;
                 return (
                   <>
                     <View style={styles.priceRow}>
@@ -312,7 +299,15 @@ export function ProductScreen({ route }: Props) {
                       {deal ? (
                         <Text style={styles.comparePrice} testID="product-student-list-price">{formatXAF(deal.listPrice)}</Text>
                       ) : (
-                        shownOldPrice(product) && <Text style={styles.comparePrice} testID="product-old-price">{formatXAF(shownOldPrice(product) as number)}</Text>
+                        oldPrice && <Text style={styles.comparePrice} testID="product-old-price">{formatXAF(oldPrice)}</Text>
+                      )}
+                      {discountPct !== null && (
+                        <View style={styles.discountBadge} testID="product-discount-badge">
+                          <Text style={styles.discountBadgeText}>
+                            {flashActive(product) ? '⚡ ' : '🔥 '}
+                            -{discountPct}%
+                          </Text>
+                        </View>
                       )}
                     </View>
                     {deal ? (
@@ -335,19 +330,23 @@ export function ProductScreen({ route }: Props) {
             <View style={styles.selectorSection}>
               <Text style={styles.selectorLabel}>Couleur</Text>
               <View style={styles.optionsRow}>
-                {product.colors.map((c) => (
-                  <Pressable
-                    key={c}
-                    style={[styles.optionChip, color === c && styles.optionChipActive]}
-                    onPress={() => {
-                      setColor(c);
-                      setColorChosen(true);
-                      if (meta) trackVariant(meta, 'color', c);
-                    }}
-                  >
-                    <Text style={[styles.optionText, color === c && styles.optionTextActive]}>{c}</Text>
-                  </Pressable>
-                ))}
+                {product.colors.map((c) => {
+                  const swatch = colorSwatchHex(c);
+                  return (
+                    <Pressable
+                      key={c}
+                      style={[styles.optionChip, styles.colorChip, color === c && styles.optionChipActive]}
+                      onPress={() => {
+                        setColor(c);
+                        setColorChosen(true);
+                        if (meta) trackVariant(meta, 'color', c);
+                      }}
+                    >
+                      {swatch && <View style={[styles.colorDot, { backgroundColor: swatch }]} />}
+                      <Text style={[styles.optionText, color === c && styles.optionTextActive]}>{c}</Text>
+                    </Pressable>
+                  );
+                })}
               </View>
             </View>
           )}
@@ -451,7 +450,7 @@ export function ProductScreen({ route }: Props) {
 
       <View style={styles.footer}>
         <VibrateView style={{ flex: 1 }} delayMs={300} testID="product-order-vibrate">
-          <GoldButton label="Commander" variant="gold" onPress={handleOrder} />
+          <GoldButton label="Commander" variant="gold" onPress={handleOrder} magnetic />
         </VibrateView>
       </View>
     </View>
@@ -461,8 +460,6 @@ export function ProductScreen({ route }: Props) {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   shareIcon: { color: colors.gold, fontSize: 20, fontFamily: fonts.bodyBold },
-  notFoundTitle: { fontFamily: fonts.display, fontSize: 22, color: colors.cream, marginBottom: 8 },
-  notFound: { color: colors.creamFaint, fontFamily: fonts.body, fontSize: 14 },
   suggestionsGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', marginTop: spacing.md },
   mainImage: { width, aspectRatio: 0.85, backgroundColor: colors.panel },
   thumbRow: { paddingHorizontal: spacing.md, paddingVertical: spacing.sm, gap: 8 },
@@ -491,6 +488,10 @@ const styles = StyleSheet.create({
     textDecorationLine: 'line-through',
   },
   studentOffer: { fontFamily: fonts.bodySemiBold, fontSize: 13, lineHeight: 19, color: colors.goldLight, marginTop: 6 },
+  discountBadge: { backgroundColor: colors.red, borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 4 },
+  discountBadgeText: { color: colors.cream, fontFamily: fonts.bodyBold, fontSize: 12 },
+  colorChip: { flexDirection: 'row', alignItems: 'center', gap: 7 },
+  colorDot: { width: 14, height: 14, borderRadius: 7, borderWidth: 1, borderColor: 'rgba(244, 239, 228, 0.4)' },
   waOrderBtn: {
     backgroundColor: '#25D366',
     borderRadius: radius.md,

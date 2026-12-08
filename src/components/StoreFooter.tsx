@@ -1,7 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, Pressable, Linking } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useLinkProps } from '@react-navigation/native';
 import { useStoreSettings } from '../hooks/useStoreSettings';
 import { trackWhatsAppClick } from '../lib/analytics';
 import { colors, fonts, radius, spacing } from '../theme';
@@ -11,7 +10,11 @@ import type { RootStackParamList } from '../navigation/types';
 
 export function StoreFooter() {
   const { settings } = useStoreSettings();
-  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  // liens réels <a href> sur le web (crawlable par Google) ; sur mobile, c'est juste onPress
+  const termsLink = useLinkProps<RootStackParamList>({ screen: 'Terms' });
+  const returnsLink = useLinkProps<RootStackParamList>({ screen: 'ReturnPolicy' });
+  const privacyLink = useLinkProps<RootStackParamList>({ screen: 'PrivacyPolicy' });
+  const contactLink = useLinkProps<RootStackParamList>({ screen: 'Contact' });
 
   const addressLine = [settings.address, settings.postal_code, settings.city, settings.country]
     .filter(Boolean)
@@ -66,16 +69,16 @@ export function StoreFooter() {
       </Pressable>
 
       <View style={styles.legalRow} testID="footer-legal-links">
-        <Pressable onPress={() => navigation.navigate('Terms')} hitSlop={8} accessibilityRole="link" testID="footer-terms">
+        <Pressable {...termsLink} hitSlop={8} testID="footer-terms">
           <Text style={styles.legalLink}>Conditions générales</Text>
         </Pressable>
-        <Pressable onPress={() => navigation.navigate('ReturnPolicy')} hitSlop={8} accessibilityRole="link" testID="footer-returns">
+        <Pressable {...returnsLink} hitSlop={8} testID="footer-returns">
           <Text style={styles.legalLink}>Conditions de retour</Text>
         </Pressable>
-        <Pressable onPress={() => navigation.navigate('PrivacyPolicy')} hitSlop={8} accessibilityRole="link" testID="footer-privacy">
+        <Pressable {...privacyLink} hitSlop={8} testID="footer-privacy">
           <Text style={styles.legalLink}>Confidentialité</Text>
         </Pressable>
-        <Pressable onPress={() => navigation.navigate('Contact')} hitSlop={8} accessibilityRole="link" testID="footer-contact">
+        <Pressable {...contactLink} hitSlop={8} testID="footer-contact">
           <Text style={styles.legalLink}>Contact</Text>
         </Pressable>
       </View>

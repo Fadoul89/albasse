@@ -1,6 +1,7 @@
 import { supabase, isSupabaseConfigured } from './supabase';
 import { getCurrentSessionId, getCurrentReferrerSource } from './analytics';
 import { trackTikTokEvent } from './tiktokPixel';
+import { trackMetaEvent } from './metaPixel';
 import { currentDevice } from './assistantAttribution';
 import { isMissingColumn } from './dbErrors';
 import { trackCartEvent } from './browsingTracker';
@@ -77,6 +78,7 @@ export async function createOrder(input: CreateOrderInput): Promise<{ order: Ord
   if (!isSupabaseConfigured) {
     trackTikTokEvent('PlaceAnOrder', { value: input.total, currency: 'XAF', content_id: contentIds, contents });
     trackTikTokEvent('CompletePayment', { value: input.total, currency: 'XAF', content_id: contentIds, contents });
+    trackMetaEvent('Purchase', { value: input.total, currency: 'XAF', content_ids: contentIds, contents });
     return { order, error: null };
   }
 
@@ -127,5 +129,6 @@ export async function createOrder(input: CreateOrderInput): Promise<{ order: Ord
   for (const i of input.items) trackCartEvent({ id: i.product.id, name: i.product.name, slug: i.product.slug, categoryId: i.product.category_id }, 'purchase');
   trackTikTokEvent('PlaceAnOrder', { value: input.total, currency: 'XAF', content_id: contentIds, contents });
   trackTikTokEvent('CompletePayment', { value: input.total, currency: 'XAF', content_id: contentIds, contents });
+  trackMetaEvent('Purchase', { value: input.total, currency: 'XAF', content_ids: contentIds, contents });
   return { order, error: null };
 }

@@ -55,6 +55,7 @@ import { SmartPromotionPopup } from '../components/SmartPromotionPopup';
 import { WheelPopup } from '../components/WheelPopup';
 import { WHEEL_ENABLED } from '../lib/featureFlags';
 import { AppDownloadPopup } from '../components/AppDownloadPopup';
+import { LogoUpdateGuide } from '../components/LogoUpdateGuide';
 import { IosInstallGuide } from '../components/IosInstallGuide';
 import { GlowBorder } from '../components/GlowBorder';
 import { AdminStoreSettingsScreen } from '../screens/admin/AdminStoreSettingsScreen';
@@ -351,6 +352,8 @@ export function RootNavigator() {
         {!mfaGate && <AdminOrderAlert />}
         {/* le tutoriel iPhone reste disponible sans compte : la page /installer le demande aux visiteurs qui n'ont pas encore de compte */}
         {!SINGLE && <IosInstallGuide />}
+        {/* ne dépend pas du mur « compte obligatoire » : vise ceux qui ont DÉJÀ l'app installée, pas les nouveaux visiteurs */}
+        {!SINGLE && !mfaGate && <LogoUpdateGuide />}
         {!signUpFirst && !SINGLE && !mfaGate && (
           <>
             <Assistant />

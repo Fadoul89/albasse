@@ -2,8 +2,7 @@ import React from 'react';
 import { Pressable, View, Text, StyleSheet, Platform, useWindowDimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Image } from 'expo-image';
-import { useNavigation } from '@react-navigation/native';
-import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useLinkProps } from '@react-navigation/native';
 import type { RootStackParamList } from '../navigation/types';
 import type { Product } from '../types';
 import { realDiscountPct, shownOldPrice } from '../lib/promotions';
@@ -11,6 +10,7 @@ import { useThumb } from '../lib/imageVariants';
 import { colors, fonts, radius, spacing } from '../theme';
 import { StarRating } from './StarRating';
 import { FavoriteButton } from './FavoriteButton';
+import { BlackFridayBadge } from './BlackFridayBadge';
 
 // largeur par défaut (accueil, articles du même genre…) : selon la fenêtre ACTUELLE (avant : figée à l'ouverture du site)
 function cardWidth(windowWidth: number, columns: number) {
@@ -31,7 +31,8 @@ function shineDelay(seed: string): object {
 
 // width : la largeur exacte donnée par une grille (useProductGrid) ; sinon, la largeur par défaut selon columns
 export function ProductCard({ product, columns = 2, width }: { product: Product; columns?: number; width?: number }) {
-  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  // lien réel <a href> sur le web (crawlable par Google) ; sur mobile, c'est juste onPress (pas d'URL native)
+  const linkProps = useLinkProps<RootStackParamList>({ screen: 'Product', params: { slug: product.slug } });
   const { width: windowWidth } = useWindowDimensions();
   const CARD_WIDTH = width ?? cardWidth(windowWidth, columns);
   // l'ancien prix et le « -X % » seulement pendant une vraie promotion (vente flash ou promotion de Zara en cours)
@@ -43,7 +44,7 @@ export function ProductCard({ product, columns = 2, width }: { product: Product;
     <Pressable
       testID={`product-card-${product.slug}`}
       style={[styles.card, { width: CARD_WIDTH }]}
-      onPress={() => navigation.navigate('Product', { slug: product.slug })}
+      {...linkProps}
     >
       <View style={styles.imageWrap}>
         <Image accessibilityLabel={product.name} source={{ uri: thumb.uri }} onError={thumb.onError} style={styles.image} contentFit="cover" transition={150} />
@@ -52,6 +53,7 @@ export function ProductCard({ product, columns = 2, width }: { product: Product;
             <Text style={styles.badgeText}>-{discount}%</Text>
           </View>
         )}
+        {discount && <BlackFridayBadge compact style={styles.blackFridayBadge} />}
         <FavoriteButton productId={product.id} likes={product.likes_count} style={styles.favoriteBtn} />
       </View>
       <Text style={styles.name} numberOfLines={1}>
@@ -99,6 +101,7 @@ const styles = StyleSheet.create({
     paddingVertical: 3,
   },
   badgeText: { color: '#ffffff', fontFamily: fonts.bodyBold, fontSize: 11 },
+  blackFridayBadge: { position: 'absolute', top: 30, left: 8 },
   favoriteBtn: { position: 'absolute', top: 8, right: 8 },
   name: { color: colors.cream, fontFamily: fonts.bodySemiBold, fontSize: 13, marginBottom: 5 },
   priceRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, rowGap: 4, marginBottom: 4 },

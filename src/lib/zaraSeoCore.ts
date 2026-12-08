@@ -23,10 +23,12 @@ export type DescriptionLevel = 'none' | 'short' | 'ok';
 // Texte ajouté à TOUTES les fiches (livraison par agence de voyage, ligne de mots-dièse #Tchad…) : ce n'est pas la description de l'article,
 // il ne compte donc pas pour dire si une fiche est faible (même règle que productBodyText de netlify/edge-functions/lib/seo.ts, un test compare).
 export function productBodyText(description: unknown): string {
-  return String(description ?? '')
+  const lines = String(description ?? '')
     .replace(/🚚 Livraison partout au Tchad, paiement à la livraison[\s\S]*?(?=\n\s*#|$)/u, '')
-    .replace(/(^|\n)\s*(#[\p{L}\p{N}_]+[ \t]*)+\s*$/u, '')
-    .trim();
+    .split(/\r?\n/);
+  while (lines.length > 0 && lines[lines.length - 1].trim() === '') lines.pop();
+  if (lines.length > 0 && /^(#\S+\s*)+$/.test(lines[lines.length - 1].trim())) lines.pop();
+  return lines.join('\n').trim();
 }
 
 export function descriptionLevel(description: string | null | undefined): DescriptionLevel {

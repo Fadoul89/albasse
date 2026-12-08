@@ -27,6 +27,19 @@ import {
 const formatXAF = (n: number) => `${Math.round(n).toLocaleString('fr-FR')} FCFA`;
 const RUN_COLS = 'id,created_at,run_date,mode,status,error,approved_at,planned:summary->>recipientCount,blocking:summary->>blocking';
 
+// Ventes en gros (ONG / B2B, add-b2b-prospects.sql) : liste + bouton d'envoi manuel, l'envoi lui-même passe par brevo-email (action "b2b_send")
+interface B2bProspect {
+  id: string;
+  name: string;
+  type: string;
+  email: string;
+  phone: string | null;
+  notes: string | null;
+  status: 'a_contacter' | 'contacte' | 'reponse' | 'gagne' | 'perdu';
+  last_contacted_at: string | null;
+}
+const B2B_STATUS_LABELS: Record<B2bProspect['status'], string> = { a_contacter: 'À contacter', contacte: 'Contacté', reponse: 'A répondu', gagne: 'Gagné', perdu: 'Perdu' };
+
 // la fonction « brevo-email » : le serveur seul parle à Brevo (la clé n'est jamais ici)
 async function callFn(action: string, extra: Record<string, unknown> = {}): Promise<any> {
   try {
@@ -52,8 +65,14 @@ export function AdminMarketingAIScreen() {
   const [confirmText, setConfirmText] = useState('');
   const [form, setForm] = useState({ run_hour: '9', daily_limit: '50', min_days_between: '7', max_per_30_days: '3', require_approval: true });
   const [preview, setPreview] = useState<string | null>(null);
+  const [prospects, setProspects] = useState<B2bProspect[]>([]);
   const latest = useRef(0);
   const now = Date.now();
+
+  const loadProspects = useCallback(async () => {
+    const r = await supabase.from('b2b_prospects').select('id,name,type,email,phone,notes,status,last_contacted_at').order('created_at', { ascending: true });
+    setProspects((r.data ?? []) as B2bProspect[]);
+  }, []);
 
   const load = useCallback(async () => {
     const mine = ++latest.current;
@@ -91,8 +110,9 @@ export function AdminMarketingAIScreen() {
     if (profile?.is_admin) {
       void load();
       void loadReport();
+      void loadProspects();
     }
-  }, [profile?.is_admin, load, loadReport]);
+  }, [profile?.is_admin, load, loadReport, loadProspects]);
 
   if (!profile?.is_admin) {
     return (
@@ -163,6 +183,16 @@ export function AdminMarketingAIScreen() {
   const sync = () =>
     run('sync', 'marketing_sync', {}, (r) => (r.ok ? { ok: true, text: `Résultats lus chez Brevo : ${r.synced} e-mail(s) mis à jour${r.suppressed ? `, ${r.suppressed} adresse(s) mise(s) en suppression` : ''}${r.stopped ? ` (arrêt : ${r.stopped})` : ''}.` } : { ok: false, text: 'Brevo n’a pas répondu. Réessayez plus tard.' }), loadReport);
 
+  const sendB2b = (p: B2bProspect) =>
+    run(`b2b-${p.id}`, 'b2b_send', { prospect_id: p.id }, (r) => {
+      if (r.reason === 'no_key') return { ok: false, text: 'La clé Brevo (BREVO_API_KEY) est absente des Secrets de la fonction brevo-email.' };
+      if (r.reason === 'not_found') return { ok: false, text: 'Ce prospect n’existe plus.' };
+      if (r.reason === 'no_products') return { ok: false, text: 'Les articles de l’offre sont introuvables ou plus en vente.' };
+      if (r.reason === 'brevo') return { ok: false, text: `Brevo a refusé l’envoi : ${String(r.detail ?? r.status ?? '')}` };
+      if (!r.ok) return { ok: false, text: 'L’envoi a échoué. Réessayez.' };
+      return { ok: true, text: `Offre envoyée à ${r.to}.` };
+    }, loadProspects);
+
   const saveSettings = async () => {
     setBusy('save');
     const { error } = await supabase
@@ -205,6 +235,29 @@ export function AdminMarketingAIScreen() {
             <Text style={styles.msgText}>{message.ok ? '✅ ' : '⚠️ '}{message.text}</Text>
           </View>
         ) : null}
+
+        {/* Ventes en gros (ONG / B2B) */}
+        <View style={styles.card} testID="mkai-b2b">
+          <Text style={styles.cardTitle}>Ventes en gros (ONG / B2B)</Text>
+          <Text style={styles.text}>Offre par e-mail (gilet multi-poches, gilet de sécurité, soulier John Foster, costume — tarifs dégressifs à partir de 10 pièces, vrais prix et stocks du site). Un bouton par contact : rien ne part sans que vous le déclenchiez.</Text>
+          {prospects.length === 0 ? (
+            <Text style={styles.small}>Aucun prospect pour l’instant (table b2b_prospects).</Text>
+          ) : (
+            prospects.map((p) => (
+              <View key={p.id} style={styles.gateRow} testID={`mkai-b2b-${p.id}`}>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.gateLabel}>{p.name}</Text>
+                  <Text style={styles.small}>{p.email}{p.phone ? ` · ${p.phone}` : ''}</Text>
+                  <Text style={styles.small} testID={`mkai-b2b-${p.id}-status`}>{B2B_STATUS_LABELS[p.status]}{p.last_contacted_at ? ` · envoyé ${since(Date.parse(p.last_contacted_at), now)}` : ''}</Text>
+                  {p.notes ? <Text style={styles.small}>{p.notes}</Text> : null}
+                </View>
+                <Pressable style={[styles.small2, busy === `b2b-${p.id}` && { opacity: 0.5 }]} disabled={!!busy} onPress={() => sendB2b(p)} testID={`mkai-b2b-${p.id}-send`}>
+                  <Text style={styles.small2Text}>{busy === `b2b-${p.id}` ? '…' : p.status === 'a_contacter' ? 'Envoyer l’offre' : 'Renvoyer l’offre'}</Text>
+                </Pressable>
+              </View>
+            ))
+          )}
+        </View>
 
         {settings ? (
           <>
