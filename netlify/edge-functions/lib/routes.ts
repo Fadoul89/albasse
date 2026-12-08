@@ -48,6 +48,18 @@ export function looksLikeFile(pathname: string): boolean {
   return /\/[^/]*\.[A-Za-z0-9]{2,6}$/.test(pathname);
 }
 
+/**
+ * Adresses de l'ANCIEN site (avant Albasse Shopping actuel) encore connues de Google :
+ * /p/<code>, /ko/p/<code>, /id/…, /fr, /follow, /_next/… (Search Console, décembre 2026 : elles sortaient même sur la recherche « albasse »).
+ * Elles reçoivent le code 410 « supprimée pour toujours » : Google les retire plus vite qu'avec un 404.
+ * Le site actuel n'a aucune adresse de 2 lettres (/ko, /fr…), ni /p/, ni /_next/.
+ */
+export function isGonePath(pathname: string): boolean {
+  const p = normalizePath(pathname);
+  if (isKnownPath(p)) return false;
+  return /^\/[a-z]{2}(\/|$)/.test(p) || p.startsWith('/p/') || p === '/p' || p === '/follow' || p.startsWith('/_next/');
+}
+
 export function isKnownPath(pathname: string): boolean {
   const p = normalizePath(pathname);
   if (KNOWN_PATHS.includes(p)) return true;
