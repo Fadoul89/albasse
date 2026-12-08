@@ -42,6 +42,7 @@ const PAYMENT_OPTIONS: { value: PaymentMethod; label: string; icon: string }[] =
         { value: 'moov_money' as const, label: 'Moov Money', icon: '📲' },
       ]
     : []),
+  { value: 'moneyfusion', label: 'MoneyFusion', icon: '💳' },
   { value: 'cash_on_delivery', label: 'Paiement à la livraison', icon: '💵' },
 ];
 
@@ -249,11 +250,18 @@ export function CheckoutScreen() {
           : paymentInfo?.number
           ? `Envoyez ${formatXAF(grandTotal)} au ${paymentInfo.number} (${methodLabel}).`
           : `Notre équipe vous contactera au ${phone} pour finaliser le paiement ${methodLabel}.`;
+      } else if (method === 'moneyfusion' && payment.reference) {
+        instructions = 'Vous allez être redirigé vers la page de paiement MoneyFusion.';
       } else {
         instructions = paymentInitiatedText(methodLabel, payment.message);
       }
 
       clearCart();
+
+      if (method === 'moneyfusion' && payment.success && payment.reference) {
+        Linking.openURL(payment.reference).catch(() => {});
+      }
+
       navigation.navigate('OrderConfirmation', {
         orderId: order.id,
         total: grandTotal,

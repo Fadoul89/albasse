@@ -142,7 +142,7 @@ export type OrderStatus =
   | 'delivered'
   | 'cancelled';
 
-export type PaymentMethod = 'airtel_money' | 'moov_money' | 'cash_on_delivery' | 'stripe';
+export type PaymentMethod = 'airtel_money' | 'moov_money' | 'cash_on_delivery' | 'stripe' | 'moneyfusion';
 
 export interface OrderItem {
   product_id: string;

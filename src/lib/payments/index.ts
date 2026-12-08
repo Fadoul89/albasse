@@ -3,6 +3,7 @@ import type { PaymentProvider, PaymentRequest, PaymentResult } from './types';
 import { airtelMoneyProvider } from './airtelMoney';
 import { moovMoneyProvider } from './moovMoney';
 import { cashOnDeliveryProvider } from './cashOnDelivery';
+import { moneyFusionProvider } from './moneyFusion';
 
 export * from './types';
 
@@ -10,6 +11,7 @@ const providers: Partial<Record<PaymentMethod, PaymentProvider>> = {
   airtel_money: airtelMoneyProvider,
   moov_money: moovMoneyProvider,
   cash_on_delivery: cashOnDeliveryProvider,
+  moneyfusion: moneyFusionProvider,
   // stripe: stripeProvider, // a ajouter plus tard
 };
 
