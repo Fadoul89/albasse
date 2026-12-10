@@ -1,30 +1,34 @@
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
-import { colors, spacing } from '../../theme';
-import { GoldButton } from '../../components/GoldButton';
+import { productColors } from './productTheme';
+import { ProductActionButtons } from './ProductActionButtons';
 
 interface Props {
-  onAddToCart: () => void;
-  onBuyNow: () => void;
+  onCommander: () => void;
+  whatsappNumber: string | null;
+  productName: string;
+  productUrl: string;
 }
 
-export function ProductMobileStickyBar({ onAddToCart, onBuyNow }: Props) {
+export function ProductMobileStickyBar({ onCommander, whatsappNumber, productName, productUrl }: Props) {
   return (
     <View style={styles.footer}>
-      <GoldButton label="Ajouter au panier" variant="outline" onPress={onAddToCart} style={{ flex: 1 }} />
-      <GoldButton label="Acheter" variant="gold" onPress={onBuyNow} style={{ flex: 1 }} />
+      <ProductActionButtons
+        onCommander={onCommander}
+        whatsappNumber={whatsappNumber}
+        productName={productName}
+        productUrl={productUrl}
+      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   footer: {
-    flexDirection: 'row',
-    gap: 10,
-    padding: spacing.md,
-    backgroundColor: colors.panelAlt,
+    padding: 12,
+    backgroundColor: productColors.navyBottom,
     borderTopWidth: 1,
-    borderTopColor: colors.border,
+    borderTopColor: productColors.cardBorder,
     position: 'absolute',
     bottom: 0,
     left: 0,
