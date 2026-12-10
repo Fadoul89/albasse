@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     overflow: 'hidden',
     backgroundColor: colors.panel,
-    aspectRatio: 0.8,
+    aspectRatio: 0.9,
     marginBottom: spacing.sm,
   },
   image: { width: '100%', height: '100%' },

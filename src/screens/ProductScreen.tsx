@@ -461,7 +461,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   shareIcon: { color: colors.gold, fontSize: 20, fontFamily: fonts.bodyBold },
   suggestionsGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', marginTop: spacing.md },
-  mainImage: { width, aspectRatio: 0.85, backgroundColor: colors.panel },
+  mainImage: { width, aspectRatio: 0.85, maxHeight: 300, backgroundColor: colors.panel },
   thumbRow: { paddingHorizontal: spacing.md, paddingVertical: spacing.sm, gap: 8 },
   thumb: {
     width: 56,
