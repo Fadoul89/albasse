@@ -550,7 +550,15 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     alignItems: 'center',
   },
-  priceText: { fontFamily: fonts.bodyBold, fontSize: 28, color: '#1a1205', letterSpacing: 0.5 },
+  priceText: {
+    fontFamily: fonts.bodyBold,
+    fontSize: 28,
+    color: '#ffffff',
+    letterSpacing: 0.5,
+    textShadowColor: 'rgba(0,0,0,0.25)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 2,
+  },
   compareRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 8, flexWrap: 'wrap' },
   comparePrice: {
     fontFamily: fonts.body,

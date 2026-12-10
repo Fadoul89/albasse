@@ -27,5 +27,6 @@ export const productColors = {
 export const productGradients = {
   background: ['#103084', '#0b225f', '#071538'] as readonly [string, string, string],
   gold: ['#f3d98f', '#d4a53c'] as readonly [string, string],
-  priceBox: ['#f3d98f', '#cf9a34'] as readonly [string, string],
+  // barre de prix en vert (demande du patron)
+  priceBox: ['#2ec16e', '#149a4c'] as readonly [string, string],
 };
