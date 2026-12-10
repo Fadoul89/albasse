@@ -43,3 +43,5 @@ yarn-error.*
 
 # Local Netlify folder
 .netlify
+video_output/*.mp4
+!video_output/albasse_promo_30s.mp4
