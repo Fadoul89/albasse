@@ -209,7 +209,9 @@ export function HomeScreen() {
           </View>
         </View>
         {/* heure locale des villes du Tchad, une ville toutes les 10 secondes, de la largeur du cadre ci-dessus (demande du patron) */}
-        <CityClock width={tagWidth} />
+        <View style={styles.clockWrap}>
+          <CityClock width={tagWidth} />
+        </View>
       </LinearGradient>
 
       {/* une seule ligne qui défile, sans titre « Catégories » (demande du patron) */}
@@ -444,13 +446,14 @@ const styles = StyleSheet.create({
     flexShrink: 1,
   },
   banner: {
-    paddingVertical: 22,
+    paddingVertical: 30,
     alignItems: 'center',
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
     overflow: 'hidden',
   },
   homeBlackFridayBadge: { marginTop: 10 },
+  clockWrap: { marginTop: 12 },
   brand: {
     fontFamily: fonts.displayBold,
     fontSize: 34,
@@ -462,10 +465,10 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: colors.cream,
     letterSpacing: 8,
-    marginTop: 2,
+    marginTop: 6,
   },
   taglineFrame: {
-    marginTop: 14,
+    marginTop: 22,
     borderWidth: 1.5,
     borderColor: colors.gold,
     borderRadius: radius.md,
