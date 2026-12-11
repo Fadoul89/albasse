@@ -19,6 +19,7 @@ import type { RootStackParamList } from '../navigation/types';
 import { colors, fonts, radius, spacing } from '../theme';
 import { useProductBySlug, useProducts } from '../hooks/useProducts';
 import { shownOldPrice, realDiscountPct, flashActive } from '../lib/promotions';
+import { isNewProduct } from '../lib/isNewProduct';
 import { colorSwatchHex } from '../lib/colorSwatch';
 import { offerTexts, studentDeal } from '../lib/studentOffer';
 import { useReviews } from '../hooks/useReviews';
@@ -252,13 +253,20 @@ export function ProductScreen({ route }: Props) {
         }
       />
       <ScrollView contentContainerStyle={{ paddingBottom: 120 }}>
-        <Image
-          source={{ uri: product.images[activeImage] }}
-          accessibilityLabel={product.images.length > 1 ? `${product.name} - photo ${activeImage + 1}` : product.name}
-          style={styles.mainImage}
-          contentFit="cover"
-          transition={150}
-        />
+        <View style={styles.mainImageContainer}>
+          <Image
+            source={{ uri: product.images[activeImage] }}
+            accessibilityLabel={product.images.length > 1 ? `${product.name} - photo ${activeImage + 1}` : product.name}
+            style={styles.mainImage}
+            contentFit="cover"
+            transition={150}
+          />
+          {isNewProduct(product.created_at) && (
+            <View style={styles.newProductBadge} testID="product-new-badge-detail">
+              <Text style={styles.newProductBadgeText}>✨ NOUVEAUTÉ</Text>
+            </View>
+          )}
+        </View>
         {product.images.length > 1 && (
           <ScrollView horizontal contentContainerStyle={styles.thumbRow} showsHorizontalScrollIndicator={false}>
             {product.images.map((uri, i) => (
@@ -461,7 +469,19 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   shareIcon: { color: colors.gold, fontSize: 20, fontFamily: fonts.bodyBold },
   suggestionsGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', marginTop: spacing.md },
+  mainImageContainer: { position: 'relative', width, backgroundColor: colors.panel },
   mainImage: { width, aspectRatio: 0.4, backgroundColor: colors.panel },
+  newProductBadge: {
+    position: 'absolute',
+    top: 12,
+    right: 12,
+    backgroundColor: '#FF6B6B',
+    borderRadius: radius.sm,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    zIndex: 10,
+  },
+  newProductBadgeText: { color: '#ffffff', fontFamily: fonts.bodyBold, fontSize: 12 },
   thumbRow: { paddingHorizontal: spacing.md, paddingVertical: spacing.sm, gap: 8 },
   thumb: {
     width: 56,

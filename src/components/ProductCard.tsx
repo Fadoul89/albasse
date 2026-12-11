@@ -7,6 +7,7 @@ import type { RootStackParamList } from '../navigation/types';
 import type { Product } from '../types';
 import { realDiscountPct, shownOldPrice } from '../lib/promotions';
 import { useThumb } from '../lib/imageVariants';
+import { isNewProduct } from '../lib/isNewProduct';
 import { colors, fonts, radius, spacing } from '../theme';
 import { StarRating } from './StarRating';
 import { FavoriteButton } from './FavoriteButton';
@@ -48,6 +49,11 @@ export function ProductCard({ product, columns = 2, width }: { product: Product;
     >
       <View style={styles.imageWrap}>
         <Image accessibilityLabel={product.name} source={{ uri: thumb.uri }} onError={thumb.onError} style={styles.image} contentFit="cover" transition={150} />
+        {isNewProduct(product.created_at) && (
+          <View style={styles.newBadge} testID="product-new-badge">
+            <Text style={styles.newBadgeText}>✨ NOUVEAUTÉ</Text>
+          </View>
+        )}
         {discount && (
           <View style={styles.badge} testID="product-discount-badge">
             <Text style={styles.badgeText}>-{discount}%</Text>
@@ -91,6 +97,16 @@ const styles = StyleSheet.create({
     marginBottom: spacing.sm,
   },
   image: { width: '100%', height: '100%' },
+  newBadge: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
+    backgroundColor: '#FF6B6B',
+    borderRadius: radius.sm,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+  },
+  newBadgeText: { color: '#ffffff', fontFamily: fonts.bodyBold, fontSize: 11 },
   badge: {
     position: 'absolute',
     top: 8,
