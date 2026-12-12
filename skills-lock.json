@@ -6,6 +6,13 @@
       "skillPath": "skills/agent-browser/SKILL.md",
       "source": "vercel-labs/agent-browser",
       "sourceType": "github"
+    },
+    "media-use": {
+      "commit": "b221a4a7a73a32d8d6f6a6a1a28d05967656e76a",
+      "computedHash": "0d3753225c956ace9ffdcae42f98fa78c5b6ca621f38a3a53fc7fea2f76040c9",
+      "skillPath": "skills/media-use/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
     }
   },
   "version": 2
