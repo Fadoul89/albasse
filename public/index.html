@@ -22,6 +22,66 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Albasse" />
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX', {
+        'page_path': window.location.pathname,
+        'page_title': document.title
+      });
+    </script>
+
+    <!-- Schema.org Structured Data - Organization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "Organization",
+      "name": "Albasse Shopping",
+      "url": "https://www.albasseshopping.com/",
+      "logo": "https://www.albasseshopping.com/icon-512.png",
+      "description": "Boutique en ligne au Tchad : mode, chaussures, montres, parfums et plus. Prix en FCFA, livraison dans tout le Tchad.",
+      "sameAs": [
+        "https://facebook.com/albasse-shopping",
+        "https://instagram.com/albasse-shopping"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "Customer Service",
+        "url": "https://www.albasseshopping.com/contact",
+        "areaServed": "TD"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "TD",
+        "addressLocality": "N'Djamena"
+      }
+    }
+    </script>
+
+    <!-- Schema.org Structured Data - OnlineStore -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "OnlineStore",
+      "name": "Albasse Shopping",
+      "url": "https://www.albasseshopping.com/",
+      "image": "https://www.albasseshopping.com/icon-512.png",
+      "description": "E-commerce au Tchad avec livraison rapide en FCFA",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://www.albasseshopping.com/recherche?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
     <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
       /* These styles make the body full-height */
