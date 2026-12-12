@@ -43,3 +43,8 @@ yarn-error.*
 
 # Local Netlify folder
 .netlify
+
+# Playwright & Jest test results
+playwright-report/
+test-results/
+.playwright/
