@@ -25,6 +25,7 @@ import { TargetedAdCard } from '../components/TargetedAdCard';
 import { WebPushBanner } from '../components/WebPushBanner';
 import { SurveyCard } from '../components/SurveyCard';
 import { AlbasseTV } from '../components/AlbasseTV';
+import { TrustBadges } from '../components/TrustBadgesNative';
 import { fetchOnlineCount, onlineLabel } from '../lib/onlineCount';
 import { coldSeasonActive, coldSeasonPicks } from '../lib/coldSeason';
 import { activeFlash, activePromotions, nextPromoChange } from '../lib/promotions';
@@ -213,6 +214,9 @@ export function HomeScreen() {
           <CityClock width={tagWidth} />
         </View>
       </LinearGradient>
+
+      {/* Phase 4: Trust badges - Security, verification, shipping */}
+      <TrustBadges />
 
       {/* une seule ligne qui défile, sans titre « Catégories » (demande du patron) */}
       <View style={styles.categoriesSection} testID="home-categories">
