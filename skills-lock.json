@@ -14,6 +14,13 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "cold-email": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "c7275ab1b1dcaeffb8a0948fa1e7b63e6528cae1b30c304a8770aefb0b96138c",
+      "skillPath": "skills/cold-email/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
     "find-skills": {
       "commit": "2e23a462e251c5a93cb136196e6b01be07e3e748",
       "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
