@@ -4,7 +4,7 @@ import { Image } from 'expo-image';
 import { colors, fonts, radius, spacing } from '../theme';
 import { GIFT_WRAP_FEE } from '../constants/shopRules';
 
-const GIFT_IMAGE = require('../../assets/gift-box.png');
+const GIFT_IMAGE = { uri: '/gift-box.png' };
 const formatXAF = (n: number) => `${n.toLocaleString('fr-FR')} FCFA`;
 
 export { GIFT_IMAGE };

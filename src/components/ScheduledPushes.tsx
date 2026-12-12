@@ -231,7 +231,7 @@ export function ScheduledPushes({ products }: { products: Product[] }) {
 
       {product || message.trim() ? (
         <View style={styles.preview} testID="push-preview">
-          <Image accessibilityLabel="Logo Albasse Shopping" source={require('../../assets/logo.jpg')} style={styles.previewIcon} contentFit="cover" />
+          <Image accessibilityLabel="Logo Albasse Shopping" source={{ uri: '/logo.jpg' }} style={styles.previewIcon} contentFit="cover" />
           <View style={{ flex: 1 }}>
             <Text style={styles.previewTitle} numberOfLines={1}>
               {title || 'Albasse Shopping'}

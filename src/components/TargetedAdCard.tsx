@@ -18,7 +18,7 @@ import { shownOldPrice } from '../lib/promotions';
 import { dealFromPrice, offerTexts } from '../lib/studentOffer';
 import { colors, fonts, radius, spacing } from '../theme';
 
-const LOGO = require('../../assets/logo.jpg');
+const LOGO = { uri: '/logo.jpg' };
 const CLOSED_KEY = 'albasse_targeted_ad_closed_v2'; // les « ✕ » des dernières 24 h : [{ id de l'article, heure }]
 
 const INTEREST_BADGE = { fr: '💙 VOS ARTICLES PRÉFÉRÉS', ar: '💙 منتجاتك المفضلة' } as const;

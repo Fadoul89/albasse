@@ -15,7 +15,7 @@ import { PAYMENT_LABELS, STATUS_LABELS, formatXAF, invoiceBreakdown, invoiceNumb
 import { GIFT_INVOICE, hasChatGift } from '../lib/assistantWords';
 import type { Order } from '../types';
 
-const LOGO = require('../../assets/logo.jpg');
+const LOGO = { uri: '/logo.jpg' };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

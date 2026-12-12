@@ -48,8 +48,8 @@ import { ProductReassurance } from './product/ProductReassurance';
 import { productColors, productGradients } from './product/productTheme';
 
 // badges de confiance (fond transparent, réduits pour le téléphone)
-const BADGE_VERIFIED = require('../../assets/badge-vendeur-verifie.png');
-const BADGE_YEARS = require('../../assets/badge-13-ans.png');
+const BADGE_VERIFIED = { uri: '/badge-vendeur-verifie.png' };
+const BADGE_YEARS = { uri: '/badge-13-ans.png' };
 
 const formatXAF = (n: number) => `${n.toLocaleString('fr-FR')} FCFA`;
 const SITE_URL = 'https://www.albasseshopping.com';
