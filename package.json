@@ -33,13 +33,18 @@
   },
   "devDependencies": {
     "@types/react": "~19.2.2",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "sharp": "^0.33.0",
+    "imagemin": "^8.0.1",
+    "imagemin-webp": "^7.0.0"
   },
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "optimize:images": "node scripts/optimize-images.js",
+    "build:web": "expo export -p web && npm run optimize:images"
   },
   "private": true
 }
