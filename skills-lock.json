@@ -21,6 +21,13 @@
       "source": "vercel-labs/skills",
       "sourceType": "github"
     },
+    "google-agents-cli-adk-code": {
+      "commit": "0a7dacd87a6785c8b842f3edf3110af2bccf256c",
+      "computedHash": "b758e686e82f95b1609c17ce4e690e0c7e31fac5edb867b0cb2f8b931cc08117",
+      "skillPath": "skills/google-agents-cli-adk-code/SKILL.md",
+      "source": "google/agents-cli",
+      "sourceType": "github"
+    },
     "web-design-guidelines": {
       "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
       "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
