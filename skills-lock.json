@@ -7,6 +7,13 @@
       "source": "101-skills/superpowers",
       "sourceType": "github"
     },
+    "codebase-design": {
+      "commit": "8497ce434abe59d36dc159ef47d46b4f84912c4f",
+      "computedHash": "d40f025dc1b0f2020663260f38f2bcb8d6ed3523afb11e5fda624b01238677e8",
+      "skillPath": "skills/engineering/codebase-design/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
     "find-skills": {
       "commit": "2e23a462e251c5a93cb136196e6b01be07e3e748",
       "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
