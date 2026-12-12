@@ -68,9 +68,7 @@ export default defineConfig({
   ],
 
   /* Run your local dev server before starting the tests */
-  webServer: process.env.SKIP_WEB_SERVER ? undefined : {
-    command: 'npm run dev', // Expo Metro ou serveur web
-    url: process.env.BASE_URL || 'http://localhost:8081',
-    reuseExistingServer: !process.env.CI,
-  },
+  /* Note: Expo/Metro ne peut pas être démarré automatiquement en CI/headless */
+  /* Démarrez manuellement: npm run web ou npm start */
+  webServer: undefined, // Désactiver l'auto-démarrage, démarrer manuellement l'app
 });
