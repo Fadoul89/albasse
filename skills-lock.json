@@ -28,6 +28,13 @@
       "source": "google/agents-cli",
       "sourceType": "github"
     },
+    "remotion-interactivity": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "b8a2ae109c87db04a4d1f4715c4b233f4cdceb7ed542dd32841a9fa904abde61",
+      "skillPath": "skills/remotion-interactivity/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
     "web-design-guidelines": {
       "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
       "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
