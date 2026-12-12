@@ -4,18 +4,6 @@ import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import * as SplashScreen from 'expo-splash-screen';
-import {
-  useFonts,
-  Fraunces_500Medium_Italic,
-  Fraunces_600SemiBold,
-  Fraunces_700Bold,
-} from '@expo-google-fonts/fraunces';
-import {
-  Manrope_400Regular,
-  Manrope_500Medium,
-  Manrope_600SemiBold,
-  Manrope_700Bold,
-} from '@expo-google-fonts/manrope';
 import { colors, fonts } from './src/theme';
 import { RootNavigator } from './src/navigation/RootNavigator';
 import { useAuthStore } from './src/store/authStore';
@@ -28,16 +16,6 @@ import { initVoiceoverAutoplay } from './src/lib/voiceoverPlayer';
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
 export default function App() {
-  const [fontsLoaded] = useFonts({
-    [fonts.displayItalic]: Fraunces_500Medium_Italic,
-    [fonts.display]: Fraunces_600SemiBold,
-    [fonts.displayBold]: Fraunces_700Bold,
-    [fonts.body]: Manrope_400Regular,
-    [fonts.bodyMedium]: Manrope_500Medium,
-    [fonts.bodySemiBold]: Manrope_600SemiBold,
-    [fonts.bodyBold]: Manrope_700Bold,
-  });
-
   const initAuth = useAuthStore((s) => s.init);
   const authLoading = useAuthStore((s) => s.isLoading);
 
@@ -63,16 +41,16 @@ export default function App() {
   }, []);
 
   const onLayoutReady = useCallback(async () => {
-    if (fontsLoaded && !authLoading) {
+    if (!authLoading) {
       await SplashScreen.hideAsync().catch(() => {});
     }
-  }, [fontsLoaded, authLoading]);
+  }, [authLoading]);
 
   useEffect(() => {
     onLayoutReady();
   }, [onLayoutReady]);
 
-  if (!fontsLoaded || authLoading) {
+  if (authLoading) {
     return (
       <View style={styles.loading}>
         <ActivityIndicator color={colors.gold} size="large" />
