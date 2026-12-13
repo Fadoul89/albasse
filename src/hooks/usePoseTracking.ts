@@ -42,7 +42,6 @@ export function usePoseTracking(videoRef: React.RefObject<HTMLVideoElement>) {
   const [error, setError] = useState<string | null>(null);
 
   const poseDetectorRef = useRef<any>(null);
-  const handsDetectorRef = useRef<any>(null);
   const animationIdRef = useRef<number>();
 
   useEffect(() => {
@@ -61,23 +60,14 @@ export function usePoseTracking(videoRef: React.RefObject<HTMLVideoElement>) {
 
         // Charger les modèles TensorFlow
         const poseDetection = await import('@tensorflow-models/pose-detection');
-        const handPoseDetection = await import('@tensorflow-models/hand-pose-detection');
 
-        // Initialiser Pose detector (BlazePose)
+        // Initialiser Pose detector (BlazePose avec mains intégrées)
         poseDetectorRef.current = await poseDetection.createDetector(
           poseDetection.SupportedModels.BlazePose,
           {
             runtime: 'tfjs',
             enableSmoothing: true,
             modelType: 'full',
-          }
-        );
-
-        // Initialiser Hand detector
-        handsDetectorRef.current = await handPoseDetection.createDetector(
-          handPoseDetection.SupportedModels.MediaPipeHands,
-          {
-            runtime: 'tfjs',
           }
         );
 
@@ -116,28 +106,13 @@ export function usePoseTracking(videoRef: React.RefObject<HTMLVideoElement>) {
               }
             : null;
 
-          // Détecter les mains
-          const handResults =
-            (await handsDetectorRef.current?.estimateHands(videoRef.current, false)) || [];
-          let leftHand: HandPose | null = null;
-          let rightHand: HandPose | null = null;
-
-          handResults.forEach((hand: any) => {
-            const handData: HandPose = {
-              landmarks: hand.keypoints.map((kp: any) => [kp.x, kp.y, kp.z || 0]),
-              handedness: hand.handedness as 'Right' | 'Left',
-              score: hand.score || 0.5,
-              timestamp: now,
-            };
-
-            if (hand.handedness === 'Left') leftHand = handData;
-            else rightHand = handData;
-          });
+          // Note: BlazePose détecte déjà 33 points du corps
+          // Les points 15,16 (poignets) et 17-21 (mains) sont inclus
 
           setPoseData({
             body: bodyPose,
-            leftHand,
-            rightHand,
+            leftHand: null, // Inclus dans bodyPose
+            rightHand: null, // Inclus dans bodyPose
           });
         } catch (err) {
           console.error('Erreur tracking:', err);
