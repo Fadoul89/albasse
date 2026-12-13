@@ -1,0 +1,43 @@
+{
+  "site": "https://www.albasseshopping.com",
+  "generated_at": "2026-12-13",
+  "note": "Table de correspondance intention -> URL pour Albasse Shopping Intelligence. La destination se construit toujours avec le pattern 'category'. Jamais /catalogue/...",
+  "url_patterns": {
+    "category": "/categorie/{slug}",
+    "product": "/produit/{slug}"
+  },
+  "default_destination_builder": "/categorie/{slug}",
+  "categories": [
+    { "name": "Parfum", "slug": "parfum", "url": "/categorie/parfum", "parent_slug": null, "level": 1, "product_count": 153 },
+    { "name": "Chaussures", "slug": "chaussures", "url": "/categorie/chaussures", "parent_slug": null, "level": 1, "product_count": 116 },
+    { "name": "MONTRE & ACCESSOIRES", "slug": "montre-accessoires", "url": "/categorie/montre-accessoires", "parent_slug": null, "level": 1, "product_count": 112 },
+    { "name": "Vêtements", "slug": "vetements", "url": "/categorie/vetements", "parent_slug": null, "level": 1, "product_count": 81 },
+    { "name": "Vêtements pour femmes", "slug": "vetements-pour-femmes", "url": "/categorie/vetements-pour-femmes", "parent_slug": null, "level": 1, "product_count": 62 },
+    { "name": "Maison & Bureau", "slug": "maison-bureau", "url": "/categorie/maison-bureau", "parent_slug": null, "level": 1, "product_count": 51 },
+    { "name": "Sacs et Bagages", "slug": "sacs-et-bagages", "url": "/categorie/sacs-et-bagages", "parent_slug": null, "level": 1, "product_count": 33 },
+    { "name": "Électrique", "slug": "electrique", "url": "/categorie/electrique", "parent_slug": null, "level": 1, "product_count": 25 },
+    { "name": "Lunettes", "slug": "lunettes", "url": "/categorie/lunettes", "parent_slug": null, "level": 1, "product_count": 25 },
+    { "name": "Ordinateur portable", "slug": "ordinateur-portable", "url": "/categorie/ordinateur-portable", "parent_slug": null, "level": 1, "product_count": 18 },
+    { "name": "Cosmétique", "slug": "cosmetique", "url": "/categorie/cosmetique", "parent_slug": null, "level": 1, "product_count": 13 },
+    { "name": "Vitalité & Énergie Homme", "slug": "vitalite-energie-homme", "url": "/categorie/vitalite-energie-homme", "parent_slug": null, "level": 1, "product_count": 12 },
+    { "name": "Agriculture & Jardinage", "slug": "agriculture-jardinage", "url": "/categorie/agriculture-jardinage", "parent_slug": null, "level": 1, "product_count": 7 },
+    { "name": "Machines et équipements professionnels", "slug": "machines-et-equipements-professionnels", "url": "/categorie/machines-et-equipements-professionnels", "parent_slug": null, "level": 1, "product_count": 7 },
+    { "name": "Produits pour bébés", "slug": "produits-pour-bebes", "url": "/categorie/produits-pour-bebes", "parent_slug": null, "level": 1, "product_count": 6 },
+    { "name": "Vélos pour enfants & Jouets et Jeux", "slug": "velos-pour-enfants-jouets-et-jeux", "url": "/categorie/velos-pour-enfants-jouets-et-jeux", "parent_slug": null, "level": 1, "product_count": 4 },
+    { "name": "Voiture", "slug": "voiture", "url": "/categorie/voiture", "parent_slug": null, "level": 1, "product_count": 4 },
+    { "name": "Ensemble safari", "slug": "ensemble-safari", "url": "/categorie/ensemble-safari", "parent_slug": null, "level": 1, "product_count": 1 },
+    { "name": "Maison & Cuisine", "slug": "maison-cuisine", "url": "/categorie/maison-cuisine", "parent_slug": null, "level": 1, "product_count": 1 },
+    { "name": "Produits alimentaires", "slug": "produits-alimentaires", "url": "/categorie/produits-alimentaires", "parent_slug": null, "level": 1, "product_count": 1 },
+    { "name": "Parfum féminin", "slug": "parfum-feminin", "url": "/categorie/parfum-feminin", "parent_slug": "parfum", "level": 2, "product_count": 3 },
+    { "name": "Montre Féminin", "slug": "montre-feminin", "url": "/categorie/montre-feminin", "parent_slug": "montre-accessoires", "level": 2, "product_count": 6 },
+    { "name": "Robe", "slug": "robe", "url": "/categorie/robe", "parent_slug": "vetements-pour-femmes", "level": 2, "product_count": 10 },
+    { "name": "Ebaya", "slug": "ebaya", "url": "/categorie/ebaya", "parent_slug": "vetements-pour-femmes", "level": 2, "product_count": 5 },
+    { "name": "Pour les filles", "slug": "pour-les-filles", "url": "/categorie/pour-les-filles", "parent_slug": "vetements-pour-femmes", "level": 2, "product_count": 3 },
+    { "name": "Tissus", "slug": "tissus", "url": "/categorie/tissus", "parent_slug": "vetements", "level": 2, "product_count": 3 },
+    { "name": "Pour enfants", "slug": "pour-enfants", "url": "/categorie/pour-enfants", "parent_slug": "vetements", "level": 2, "product_count": 6 },
+    { "name": "Sous vêtements", "slug": "sous-vetements", "url": "/categorie/sous-vetements", "parent_slug": "vetements", "level": 2, "product_count": 1 },
+    { "name": "Sandal", "slug": "sandal", "url": "/categorie/sandal", "parent_slug": "chaussures", "level": 2, "product_count": 1 },
+    { "name": "Sac à main", "slug": "sac-a-main", "url": "/categorie/sac-a-main", "parent_slug": "sacs-et-bagages", "level": 2, "product_count": 3 },
+    { "name": "Accessoires voiture", "slug": "accessoires-voiture", "url": "/categorie/accessoires-voiture", "parent_slug": "voiture", "level": 2, "product_count": 7 }
+  ]
+}
