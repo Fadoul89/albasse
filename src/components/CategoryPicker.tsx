@@ -62,7 +62,7 @@ const styles = StyleSheet.create({
   chipSmall: { paddingVertical: 7 },
   chipActive: { backgroundColor: colors.gold, borderColor: colors.gold },
   chipText: { color: colors.cream, fontFamily: fonts.bodyMedium, fontSize: 12 },
-  chipTextActive: { color: colors.background },
+  chipTextActive: { color: colors.ink },
   subBox: { marginTop: spacing.sm, marginBottom: spacing.md, paddingLeft: spacing.sm, borderLeftWidth: 2, borderLeftColor: colors.gold },
   subTitle: { color: colors.creamMuted, fontFamily: fonts.bodySemiBold, fontSize: 12, marginBottom: 6 },
   subHint: { color: colors.creamFaint, fontFamily: fonts.body, fontSize: 11, marginTop: 6 },

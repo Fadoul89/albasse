@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
   },
   filterChipActive: { backgroundColor: colors.gold, borderColor: colors.gold },
   filterChipText: { color: colors.creamMuted, fontFamily: fonts.bodyMedium, fontSize: 12 },
-  filterChipTextActive: { color: colors.background, fontFamily: fonts.bodyBold },
+  filterChipTextActive: { color: colors.ink, fontFamily: fonts.bodyBold },
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -131,5 +131,5 @@ const styles = StyleSheet.create({
   amount: { color: colors.goldLight, fontFamily: fonts.bodyBold, fontSize: 14 },
   status: { color: colors.creamFaint, fontFamily: fonts.body, fontSize: 10, marginTop: 2 },
   payBtn: { backgroundColor: colors.gold, borderRadius: radius.sm, paddingHorizontal: 10, paddingVertical: 5, marginTop: 6 },
-  payBtnText: { color: colors.background, fontFamily: fonts.bodyBold, fontSize: 10 },
+  payBtnText: { color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 10 },
 });

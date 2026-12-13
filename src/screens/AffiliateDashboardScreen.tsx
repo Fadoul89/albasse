@@ -202,7 +202,7 @@ const styles = StyleSheet.create({
   linkValue: { flex: 1, color: colors.cream, fontFamily: fonts.body, fontSize: 12 },
   linkCopyIcon: { fontSize: 16 },
   copyBtn: { backgroundColor: colors.gold, borderRadius: radius.sm, paddingVertical: 10, alignItems: 'center' },
-  copyBtnText: { color: colors.background, fontFamily: fonts.bodyBold, fontSize: 13 },
+  copyBtnText: { color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 13 },
   linkHint: { color: colors.creamFaint, fontFamily: fonts.body, fontSize: 10.5, marginTop: 10, lineHeight: 15 },
   rateCard: {
     backgroundColor: colors.panelAlt,

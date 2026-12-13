@@ -200,8 +200,8 @@ export function AdminInvitesScreen() {
 function Total({ label, value, highlight }: { label: string; value: number; highlight?: boolean }) {
   return (
     <View style={[styles.total, highlight && styles.totalHot]}>
-      <Text style={[styles.totalValue, highlight && { color: colors.background }]}>{value}</Text>
-      <Text style={[styles.totalLabel, highlight && { color: colors.background }]}>{label}</Text>
+      <Text style={[styles.totalValue, highlight && { color: colors.ink }]}>{value}</Text>
+      <Text style={[styles.totalLabel, highlight && { color: colors.ink }]}>{label}</Text>
     </View>
   );
 }
@@ -224,7 +224,7 @@ const styles = StyleSheet.create({
   cardIcon: { fontSize: 22 },
   cardTitle: { color: colors.cream, fontFamily: fonts.bodySemiBold, fontSize: 15 },
   badge: { color: colors.cream, fontFamily: fonts.bodySemiBold, fontSize: 11, borderWidth: 1, borderColor: colors.border, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4, overflow: 'hidden' },
-  badgeHot: { backgroundColor: colors.gold, borderColor: colors.gold, color: colors.background },
+  badgeHot: { backgroundColor: colors.gold, borderColor: colors.gold, color: colors.ink },
   friendsTitle: { color: colors.gold, fontFamily: fonts.bodySemiBold, fontSize: 13, marginBottom: 4 },
   friend: { color: colors.cream, fontFamily: fonts.body, fontSize: 13, lineHeight: 19 },
   friendBanned: { color: colors.errorText, textDecorationLine: 'line-through' },

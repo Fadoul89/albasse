@@ -332,7 +332,7 @@ const styles = StyleSheet.create({
   pickedText: { flex: 1, color: colors.goldLight, fontFamily: fonts.bodySemiBold, fontSize: 14, marginRight: 8 },
   pickedClear: { color: colors.creamMuted, fontFamily: fonts.body, fontSize: 12 },
   button: { backgroundColor: colors.gold, borderRadius: radius.pill, alignItems: 'center', paddingVertical: 14, marginTop: spacing.lg },
-  buttonText: { color: colors.background, fontFamily: fonts.bodyBold, fontSize: 15 },
+  buttonText: { color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 15 },
   error: { color: colors.errorText, fontFamily: fonts.body, fontSize: 13, marginTop: spacing.md },
   result: { backgroundColor: colors.panel, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, padding: spacing.md, marginTop: spacing.lg },
   resultHint: { color: colors.creamFaint, fontFamily: fonts.body, fontSize: 11, marginBottom: 8 },

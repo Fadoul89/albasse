@@ -86,6 +86,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.gold,
   },
   destructiveBtn: { backgroundColor: colors.red },
-  confirmText: { color: colors.background, fontFamily: fonts.bodyBold, fontSize: 13 },
+  confirmText: { color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 13 },
   destructiveText: { color: '#ffffff' },
 });

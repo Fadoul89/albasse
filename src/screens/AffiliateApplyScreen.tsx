@@ -221,7 +221,7 @@ const styles = StyleSheet.create({
   },
   chipActive: { backgroundColor: colors.gold, borderColor: colors.gold },
   chipText: { color: colors.creamMuted, fontFamily: fonts.bodyMedium, fontSize: 12 },
-  chipTextActive: { color: colors.background, fontFamily: fonts.bodyBold },
+  chipTextActive: { color: colors.ink, fontFamily: fonts.bodyBold },
   input: {
     backgroundColor: colors.panel,
     borderRadius: radius.md,

@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
   message: { color: colors.cream, fontFamily: fonts.body, fontSize: 13, lineHeight: 19, marginBottom: spacing.md },
   stepRow: { flexDirection: 'row', gap: 10, marginBottom: spacing.sm, alignItems: 'flex-start' },
   stepNumber: {
-    color: colors.background,
+    color: colors.ink,
     backgroundColor: colors.gold,
     fontFamily: fonts.bodyBold,
     fontSize: 12,
@@ -130,7 +130,7 @@ const styles = StyleSheet.create({
   },
   stepText: { flex: 1, color: colors.cream, fontFamily: fonts.body, fontSize: 13, lineHeight: 19 },
   primaryBtn: { marginTop: spacing.sm, backgroundColor: colors.gold, borderRadius: radius.pill, paddingVertical: 13, alignItems: 'center' },
-  primaryBtnText: { color: colors.background, fontFamily: fonts.bodyBold, fontSize: 13 },
+  primaryBtnText: { color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 13 },
   secondaryBtn: { marginTop: spacing.sm, borderRadius: radius.pill, paddingVertical: 13, alignItems: 'center', borderWidth: 1, borderColor: colors.gold },
   secondaryBtnText: { color: colors.gold, fontFamily: fonts.bodyMedium, fontSize: 13 },
 });

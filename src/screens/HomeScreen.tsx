@@ -38,7 +38,7 @@ const ONLINE_REFRESH_MS = 30000;
 // Version allégée (WebP 1200 px, ~140 Ko au lieu de 2,5 Mo). Cadrée en haut (8 %) : le chameau, l'homme et le drapeau restent visibles
 // sur téléphone ET sur ordinateur (bandeau large et bas). Un voile bleu du site garde le titre lisible et se fond dans la suite de la page.
 const BANNER_IMAGE = { uri: '/accueil-desert.webp' };
-const BANNER_VEIL = ['rgba(7, 36, 105, 0.42)', 'rgba(7, 36, 105, 0.82)'] as const;
+const BANNER_VEIL = ['rgba(27, 20, 5, 0.35)', 'rgba(27, 20, 5, 0.7)'] as const;
 
 const CHAD_YELLOW = '#FECB00';
 const CHAD_RED = '#D21034';
@@ -541,7 +541,7 @@ const styles = StyleSheet.create({
   moreText: { color: colors.gold, fontFamily: fonts.bodySemiBold, fontSize: 14 },
   moreArrow: { color: colors.gold, fontFamily: fonts.bodyBold, fontSize: 16 },
   allButton: { alignItems: 'center', backgroundColor: colors.gold, borderRadius: radius.lg, paddingVertical: 14, paddingHorizontal: spacing.md, marginTop: spacing.sm },
-  allText: { color: colors.background, fontFamily: fonts.bodyBold, fontSize: 15 },
+  allText: { color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 15 },
   // les catégories remontent juste sous le bandeau ALBASSE SHOPPING
   categoriesSection: { marginTop: spacing.md, paddingHorizontal: spacing.md },
   mobileAdsSection: { flexDirection: 'row', marginTop: spacing.lg, paddingHorizontal: spacing.md, gap: spacing.md },
@@ -566,8 +566,8 @@ const styles = StyleSheet.create({
   },
   travelAfterFlash: { marginTop: 0 },
   travelIcon: { fontSize: 22 },
-  travelTitle: { color: colors.background, fontFamily: fonts.bodyBold, fontSize: 15 },
-  travelSubtitle: { color: colors.background, fontFamily: fonts.bodyMedium, fontSize: 12, marginTop: 2, opacity: 0.75 },
-  travelArrow: { color: colors.background, fontSize: 18, fontFamily: fonts.bodyBold },
+  travelTitle: { color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 15 },
+  travelSubtitle: { color: colors.ink, fontFamily: fonts.bodyMedium, fontSize: 12, marginTop: 2, opacity: 0.75 },
+  travelArrow: { color: colors.ink, fontSize: 18, fontFamily: fonts.bodyBold },
   loading: { color: colors.creamFaint, fontFamily: fonts.body, textAlign: 'center', marginTop: 12 },
 });

@@ -195,6 +195,6 @@ const styles = StyleSheet.create({
     marginTop: 1,
   },
   checkboxChecked: { backgroundColor: colors.gold },
-  checkboxMark: { color: colors.background, fontFamily: fonts.bodyBold, fontSize: 13 },
+  checkboxMark: { color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 13 },
   checkboxLabel: { flex: 1, color: colors.cream, fontFamily: fonts.body, fontSize: 12, lineHeight: 17 },
 });

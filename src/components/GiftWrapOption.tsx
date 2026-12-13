@@ -52,5 +52,5 @@ const styles = StyleSheet.create({
   price: { color: colors.goldLight, fontFamily: fonts.bodyBold, fontSize: 13, marginTop: 4 },
   check: { width: 26, height: 26, borderRadius: 13, borderWidth: 2, borderColor: colors.creamFaint, alignItems: 'center', justifyContent: 'center' },
   checkActive: { borderColor: colors.gold, backgroundColor: colors.gold },
-  checkMark: { color: colors.background, fontFamily: fonts.bodyBold, fontSize: 15, lineHeight: 18 },
+  checkMark: { color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 15, lineHeight: 18 },
 });

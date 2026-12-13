@@ -14,7 +14,7 @@ export const accountField = StyleSheet.create({
     borderRadius: 10,
     paddingHorizontal: 14,
     paddingVertical: 12,
-    color: colors.background,
+    color: colors.ink,
     fontFamily: fonts.body,
     borderWidth: 1.5,
     borderColor: FIELD_COLORS.border,

@@ -159,7 +159,7 @@ const styles = StyleSheet.create({
   chip: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.panel },
   chipActive: { backgroundColor: colors.gold, borderColor: colors.gold },
   chipText: { color: colors.cream, fontFamily: fonts.bodyMedium, fontSize: 13 },
-  chipTextActive: { color: colors.background },
+  chipTextActive: { color: colors.ink },
   grid: { paddingHorizontal: spacing.md, paddingBottom: 40 },
   gridWithPages: { paddingBottom: 190 },
   empty: {

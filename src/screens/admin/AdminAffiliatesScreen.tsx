@@ -227,7 +227,7 @@ const styles = StyleSheet.create({
   metricTappable: { borderWidth: 1, borderColor: colors.gold },
   actionsRow: { flexDirection: 'row', gap: 10, marginTop: 10 },
   approveBtn: { backgroundColor: colors.gold, borderRadius: radius.sm, paddingHorizontal: 14, paddingVertical: 8 },
-  approveBtnText: { color: colors.background, fontFamily: fonts.bodyBold, fontSize: 12 },
+  approveBtnText: { color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 12 },
   blockBtn: { borderWidth: 1, borderColor: colors.red, borderRadius: radius.sm, paddingHorizontal: 14, paddingVertical: 8 },
   blockBtnText: { color: colors.errorText, fontFamily: fonts.bodyMedium, fontSize: 12 },
 });

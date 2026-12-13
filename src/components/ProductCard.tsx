@@ -1,6 +1,5 @@
 import React from 'react';
-import { Pressable, View, Text, StyleSheet, Platform, useWindowDimensions } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import { Pressable, View, Text, StyleSheet, useWindowDimensions } from 'react-native';
 import { Image } from 'expo-image';
 import { useLinkProps } from '@react-navigation/native';
 import type { RootStackParamList } from '../navigation/types';
@@ -18,16 +17,6 @@ function cardWidth(windowWidth: number, columns: number) {
 }
 
 const formatXAF = (n: number) => `${n.toLocaleString('fr-FR')} FCFA`;
-
-// l'éclat de lumière qui traverse l'étiquette du prix (demande du patron, 22 novembre 2026) : une animation CSS du site
-// (déclarée dans la feuille de styles : styles.shineAnim), toutes les 3,6 s ; chaque article a son moment (décalage selon
-// l'article) pour que les étiquettes ne brillent pas toutes ensemble
-const SHINE_MS = 3600;
-function shineDelay(seed: string): object {
-  let h = 0;
-  for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
-  return { animationDelay: `-${h % SHINE_MS}ms` };
-}
 
 // width : la largeur exacte donnée par une grille (useProductGrid) ; sinon, la largeur par défaut selon columns
 export function ProductCard({ product, columns = 2, width }: { product: Product; columns?: number; width?: number }) {
@@ -60,20 +49,18 @@ export function ProductCard({ product, columns = 2, width }: { product: Product;
         {product.name}
       </Text>
       <View style={styles.priceRow}>
-        {/* le prix : étiquette verte traversée par un éclat de lumière */}
+        {/* le prix en doré, et le bouton rond « + » qui ouvre la fiche de l'article */}
         <View style={styles.priceTag} testID="product-price">
           <Text style={styles.price}>
             {product.price.toLocaleString('fr-FR')}
             <Text style={styles.priceUnit}> FCFA</Text>
           </Text>
-          {Platform.OS === 'web' ? (
-            <View pointerEvents="none" style={[styles.shine, styles.shineAnim, shineDelay(product.id)]} testID="product-price-shine">
-              <LinearGradient colors={['rgba(255,255,255,0)', 'rgba(255,255,255,0.7)', 'rgba(255,255,255,0)']} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={StyleSheet.absoluteFill} />
-            </View>
-          ) : null}
         </View>
         {/* l'ancien prix (vraie promotion seulement) : comme avant, en rouge barré */}
         {oldPrice && <Text style={styles.comparePrice} testID="product-old-price">{formatXAF(oldPrice)}</Text>}
+        <View style={styles.plusBtn} pointerEvents="none">
+          <Text style={styles.plusText}>+</Text>
+        </View>
       </View>
       {/* les étoiles seulement quand l'article a des avis (des étoiles vides « (0) » donnent l'air que personne n'achète) */}
       {product.review_count > 0 ? <StarRating rating={product.rating} size={11} reviewCount={product.review_count} /> : null}
@@ -82,11 +69,21 @@ export function ProductCard({ product, columns = 2, width }: { product: Product;
 }
 
 const styles = StyleSheet.create({
-  card: { marginBottom: spacing.lg },
-  imageWrap: {
-    borderRadius: radius.md,
-    overflow: 'hidden',
+  card: {
+    marginBottom: spacing.lg,
     backgroundColor: colors.panel,
+    borderRadius: 20,
+    padding: 8,
+    shadowColor: '#7a5a14',
+    shadowOpacity: 0.12,
+    shadowRadius: 14,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 3,
+  },
+  imageWrap: {
+    borderRadius: 14,
+    overflow: 'hidden',
+    backgroundColor: colors.panelAlt,
     aspectRatio: 0.8,
     marginBottom: spacing.sm,
   },
@@ -103,20 +100,13 @@ const styles = StyleSheet.create({
   badgeText: { color: '#ffffff', fontFamily: fonts.bodyBold, fontSize: 11 },
   blackFridayBadge: { position: 'absolute', top: 30, left: 8 },
   favoriteBtn: { position: 'absolute', top: 8, right: 8 },
-  name: { color: colors.cream, fontFamily: fonts.bodySemiBold, fontSize: 13, marginBottom: 5 },
-  priceRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, rowGap: 4, marginBottom: 4 },
-  // étiquette verte unie (texte vert très foncé : bien lisible sur le vert)
-  priceTag: { backgroundColor: '#2fcf77', borderRadius: 9, paddingHorizontal: 10, paddingVertical: 4, overflow: 'hidden', alignSelf: 'flex-start' },
-  price: { color: '#06341d', fontFamily: fonts.bodyBold, fontSize: 14 },
+  name: { color: colors.cream, fontFamily: fonts.bodySemiBold, fontSize: 13, marginBottom: 5, paddingHorizontal: 2 },
+  priceRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, rowGap: 4, marginBottom: 4, paddingHorizontal: 2 },
+  priceTag: { alignSelf: 'flex-start' },
+  price: { color: colors.goldLight, fontFamily: fonts.bodyBold, fontSize: 15 },
+  plusBtn: { marginLeft: 'auto', width: 28, height: 28, borderRadius: 14, backgroundColor: colors.gold, alignItems: 'center', justifyContent: 'center' },
+  plusText: { color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 18, lineHeight: 20 },
   priceUnit: { fontSize: 10 },
-  shine: { position: 'absolute', top: -6, bottom: -6, width: '26%', left: '-60%', transform: [{ skewX: '-22deg' }] },
-  // propriétés d'animation du site (react-native-web) : absentes des types de React Native, d'où le « as object »
-  shineAnim: {
-    animationKeyframes: [{ '0%': { left: '-60%' }, '62%': { left: '-60%' }, '82%': { left: '130%' }, '100%': { left: '130%' } }],
-    animationDuration: `${SHINE_MS}ms`,
-    animationTimingFunction: 'ease-in-out',
-    animationIterationCount: 'infinite',
-  } as object,
   comparePrice: {
     color: colors.errorText,
     fontFamily: fonts.body,

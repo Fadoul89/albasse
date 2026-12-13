@@ -514,7 +514,7 @@ const styles = StyleSheet.create({
   },
   sizeChipActive: { borderColor: colors.gold, backgroundColor: colors.gold },
   sizeChipText: { color: colors.cream, fontFamily: fonts.bodySemiBold, fontSize: 13 },
-  sizeChipTextActive: { color: colors.background, fontFamily: fonts.bodyBold },
+  sizeChipTextActive: { color: colors.ink, fontFamily: fonts.bodyBold },
   colorChipAdmin: { flexDirection: 'row', alignItems: 'center', gap: 7 },
   colorDotAdmin: { width: 13, height: 13, borderRadius: 7, borderWidth: 1, borderColor: colors.border },
   priceHint: { color: colors.creamFaint, fontFamily: fonts.body, fontSize: 11.5, lineHeight: 16, marginTop: -6, marginBottom: spacing.md },

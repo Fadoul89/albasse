@@ -70,5 +70,5 @@ const styles = StyleSheet.create({
   chip: { borderWidth: 1, borderColor: colors.gold, borderRadius: radius.pill, paddingHorizontal: 14, paddingVertical: 8 },
   chipOn: { backgroundColor: colors.gold },
   chipText: { color: colors.gold, fontFamily: fonts.bodySemiBold, fontSize: 13 },
-  chipTextOn: { color: colors.background, fontFamily: fonts.bodyBold },
+  chipTextOn: { color: colors.ink, fontFamily: fonts.bodyBold },
 });

@@ -322,7 +322,7 @@ const styles = StyleSheet.create({
   periodChip: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: radius.pill, backgroundColor: colors.panel, borderWidth: 1, borderColor: colors.border },
   periodChipActive: { backgroundColor: colors.gold, borderColor: colors.gold },
   periodChipText: { color: colors.creamMuted, fontFamily: fonts.bodyMedium, fontSize: 12 },
-  periodChipTextActive: { color: colors.background, fontFamily: fonts.bodyBold },
+  periodChipTextActive: { color: colors.ink, fontFamily: fonts.bodyBold },
   problem: { backgroundColor: colors.panel, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.gold, padding: spacing.md, gap: 8 },
   problemTitle: { color: colors.goldLight, fontFamily: fonts.bodyBold, fontSize: 15 },
   problemText: { color: colors.creamMuted, fontFamily: fonts.body, fontSize: 13, lineHeight: 20 },

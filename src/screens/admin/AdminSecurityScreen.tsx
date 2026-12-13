@@ -155,7 +155,7 @@ const styles = StyleSheet.create({
   p: { color: colors.creamMuted, fontFamily: fonts.body, fontSize: 13.5, lineHeight: 20, marginBottom: 6 },
   step: { flexDirection: 'row', gap: 10, alignItems: 'flex-start', marginVertical: 8 },
   num: { width: 24, height: 24, borderRadius: 12, backgroundColor: colors.gold, alignItems: 'center', justifyContent: 'center' },
-  numText: { color: colors.background, fontFamily: fonts.bodyBold, fontSize: 13 },
+  numText: { color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 13 },
   stepText: { flex: 1, color: colors.cream, fontFamily: fonts.body, fontSize: 13.5, lineHeight: 19 },
   qrWrap: { alignItems: 'center', marginVertical: 8 },
   qr: { width: 190, height: 190, backgroundColor: '#ffffff', borderRadius: 10 },

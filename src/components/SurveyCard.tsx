@@ -269,7 +269,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.sm,
   },
   primary: { backgroundColor: colors.gold, borderRadius: radius.md, alignItems: 'center', paddingVertical: 12, marginBottom: 4 },
-  primaryText: { color: colors.background, fontFamily: fonts.bodyBold, fontSize: 14 },
+  primaryText: { color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 14 },
   later: { alignSelf: 'center', paddingVertical: 4, paddingHorizontal: spacing.md },
   laterText: { color: colors.creamFaint, fontFamily: fonts.bodyMedium, fontSize: 12 },
 });

@@ -148,7 +148,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginTop: 1,
   },
-  stepBadgeText: { color: colors.background, fontFamily: fonts.bodyBold, fontSize: 12 },
+  stepBadgeText: { color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 12 },
   stepText: { flex: 1, color: colors.cream, fontFamily: fonts.body, fontSize: 13, lineHeight: 19 },
   bold: { fontFamily: fonts.bodyBold, color: colors.goldLight },
   note: {
@@ -167,5 +167,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: spacing.md,
   },
-  okBtnText: { color: colors.background, fontFamily: fonts.bodyBold, fontSize: 13 },
+  okBtnText: { color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 13 },
 });

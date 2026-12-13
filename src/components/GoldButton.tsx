@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
   goldText: {
     fontFamily: fonts.bodyBold,
     fontSize: 15,
-    color: colors.background,
+    color: colors.ink,
     letterSpacing: 0.5,
   },
   redButton: {

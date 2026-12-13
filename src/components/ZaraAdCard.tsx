@@ -151,7 +151,7 @@ const styles = StyleSheet.create({
   name: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.cream },
   price: { fontFamily: fonts.displayBold, fontSize: 15, color: colors.goldLight, marginTop: 2 },
   cta: { backgroundColor: colors.gold, borderRadius: radius.pill, paddingHorizontal: 14, paddingVertical: 8 },
-  ctaText: { fontFamily: fonts.bodyBold, fontSize: 12, color: colors.background },
+  ctaText: { fontFamily: fonts.bodyBold, fontSize: 12, color: colors.ink },
   dots: { flexDirection: 'row', justifyContent: 'center', gap: 5, marginTop: spacing.sm },
   dot: { width: 5, height: 5, borderRadius: 3, backgroundColor: 'rgba(244, 239, 228, 0.25)' },
   dotActive: { width: 14, backgroundColor: '#FECB00' },
