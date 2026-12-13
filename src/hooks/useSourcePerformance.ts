@@ -40,7 +40,7 @@ export const SOURCE_STYLE: Record<TrafficSource, { emoji: string; color: string 
   WhatsApp: { emoji: '🟢', color: '#25d366' },
   'Accès direct': { emoji: '🌐', color: '#c79a3e' },
   'Publicité / campagne': { emoji: '📢', color: '#d8232a' },
-  Autre: { emoji: '🔗', color: 'rgba(244, 239, 228, 0.6)' },
+  Autre: { emoji: '🔗', color: 'rgba(27, 20, 5, 0.45)' },
 };
 
 type SessionRow = {

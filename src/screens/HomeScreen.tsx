@@ -40,6 +40,11 @@ const ONLINE_REFRESH_MS = 30000;
 const BANNER_IMAGE = { uri: '/accueil-desert.webp' };
 const BANNER_VEIL = ['rgba(27, 20, 5, 0.35)', 'rgba(27, 20, 5, 0.7)'] as const;
 
+// La bannière du désert reste SOMBRE (photo + voile) même dans le thème clair : ses textes restent clairs, et ses pastilles sombres.
+const BANNER_GOLD = '#f1d48a';
+const BANNER_TEXT = '#f4efe4';
+const BANNER_CHIP = 'rgba(27, 20, 5, 0.78)';
+
 const CHAD_YELLOW = '#FECB00';
 const CHAD_RED = '#D21034';
 // Sur le fond bleu du site, le bleu et le rouge du drapeau sont trop sombres pour du texte :
@@ -461,13 +466,13 @@ const styles = StyleSheet.create({
   brand: {
     fontFamily: fonts.displayBold,
     fontSize: 34,
-    color: colors.goldLight,
+    color: BANNER_GOLD,
     letterSpacing: 4,
   },
   brandSub: {
     fontFamily: fonts.body,
     fontSize: 13,
-    color: colors.cream,
+    color: BANNER_TEXT,
     letterSpacing: 8,
     marginTop: 6,
   },
@@ -478,7 +483,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
-    backgroundColor: colors.panel,
+    backgroundColor: BANNER_CHIP,
   },
   taglineRow: {
     flexDirection: 'row',

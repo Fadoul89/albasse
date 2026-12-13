@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
   audience: { fontFamily: fonts.bodyBold, fontSize: 14, color: colors.cream },
   count: { fontFamily: fonts.bodySemiBold, fontSize: 12, color: colors.goldLight },
   adBox: { flexDirection: 'row', gap: 10, backgroundColor: colors.panelAlt, borderRadius: radius.md, padding: 8 },
-  thumb: { width: 64, height: 64, borderRadius: radius.sm, backgroundColor: colors.cream },
+  thumb: { width: 64, height: 64, borderRadius: radius.sm, backgroundColor: colors.panelAlt },
   adText: { flex: 1, minWidth: 0, gap: 1 },
   adName: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.cream },
   adPrice: { fontFamily: fonts.displayBold, fontSize: 14, color: colors.goldLight },
