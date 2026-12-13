@@ -30,7 +30,7 @@ import { ASSISTANT_NAME, WHATSAPP_URL } from '../constants/assistant';
 import { trackWhatsAppClick } from '../lib/analytics';
 import { photoAllowed } from '../lib/zaraPhotoCore';
 
-const AVATAR = require('../../assets/assistante-avatar.jpg');
+const AVATAR = { uri: '/assistante-avatar.jpg' };
 const DESKTOP_WIDTH = 640;
 const COMPACT_WIDTH = 430;
 // Sur téléphone, la fenêtre de Zara n'est pas en plein écran : c'est une fenêtre qui monte du bas, sur environ 60 % de la zone visible

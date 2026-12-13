@@ -6,7 +6,7 @@ import { View, Text, StyleSheet } from 'react-native';
 import { Image } from 'expo-image';
 import { colors, fonts, radius, spacing } from '../theme';
 
-const AVATAR = require('../../assets/assistante-avatar.jpg');
+const AVATAR = { uri: '/assistante-avatar.jpg' };
 
 export function ZaraSays({ text, testID }: { text: string; testID?: string }) {
   return (

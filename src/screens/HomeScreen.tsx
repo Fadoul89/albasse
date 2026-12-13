@@ -25,6 +25,7 @@ import { TargetedAdCard } from '../components/TargetedAdCard';
 import { WebPushBanner } from '../components/WebPushBanner';
 import { SurveyCard } from '../components/SurveyCard';
 import { AlbasseTV } from '../components/AlbasseTV';
+import { TrustBadges } from '../components/TrustBadgesNative';
 import { fetchOnlineCount, onlineLabel } from '../lib/onlineCount';
 import { coldSeasonActive, coldSeasonPicks } from '../lib/coldSeason';
 import { activeFlash, activePromotions, nextPromoChange } from '../lib/promotions';
@@ -36,7 +37,7 @@ const ONLINE_REFRESH_MS = 30000;
 // Fond du titre ALBASSE SHOPPING (7 décembre 2026, demande du patron) : le désert de l'Ennedi, un chameau et le drapeau du Tchad.
 // Version allégée (WebP 1200 px, ~140 Ko au lieu de 2,5 Mo). Cadrée en haut (8 %) : le chameau, l'homme et le drapeau restent visibles
 // sur téléphone ET sur ordinateur (bandeau large et bas). Un voile bleu du site garde le titre lisible et se fond dans la suite de la page.
-const BANNER_IMAGE = require('../../assets/accueil-desert.webp');
+const BANNER_IMAGE = { uri: '/accueil-desert.webp' };
 const BANNER_VEIL = ['rgba(7, 36, 105, 0.42)', 'rgba(7, 36, 105, 0.82)'] as const;
 
 const CHAD_YELLOW = '#FECB00';
@@ -213,6 +214,9 @@ export function HomeScreen() {
           <CityClock width={tagWidth} />
         </View>
       </LinearGradient>
+
+      {/* Phase 4: Trust badges - Security, verification, shipping */}
+      <TrustBadges />
 
       {/* une seule ligne qui défile, sans titre « Catégories » (demande du patron) */}
       <View style={styles.categoriesSection} testID="home-categories">

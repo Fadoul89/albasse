@@ -11,7 +11,7 @@ import { pushReminderNow } from '../lib/pushReminder';
 import { AssistantPanel } from './AssistantPanel';
 import { TAB_BAR_HEIGHT } from '../navigation/tabLayout';
 
-const AVATAR = require('../../assets/assistante-avatar.jpg');
+const AVATAR = { uri: '/assistante-avatar.jpg' };
 const TEASER_DELAY_MS = 5000;
 // Le client connecté est salué par son prénom 10 secondes après sa connexion (et non 5).
 const MEMBER_TEASER_DELAY_MS = 10000;

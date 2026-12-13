@@ -11,7 +11,7 @@ import { adAllowedProducts } from '../lib/adSensitive';
 import { useAssistantStore } from '../store/assistantStore';
 import { colors, fonts, radius, spacing } from '../theme';
 
-const AVATAR = require('../../assets/assistante-avatar.jpg');
+const AVATAR = { uri: '/assistante-avatar.jpg' };
 const ROTATE_MS = 7000;
 const MAX_ADS = 3;
 

@@ -12,7 +12,7 @@ import { LoginForm } from './LoginForm';
 import { RegisterForm } from './RegisterForm';
 import { EntryPreview } from './EntryPreview';
 
-const LOGO = require('../../assets/logo.jpg');
+const LOGO = { uri: '/logo.jpg' };
 
 export function AccountWall() {
   const [mode, setMode] = useState<'register' | 'login'>('register');
