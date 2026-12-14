@@ -45,16 +45,16 @@ export function TabNavigator() {
       screenOptions={({ route }) => ({
         headerShown: false,
         tabBarStyle: {
-          backgroundColor: colors.panelAlt,
-          borderWidth: 1.5,
+          backgroundColor: colors.panel,
+          borderWidth: 1,
           borderColor: colors.border,
           borderTopLeftRadius: radius.xl,
           borderTopRightRadius: radius.xl,
           height: TAB_BAR_HEIGHT,
           paddingBottom: 12,
           paddingTop: 10,
-          shadowColor: '#000',
-          shadowOpacity: 0.25,
+          shadowColor: '#7a5a14',
+          shadowOpacity: 0.14,
           shadowRadius: 10,
           shadowOffset: { width: 0, height: -3 },
           elevation: 10,
@@ -67,7 +67,7 @@ export function TabNavigator() {
         tabBarLabel: ({ color, focused }) => {
           const isOrders = route.name === 'Orders';
           const isAccount = route.name === 'Account';
-          const labelColor = isOrders ? '#7cbcff' : isAccount ? colors.goldLight : color;
+          const labelColor = isOrders ? '#1d5fc9' : isAccount ? colors.goldLight : color;
           return (
             <Text
               style={{

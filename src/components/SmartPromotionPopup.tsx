@@ -257,7 +257,7 @@ const styles = StyleSheet.create({
     paddingVertical: 13,
     alignItems: 'center',
   },
-  primaryBtnText: { color: colors.background, fontFamily: fonts.bodyBold, fontSize: 13 },
+  primaryBtnText: { color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 13 },
   buttonsRow: { flexDirection: 'row', gap: 10 },
   secondaryBtn: {
     flex: 1,

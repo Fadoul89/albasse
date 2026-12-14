@@ -625,7 +625,7 @@ const styles = StyleSheet.create({
   pageBtnActive: { borderColor: colors.gold, backgroundColor: colors.gold },
   pageBtnOff: { opacity: 0.35 },
   pageBtnText: { color: colors.cream, fontFamily: fonts.bodySemiBold, fontSize: 14 },
-  pageBtnTextActive: { color: colors.background },
+  pageBtnTextActive: { color: colors.ink },
   pageGap: { color: colors.creamFaint, fontFamily: fonts.bodyMedium, fontSize: 14, paddingHorizontal: 2 },
   pageInfo: { color: colors.creamFaint, fontFamily: fonts.bodyMedium, fontSize: 11.5, marginTop: spacing.sm },
 });

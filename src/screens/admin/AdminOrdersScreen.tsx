@@ -452,7 +452,7 @@ const styles = StyleSheet.create({
   dateRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 10 },
   date: { color: colors.creamFaint, fontFamily: fonts.body, fontSize: 12 },
   todayBadge: { backgroundColor: colors.gold, borderRadius: radius.pill, paddingHorizontal: 8, paddingVertical: 2 },
-  todayBadgeText: { color: colors.background, fontFamily: fonts.bodyBold, fontSize: 10 },
+  todayBadgeText: { color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 10 },
   yesterdayBadge: {
     backgroundColor: colors.panelAlt,
     borderWidth: 1,
@@ -501,7 +501,7 @@ const styles = StyleSheet.create({
   chip: { borderWidth: 1, borderColor: colors.border, borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 7, backgroundColor: colors.panel },
   chipOn: { backgroundColor: colors.gold, borderColor: colors.gold },
   chipText: { color: colors.creamMuted, fontFamily: fonts.bodyMedium, fontSize: 12 },
-  chipTextOn: { color: colors.background, fontFamily: fonts.bodyBold },
+  chipTextOn: { color: colors.ink, fontFamily: fonts.bodyBold },
   rule: { color: colors.creamFaint, fontFamily: fonts.body, fontSize: 11.5, lineHeight: 16 },
   summaryRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' },
   summary: { color: colors.goldLight, fontFamily: fonts.bodySemiBold, fontSize: 13, flexShrink: 1 },

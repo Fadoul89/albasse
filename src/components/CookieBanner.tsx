@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: 10, marginTop: 4 },
   btn: { flex: 1, minHeight: 44, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
   accept: { backgroundColor: colors.gold },
-  acceptText: { color: colors.background, fontFamily: fonts.bodyBold, fontSize: 14 },
+  acceptText: { color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 14 },
   refuse: { backgroundColor: 'transparent', borderColor: colors.goldLight, borderWidth: 1 },
   refuseText: { color: colors.goldLight, fontFamily: fonts.bodySemiBold, fontSize: 14 },
   more: { color: colors.goldLight, fontFamily: fonts.bodySemiBold, fontSize: 12, textDecorationLine: 'underline', textAlign: 'center' },

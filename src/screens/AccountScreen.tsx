@@ -444,6 +444,6 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     marginBottom: spacing.sm,
   },
-  travelMenuLabel: { flex: 1, color: colors.background, fontFamily: fonts.bodyBold, fontSize: 14 },
-  travelMenuArrow: { color: colors.background, fontFamily: fonts.bodyBold, fontSize: 16 },
+  travelMenuLabel: { flex: 1, color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 14 },
+  travelMenuArrow: { color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 16 },
 });

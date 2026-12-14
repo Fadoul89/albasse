@@ -219,7 +219,7 @@ const styles = StyleSheet.create({
   generateTitle: { color: colors.goldLight, fontFamily: fonts.bodySemiBold, fontSize: 13, marginBottom: 6 },
   generateHint: { color: colors.creamFaint, fontFamily: fonts.body, fontSize: 11, lineHeight: 16, marginBottom: 10 },
   generateBtn: { backgroundColor: colors.gold, borderRadius: radius.sm, paddingVertical: 10, alignItems: 'center' },
-  generateBtnText: { color: colors.background, fontFamily: fonts.bodyBold, fontSize: 13 },
+  generateBtnText: { color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 13 },
   generatedBox: {
     backgroundColor: colors.panelAlt,
     borderRadius: radius.md,
@@ -244,7 +244,7 @@ const styles = StyleSheet.create({
   metricTextHighlight: { color: colors.goldLight, fontFamily: fonts.bodySemiBold, fontSize: 11 },
   rateBadge: { color: colors.gold, fontFamily: fonts.bodyMedium, fontSize: 10.5, marginBottom: 6 },
   linkBtn: { alignSelf: 'flex-start', backgroundColor: colors.gold, borderRadius: radius.sm, paddingHorizontal: 12, paddingVertical: 6 },
-  linkBtnText: { color: colors.background, fontFamily: fonts.bodyBold, fontSize: 11 },
+  linkBtnText: { color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 11 },
   btnRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   photoBtn: { alignSelf: 'flex-start', borderWidth: 1.5, borderColor: colors.gold, borderRadius: radius.sm, paddingHorizontal: 12, paddingVertical: 5 },
   photoBtnText: { color: colors.goldLight, fontFamily: fonts.bodyBold, fontSize: 11 },

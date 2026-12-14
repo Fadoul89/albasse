@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   dotActive: { borderColor: colors.gold, backgroundColor: colors.gold },
-  dotCheck: { color: colors.background, fontSize: 11, fontFamily: fonts.bodyBold },
+  dotCheck: { color: colors.ink, fontSize: 11, fontFamily: fonts.bodyBold },
   stepLabel: {
     color: colors.creamFaint,
     fontFamily: fonts.body,

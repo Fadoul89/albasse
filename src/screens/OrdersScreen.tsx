@@ -371,7 +371,7 @@ const styles = StyleSheet.create({
   dateRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 10 },
   date: { color: colors.creamFaint, fontFamily: fonts.body, fontSize: 12 },
   todayBadge: { backgroundColor: colors.gold, borderRadius: radius.pill, paddingHorizontal: 8, paddingVertical: 2 },
-  todayBadgeText: { color: colors.background, fontFamily: fonts.bodyBold, fontSize: 10 },
+  todayBadgeText: { color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 10 },
   yesterdayBadge: {
     backgroundColor: colors.panelAlt,
     borderWidth: 1,

@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     width: '100%',
   },
-  primaryBtnText: { color: colors.background, fontFamily: fonts.bodyBold, fontSize: 13 },
+  primaryBtnText: { color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 13 },
   secondaryBtn: { marginTop: spacing.sm, paddingVertical: 8 },
   secondaryBtnText: { color: colors.creamFaint, fontFamily: fonts.bodyMedium, fontSize: 12 },
 });

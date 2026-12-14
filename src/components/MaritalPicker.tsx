@@ -55,6 +55,6 @@ const styles = StyleSheet.create({
   btnSelected: { backgroundColor: colors.gold, borderColor: colors.gold },
   icon: { fontSize: 18 },
   label: { color: colors.cream, fontFamily: fonts.bodySemiBold, fontSize: 14 },
-  labelOnLight: { color: colors.background },
-  labelSelected: { color: colors.background },
+  labelOnLight: { color: colors.ink },
+  labelSelected: { color: colors.ink },
 });

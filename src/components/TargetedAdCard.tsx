@@ -325,14 +325,14 @@ const styles = StyleSheet.create({
   delivery: { fontFamily: fonts.bodyMedium, fontSize: 12.5, color: colors.cream },
   actions: { flexDirection: 'row', gap: 8 },
   buy: { flex: 1.3, backgroundColor: colors.gold, borderRadius: radius.pill, paddingVertical: 11, alignItems: 'center' },
-  buyText: { fontFamily: fonts.bodyBold, fontSize: 14, color: colors.background },
+  buyText: { fontFamily: fonts.bodyBold, fontSize: 14, color: colors.ink },
   ask: { flex: 1, borderWidth: 1, borderColor: colors.gold, borderRadius: radius.pill, paddingVertical: 11, alignItems: 'center' },
   askText: { fontFamily: fonts.bodySemiBold, fontSize: 13, color: colors.goldLight },
   why: { fontFamily: fonts.body, fontSize: 11.5, lineHeight: 16, color: colors.creamFaint },
   // la grande affiche (offre élèves et étudiants)
   poster: { borderWidth: 2, borderColor: colors.gold, borderRadius: radius.lg, backgroundColor: colors.panel, overflow: 'hidden' },
   posterBand: { backgroundColor: colors.gold, paddingVertical: 9, paddingHorizontal: spacing.md, alignItems: 'center' },
-  posterBandText: { fontFamily: fonts.bodyBold, fontSize: 13, letterSpacing: 0.6, color: colors.background, textAlign: 'center' },
+  posterBandText: { fontFamily: fonts.bodyBold, fontSize: 13, letterSpacing: 0.6, color: colors.ink, textAlign: 'center' },
   posterBody: { padding: spacing.md - 4, gap: 10 },
   posterHeadline: { fontFamily: fonts.displayBold, fontSize: 19, lineHeight: 25, color: colors.goldLight },
   posterImage: { width: '100%', aspectRatio: 1.1, borderRadius: radius.md, backgroundColor: '#fff' },
@@ -353,5 +353,5 @@ const styles = StyleSheet.create({
   tileName: { fontFamily: fonts.bodySemiBold, fontSize: 12.5, lineHeight: 17, color: colors.cream },
   tilePrice: { fontFamily: fonts.bodyBold, fontSize: 14, color: colors.goldLight },
   posterBuy: { flex: 1, backgroundColor: colors.gold, borderRadius: radius.pill, paddingVertical: 14, alignItems: 'center' },
-  posterBuyText: { fontFamily: fonts.bodyBold, fontSize: 15.5, color: colors.background },
+  posterBuyText: { fontFamily: fonts.bodyBold, fontSize: 15.5, color: colors.ink },
 });

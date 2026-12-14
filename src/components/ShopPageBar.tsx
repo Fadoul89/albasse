@@ -51,9 +51,9 @@ const styles = StyleSheet.create({
   btnActive: { borderColor: colors.gold, backgroundColor: colors.gold },
   btnOff: { opacity: 0.35 },
   btnText: { color: colors.cream, fontFamily: fonts.bodySemiBold, fontSize: 15 },
-  btnTextActive: { color: colors.background },
+  btnTextActive: { color: colors.ink },
   gap: { color: colors.creamFaint, fontFamily: fonts.bodySemiBold, fontSize: 15, paddingHorizontal: 2 },
   nextBig: { alignSelf: 'stretch', backgroundColor: colors.gold, borderRadius: radius.pill, paddingVertical: 13, alignItems: 'center' },
-  nextBigText: { color: colors.background, fontFamily: fonts.bodyBold, fontSize: 15 },
+  nextBigText: { color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 15 },
   info: { color: colors.creamFaint, fontFamily: fonts.body, fontSize: 12.5, textAlign: 'center' },
 });

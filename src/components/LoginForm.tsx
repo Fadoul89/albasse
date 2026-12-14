@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   checkboxChecked: { backgroundColor: colors.gold },
-  checkboxMark: { color: colors.background, fontFamily: fonts.bodyBold, fontSize: 13 },
+  checkboxMark: { color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 13 },
   checkboxLabel: { color: colors.cream, fontFamily: fonts.body, fontSize: 13 },
   link: { color: colors.gold, fontFamily: fonts.bodyMedium, fontSize: 13, textAlign: 'center' },
 });

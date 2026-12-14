@@ -6,7 +6,7 @@
     "orientation": "portrait",
     "icon": "./assets/logo.jpg",
     "userInterfaceStyle": "dark",
-    "backgroundColor": "#072469",
+    "backgroundColor": "#fbf6ea",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.albasseshopping.app"

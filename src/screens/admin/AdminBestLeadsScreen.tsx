@@ -160,7 +160,7 @@ const styles = StyleSheet.create({
   },
   tabActive: { backgroundColor: colors.gold, borderColor: colors.gold },
   tabText: { color: colors.creamMuted, fontFamily: fonts.bodyMedium, fontSize: 12 },
-  tabTextActive: { color: colors.background, fontFamily: fonts.bodyBold },
+  tabTextActive: { color: colors.ink, fontFamily: fonts.bodyBold },
   empty: { color: colors.creamFaint, fontFamily: fonts.body, textAlign: 'center', marginTop: 40 },
   row: {
     flexDirection: 'row',

@@ -44,6 +44,6 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: 8 },
   box: { width: 42, height: 52, borderRadius: 10, backgroundColor: '#f4f1ea', alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: 'transparent' },
   boxActive: { borderColor: colors.gold },
-  digit: { color: colors.background, fontFamily: fonts.bodyBold, fontSize: 24 },
+  digit: { color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 24 },
   hidden: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, opacity: 0.01, color: 'transparent', fontSize: 16 },
 });

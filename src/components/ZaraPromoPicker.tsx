@@ -200,7 +200,7 @@ const styles = StyleSheet.create({
   note: { color: colors.goldLight, fontFamily: fonts.bodyMedium, fontSize: 12, lineHeight: 17, marginTop: 6 },
   listTitle: { color: colors.cream, fontFamily: fonts.bodyBold, fontSize: 13, marginBottom: 6 },
   row: { flexDirection: 'row', gap: 10, alignItems: 'flex-start', backgroundColor: colors.panelAlt, borderRadius: radius.sm, padding: 8, marginBottom: 6 },
-  thumb: { width: 54, height: 54, borderRadius: radius.sm, backgroundColor: colors.cream },
+  thumb: { width: 54, height: 54, borderRadius: radius.sm, backgroundColor: colors.panelAlt },
   name: { color: colors.cream, fontFamily: fonts.bodyBold, fontSize: 13 },
   price: { color: colors.goldLight, fontFamily: fonts.bodySemiBold, fontSize: 12.5, marginTop: 2 },
   old: { color: colors.creamFaint, textDecorationLine: 'line-through', fontFamily: fonts.body },

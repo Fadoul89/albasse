@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
   message: { color: colors.cream, fontFamily: fonts.body, fontSize: 13, lineHeight: 19, textAlign: 'center', marginBottom: spacing.lg },
   buttonsRow: { flexDirection: 'row', gap: 10, width: '100%' },
   primaryBtn: { flex: 1, backgroundColor: colors.gold, borderRadius: radius.pill, paddingVertical: 13, alignItems: 'center' },
-  primaryBtnText: { color: colors.background, fontFamily: fonts.bodyBold, fontSize: 13 },
+  primaryBtnText: { color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 13 },
   secondaryBtn: { flex: 1, borderRadius: radius.pill, paddingVertical: 13, alignItems: 'center', borderWidth: 1, borderColor: colors.gold },
   secondaryBtnText: { color: colors.gold, fontFamily: fonts.bodyMedium, fontSize: 13 },
 });

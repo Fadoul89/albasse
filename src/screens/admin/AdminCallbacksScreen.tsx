@@ -240,7 +240,7 @@ const styles = StyleSheet.create({
   tab: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: radius.pill, backgroundColor: colors.panel, borderWidth: 1, borderColor: colors.border },
   tabActive: { backgroundColor: colors.gold, borderColor: colors.gold },
   tabText: { color: colors.creamMuted, fontFamily: fonts.bodyMedium, fontSize: 13 },
-  tabTextActive: { color: colors.background, fontFamily: fonts.bodyBold },
+  tabTextActive: { color: colors.ink, fontFamily: fonts.bodyBold },
   card: { backgroundColor: colors.panel, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, padding: spacing.md, marginBottom: spacing.sm, gap: 4 },
   cardTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 },
   name: { color: colors.cream, fontFamily: fonts.bodyBold, fontSize: 16, flexShrink: 1 },

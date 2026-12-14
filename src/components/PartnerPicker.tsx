@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
   chip: { borderWidth: 1, borderColor: colors.border, borderRadius: 18, paddingHorizontal: 12, paddingVertical: 7, maxWidth: '100%' },
   chipOn: { backgroundColor: colors.gold, borderColor: colors.gold },
   chipText: { color: colors.creamMuted, fontFamily: fonts.bodyMedium, fontSize: 12 },
-  chipTextOn: { color: colors.background, fontFamily: fonts.bodyBold },
+  chipTextOn: { color: colors.ink, fontFamily: fonts.bodyBold },
   empty: { color: colors.creamFaint, fontFamily: fonts.body, fontSize: 12, marginTop: spacing.sm },
   link: { color: colors.gold, fontFamily: fonts.bodyMedium, fontSize: 12, marginTop: spacing.sm },
   phone: { color: colors.creamMuted, fontFamily: fonts.body, fontSize: 12, marginTop: spacing.sm },

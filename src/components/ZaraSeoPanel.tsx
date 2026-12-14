@@ -260,7 +260,7 @@ const styles = StyleSheet.create({
   listTitle: { color: colors.cream, fontFamily: fonts.bodyBold, fontSize: 13, marginBottom: 6 },
   draft: { backgroundColor: colors.panelAlt, borderRadius: radius.sm, padding: 10, marginBottom: 8 },
   draftHead: { flexDirection: 'row', gap: 10, alignItems: 'center', marginBottom: 6 },
-  thumb: { width: 54, height: 54, borderRadius: radius.sm, backgroundColor: colors.cream },
+  thumb: { width: 54, height: 54, borderRadius: radius.sm, backgroundColor: colors.panelAlt },
   name: { color: colors.cream, fontFamily: fonts.bodyBold, fontSize: 13 },
   badge: { color: colors.goldLight, fontFamily: fonts.bodyMedium, fontSize: 11.5, marginTop: 2 },
   label: { color: colors.creamMuted, fontFamily: fonts.bodyMedium, fontSize: 11.5, marginTop: 6 },

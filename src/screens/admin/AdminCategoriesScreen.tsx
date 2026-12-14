@@ -416,7 +416,7 @@ const styles = StyleSheet.create({
   chip: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.panel },
   chipActive: { backgroundColor: colors.gold, borderColor: colors.gold },
   chipText: { color: colors.cream, fontFamily: fonts.bodyMedium, fontSize: 12 },
-  chipTextActive: { color: colors.background },
+  chipTextActive: { color: colors.ink },
   rowSub: { marginLeft: 28, borderLeftWidth: 2, borderLeftColor: colors.gold },
   rowParent: { color: colors.creamFaint, fontFamily: fonts.body, fontSize: 11, marginTop: 2 },
   rowRank: { width: 22, color: colors.gold, fontFamily: fonts.bodyBold, fontSize: 15, textAlign: 'center' },

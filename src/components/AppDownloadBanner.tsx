@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 8,
   },
-  downloadBtnText: { color: colors.background, fontFamily: fonts.bodyBold, fontSize: 12 },
+  downloadBtnText: { color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 12 },
   closeBtn: { padding: 4 },
   closeBtnText: { color: colors.creamFaint, fontSize: 16 },
 });
